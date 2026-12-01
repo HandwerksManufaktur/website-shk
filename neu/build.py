@@ -1358,7 +1358,7 @@ STIMMEN_WEB = [
     ('Andrea Süßmeier', 'Süßmeier Heizungstechnik · SHK', '„Zusammenarbeit mit Hr. Seelau (…) ist nur zu empfehlen! (…) Neue Website durch seine professionelle Beratung sehr gut gelungen.“'),
 ]
 FAQ_WEB = [
-    ('Was kostet eine Website bei euch?', 'Einmalig im vierstelligen Bereich, mit Karriereseite und Anfrage-Strecke. Die genaue Zahl steht nach dem Erstgespräch im Angebot, mit allen Posten im Klartext.'),
+    ('Was kostet eine Website bei euch?', 'Einmalig, mit Karriereseite und Anfrage-Strecke. Die genaue Zahl steht nach dem Erstgespräch im Angebot, mit allen Posten im Klartext.'),
     ('Wie lange dauert das?', 'Zwei bis drei Wochen vom Gespräch bis die Seite online ist, wenn du mitziehst: Shooting-Termin zügig, Rückmeldung zum Entwurf innerhalb weniger Tage. Wartet die Seite auf dich, dauert es entsprechend länger.'),
     ('Was passiert mit meiner alten Seite?', 'Die bleibt online, bis die neue steht. Alte Adressen leiten wir weiter, damit du bei Google nichts verlierst.'),
     ('Kann ich später selbst etwas ändern?', 'Ja. Du bekommst einen Zugang, mit dem du Texte und Fotos selbst tauschst. Oder du schreibst uns in einem Satz, was anders soll, und wir setzen es um.'),

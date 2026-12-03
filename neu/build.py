@@ -162,7 +162,7 @@ def fuss():
     <div class="oben">
       <div class="marke">
         <img src="/assets/logo-hm-quer-schwarz.svg" alt="HandwerksManufaktur" width="340" height="91">
-        <p>Marketing für SHK-Betriebe: Monteure und Aufträge, planbar statt nach Zufall. Über 150 Handwerksbetriebe betreut.</p>
+        <p>Branchenpartner für SHK-Betriebe: Monteure und Aufträge, planbar statt nach Zufall. Über 150 Handwerksbetriebe betreut.</p>
       </div>
       <div><h4>Leistungen</h4><ul>
         <li><a href="{u('/monteure/')}">{ic('users')}Monteure gewinnen</a></li>
@@ -178,7 +178,6 @@ def fuss():
       <div><h4>Kontakt</h4><ul>
         <li><a href="{TEL_HREF}">{ic('phone')}{TEL}</a></li>
         <li><a href="mailto:{MAIL}">{ic('mail')}{MAIL}</a></li>
-        <li><a href="{INSTA}" target="_blank" rel="noopener">{ic('instagram')}Instagram</a></li>
       </ul></div>
     </div>
     <div class="unten"><span><i class="kante" aria-hidden="true"></i>© 2026 HandwerksManufaktur</span><nav class="recht" aria-label="Rechtliches"><a href="{u('/impressum/')}">Impressum</a><a href="{u('/datenschutz/')}">Datenschutz</a></nav></div>
@@ -828,11 +827,11 @@ def hebel_drei():
 
 def seite_start_neu(pfad='/start-neu/', versteckt=True):
     """Entwurf der Startseite mit rotem Faden über Monteure, Aufträge und Website (Noah, 14.11.2026). Versteckt unter /start-neu/, noindex; die Live-Startseite bleibt, bis Noah abnimmt."""
-    h = kopf('Recruiting- und Marketing-Agentur für SHK-Betriebe', 'Der Partner für SHK-Betriebe: Monteure, Aufträge für Bad und Wärmepumpe und die Website. 150+ Betriebe, 8 Jahre Erfahrung, 5,0 auf Google.', pfad, schema_extra=faq_schema(FAQ_START), noindex=versteckt)
+    h = kopf('Recruiting- und Marketing-Agentur für SHK-Betriebe', 'Branchenpartner für SHK-Betriebe: Monteure, Aufträge für Bad und Wärmepumpe und die Website. 150+ Betriebe, 8 Jahre Erfahrung, 5,0 auf Google.', pfad, schema_extra=faq_schema(FAQ_START), noindex=versteckt)
     # Hero-Handys (Noah, 15.11.2026): links Bad-Funnel Fischer, Mitte Video, rechts Monteur-Funnel Irlbacher. Beide mit ganzem Logo unter der Kamera-Aussparung; „Du verdienst mehr“ und die abgeschnittene Entenmann-Website sind raus.
     hero = f'''<section class="hero" id="start">
   <div class="wrap">
-    <p class="kick rv">Der Partner für SHK-Betriebe</p>
+    <p class="kick rv">Branchenpartner für SHK-Betriebe</p>
     <h1 class="h-xl hero-h1 zwei"><span class="zl" aria-hidden="true"><span>Mehr {wechsel_alt(['Monteure', 'Bad-Aufträge', 'Heizungs-Aufträge'])}</span></span><span class="zl" aria-hidden="true"><span>aus deinem Umkreis.</span></span><span class="zl" aria-hidden="true"><span class="em w glut">Live in unter 2 Wochen.</span></span><span class="sr">Mehr Monteure und Aufträge aus deinem Umkreis. Live in unter 2 Wochen.</span></h1>
     <p class="lead rv" data-d="2">Wir bringen dir Monteure und Aufträge für Bad und Wärmepumpe aus deinem Umkreis und bauen die Website dazu.</p>
     <div class="hero-cta rv" data-d="3"><a class="btn btn-ink btn-lg" href="#kontakt">{ic('calendar','ic')}Erstgespräch vereinbaren</a><a class="btn btn-white btn-lg" href="#fallstudien">{ic('play','ic')}Fallstudien ansehen</a></div>

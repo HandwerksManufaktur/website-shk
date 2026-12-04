@@ -29,6 +29,15 @@ function laden() {
   var g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA4; document.head.appendChild(g);
   var h = document.createElement('script'); h.async = true; h.src = HOTJAR; document.head.appendChild(h);
   // 11.11.2026: eigene Sitzungs-Aufnahmen fürs Cockpit (nur nach „Akzeptieren“, Eingaben geschwärzt, eigene Browser nie)
+  aufnahmeLaden();
+}
+// 04.12.2026 (Noah: „auf der seite umbedingt n tracking … wie lange leute draufklicken, wer draufklickt … cookie hinweis raus und da
+// tracken wir direkt"): Danke-/Terminbestätigungs-Seiten zeigen keinen Cookie-Hinweis; dort läuft die eigene Aufnahme sofort
+// (keine Cookies, Eingaben geschwärzt, eigener Server). GA4/Hotjar bleiben dort aus, solange kein früheres „Ja" vorliegt.
+var danke = /^\/termin-bestaetigt\//.test(location.pathname);
+var aufgenommen = false;
+function aufnahmeLaden() {
+  if (aufgenommen || !echt) return; aufgenommen = true;
   var a = document.createElement('script'); a.async = true; a.src = 'https://seiten-zaehler.handwerksmanufaktur.workers.dev/aufnahme.js'; document.head.appendChild(a);
 }
 function ereignis(name, daten) {
@@ -90,10 +99,11 @@ function fussLink() {
   var zeile = document.querySelector('.fuss .recht'); if (zeile) { zeile.appendChild(b); return; }   // SHK: ans Ende der Rechtszeile
   if (ds && ds.parentNode) ds.parentNode.insertBefore(b, ds.nextSibling); else fuss.appendChild(b);
 }
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fussLink); else fussLink();
+if (!danke) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fussLink); else fussLink(); }
 
 var wahl = lies();
-if (wahl === 'accepted') laden();
+if (danke) { aufnahmeLaden(); if (wahl === 'accepted') laden(); }
+else if (wahl === 'accepted') laden();
 else if (!wahl) {
   var zeigen = function () { setTimeout(hinweis, 900); };
   if (document.readyState === 'complete') zeigen(); else addEventListener('load', zeigen, { once: true });

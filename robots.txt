@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /neu/
 
-Sitemap: https://shk.handwerksmanufaktur.digital/sitemap.xml
+Sitemap: https://handwerksmanufaktur.digital/sitemap.xml

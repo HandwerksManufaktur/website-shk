@@ -15,7 +15,7 @@ REPO = HIER.parent
 LIVE = '--live' in sys.argv
 B = '' if LIVE else '/neu/_vorschau'   # Basis-Pfad der Seiten
 AUS = REPO if LIVE else HIER / '_vorschau'   # Vorschau nur lokal (gitignored): /neu war eine öffentliche Kopie der Live-Seite (Noah, 07.11.2026)
-DOMAIN = 'https://shk.handwerksmanufaktur.digital'
+DOMAIN = 'https://handwerksmanufaktur.digital'
 NOINDEX = not LIVE
 
 TEL = '+49 8194 7174990'; TEL_HREF = 'tel:+4981947174990'
@@ -96,8 +96,8 @@ def kopf(titel, beschreibung, pfad, dunkel=False, schema_extra=None, og=None, no
     canon = f'{DOMAIN}{pfad}'
     robots = 'noindex, nofollow' if (NOINDEX or noindex) else 'index, follow, max-image-preview:large, max-snippet:-1'
     org = {
-        "@type": "ProfessionalService", "@id": "https://handwerksmanufaktur.digital/#organization",
-        "name": "HandwerksManufaktur", "legalName": "HANDWERKSMANUFAKTUR LTD", "url": "https://handwerksmanufaktur.digital/",
+        "@type": "ProfessionalService", "@id": "https://gewerke.handwerksmanufaktur.digital/#organization",
+        "name": "HandwerksManufaktur", "legalName": "HANDWERKSMANUFAKTUR LTD", "url": "https://gewerke.handwerksmanufaktur.digital/",
         "description": "Marketing-Agentur ausschließlich für Handwerksbetriebe im DACH-Raum. Für SHK-Betriebe: Recruiting-Kampagnen für Monteure und Anlagenmechaniker sowie Auftrags-Kampagnen für Badsanierung und Wärmepumpe.",
         "image": f"{DOMAIN}/og-image.jpg", "logo": {"@type": "ImageObject", "url": f"{DOMAIN}/assets/logo-hm-quer-schwarz-1024.png", "width": 1024, "height": 360},
         "telephone": "+4981947174990", "email": MAIL,
@@ -105,7 +105,7 @@ def kopf(titel, beschreibung, pfad, dunkel=False, schema_extra=None, og=None, no
         "founder": {"@type": "Person", "name": "Noah Seelau"},
         "areaServed": [{"@type": "Country", "name": "Deutschland"}, {"@type": "Country", "name": "Österreich"}, {"@type": "Country", "name": "Schweiz"}],
         "knowsAbout": ["Mitarbeitergewinnung im SHK-Handwerk", "Social Recruiting für Anlagenmechaniker SHK", "Leadgenerierung Badsanierung", "Leadgenerierung Wärmepumpe", "Marketing für Handwerksbetriebe"],
-        "sameAs": ["https://handwerksmanufaktur.digital/", "https://www.instagram.com/handwerks.manufaktur/", "https://www.facebook.com/profile.php?id=61586469383281", "https://g.page/r/CTjThCpQd1pqEAE"],   # Google-Profil + Facebook (07.11.2026, GEO: Entität für KI-Suchen)
+        "sameAs": ["https://gewerke.handwerksmanufaktur.digital/", "https://www.instagram.com/handwerks.manufaktur/", "https://www.facebook.com/profile.php?id=61586469383281", "https://g.page/r/CTjThCpQd1pqEAE"],   # Google-Profil + Facebook (07.11.2026, GEO: Entität für KI-Suchen)
     }
     graph = [org, {"@type": "WebPage", "url": canon, "name": titel, "description": beschreibung, "inLanguage": "de-DE", "isPartOf": {"@type": "WebSite", "url": f"{DOMAIN}/", "name": "HandwerksManufaktur SHK"}}]
     if schema_extra: graph += schema_extra
@@ -173,7 +173,7 @@ def fuss():
       <div><h4>Handwerks&shy;Manufaktur</h4><ul>
         <li><a href="{u('/ueber-uns/')}">{ic('handshake')}Über uns</a></li>
         <li><a href="{u('/wissen/')}">{ic('docs')}Wissen &amp; Ratgeber</a></li>
-        <li><a href="https://handwerksmanufaktur.digital/">{ic('globe')}Webdesign für Handwerk</a></li>
+        <li><a href="https://gewerke.handwerksmanufaktur.digital/">{ic('globe')}Webdesign für Handwerk</a></li>
       </ul></div>
       <div><h4>Kontakt</h4><ul>
         <li><a href="{TEL_HREF}">{ic('phone')}{TEL}</a></li>
@@ -1004,7 +1004,7 @@ WX_KAT_IC = {'Monteure finden': 'users', 'Aufträge gewinnen': 'bath', 'Fallstud
 WX_STAND = '2026-09-29'
 # Querlinks auf den Ratgeber der Hauptseite (handwerksmanufaktur.digital/wissen/, gebaut im Chat „HWM Website Überarbeitung"):
 # gewerkeübergreifende Fassung desselben Themas — gegenseitig verlinkt statt doppelt geschrieben.
-WX_HWM = 'https://handwerksmanufaktur.digital'
+WX_HWM = 'https://gewerke.handwerksmanufaktur.digital'
 WX_QUER = {'Monteure finden': [('gesellen-monteure-finden', 'Wie findest du Gesellen und Monteure, wenn sich keiner bewirbt?'), ('stellenanzeige-bringt-nichts', 'Deine Stellenanzeige bringt nichts: Was funktioniert stattdessen?')],
            'Aufträge gewinnen': [('groessere-auftraege-statt-kleinkram', 'Wie komme ich als Handwerker an größere Aufträge und weg vom Kleinkram?'), ('bringt-werbung-fuer-handwerker-etwas', 'Bringt Werbung für Handwerker etwas?')],
            'Kosten & Ablauf': [('kosten-mitarbeitergewinnung-social-media', 'Was kostet Mitarbeitergewinnung über Facebook und Instagram?'), ('bringt-werbung-fuer-handwerker-etwas', 'Bringt Werbung für Handwerker etwas?')]}
@@ -1182,8 +1182,8 @@ def seite_wissen_artikel(a):
               f'<div class="wx-raster">{"".join(wx_karte(x) for x in verwandt)}</div></div></section>')
     url = f"{DOMAIN}/wissen/{a['slug']}/"
     autor = {"@type": "Person", "name": "Noah Seelau", "jobTitle": "Inhaber", "url": f"{DOMAIN}/ueber-uns/", "image": f"{DOMAIN}/assets/team/noah.jpg",
-             "worksFor": {"@id": "https://handwerksmanufaktur.digital/#organization"}}
-    art = {"@type": "Article", "headline": html.unescape(a['h1']), "description": a['beschreibung'], "author": autor, "publisher": {"@id": "https://handwerksmanufaktur.digital/#organization"},
+             "worksFor": {"@id": "https://gewerke.handwerksmanufaktur.digital/#organization"}}
+    art = {"@type": "Article", "headline": html.unescape(a['h1']), "description": a['beschreibung'], "author": autor, "publisher": {"@id": "https://gewerke.handwerksmanufaktur.digital/#organization"},
            "datePublished": a.get('veroeffentlicht', WX_STAND), "dateModified": a.get('aktualisiert') or a.get('veroeffentlicht', WX_STAND), "mainEntityOfPage": url, "inLanguage": "de-DE",
            "image": f"{DOMAIN}/og-image-hm.jpg", "about": a['kategorie'], "audience": {"@type": "BusinessAudience", "audienceType": "SHK-Betriebe (Sanitär, Heizung, Klima)"}}
     if quellen: art["citation"] = [q['url'] for q in quellen]
@@ -1308,7 +1308,7 @@ def region_fall(art, absatz):
 def seite_region(r):
     url = f"{DOMAIN}/{r['slug']}/"
     schema = [{"@type": "Service", "name": f"Recruiting und Auftragsgewinnung für SHK-Betriebe: {r['name']}", "serviceType": "Marketing für SHK-Betriebe (Recruiting von Monteuren, Anfragen für Badsanierung und Wärmepumpe)",
-               "provider": {"@id": "https://handwerksmanufaktur.digital/#organization"}, "areaServed": r['gebiet'], "url": url, "description": r['beschreibung'],
+               "provider": {"@id": "https://gewerke.handwerksmanufaktur.digital/#organization"}, "areaServed": r['gebiet'], "url": url, "description": r['beschreibung'],
                "audience": {"@type": "BusinessAudience", "audienceType": "SHK-Betriebe (Sanitär, Heizung, Klima)"}}] + faq_schema(r['fragen']) + [
               {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": f"{DOMAIN}/"},
                                                               {"@type": "ListItem", "position": 2, "name": r['krumen'], "item": url}]}]

@@ -235,7 +235,7 @@ body{-webkit-font-smoothing:antialiased}
 <body>
 
 <div class="header">
-  <a class="header-left" href="https://shk.handwerksmanufaktur.digital/" aria-label="HandwerksManufaktur"><img src="/assets/logo-hm-quer-schwarz.svg" alt="HandwerksManufaktur" width="137" height="37"></a>
+  <a class="header-left" href="https://handwerksmanufaktur.digital/" aria-label="HandwerksManufaktur"><img src="/assets/logo-hm-quer-schwarz.svg" alt="HandwerksManufaktur" width="137" height="37"></a>
   <div class="header-badge">SHK Onboarding</div>
 </div>
 <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
@@ -549,11 +549,11 @@ body{-webkit-font-smoothing:antialiased}
         <div class="fg">
           <div class="dsgvo-box" onclick="toggleDsgvoSHK()">
             <div class="dsgvo-check" id="dsgvoBoxSHK"></div>
-            <div class="dsgvo-text">Ich habe die <a href="https://handwerksmanufaktur.digital/datenschutz/" target="_blank">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Daten zu. <span style="color:var(--accent)">*</span></div>
+            <div class="dsgvo-text">Ich habe die <a href="https://gewerke.handwerksmanufaktur.digital/datenschutz/" target="_blank">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Daten zu. <span style="color:var(--accent)">*</span></div>
           </div>
           <div class="dsgvo-box" onclick="toggleBildrechteSHK()" style="margin-top:10px">
             <div class="dsgvo-check" id="bildrechteBoxSHK"></div>
-            <div class="dsgvo-text">Ich erkläre für unseren Betrieb: Die HandwerksManufaktur darf die bei uns angefertigten Foto- und Videoaufnahmen, unseren Firmennamen und unser Logo sowie Kundenstimmen, die wir abgeben (z.B. Bewertungen, Interviews, Videos), als Referenz verwenden (z.B. Website, Portfolio, Präsentationen, Social Media). Ich stelle sicher, dass alle abgebildeten Personen – insbesondere unsere Mitarbeiter – vor den Aufnahmen eingewilligt haben, und stelle die HandwerksManufaktur von Ansprüchen Dritter frei. Details siehe <a href="https://shk.handwerksmanufaktur.digital/agb/" target="_blank">§ 16 AGB</a>. <span style="color:var(--accent)">*</span></div>
+            <div class="dsgvo-text">Ich erkläre für unseren Betrieb: Die HandwerksManufaktur darf die bei uns angefertigten Foto- und Videoaufnahmen, unseren Firmennamen und unser Logo sowie Kundenstimmen, die wir abgeben (z.B. Bewertungen, Interviews, Videos), als Referenz verwenden (z.B. Website, Portfolio, Präsentationen, Social Media). Ich stelle sicher, dass alle abgebildeten Personen – insbesondere unsere Mitarbeiter – vor den Aufnahmen eingewilligt haben, und stelle die HandwerksManufaktur von Ansprüchen Dritter frei. Details siehe <a href="https://handwerksmanufaktur.digital/agb/" target="_blank">§ 16 AGB</a>. <span style="color:var(--accent)">*</span></div>
           </div>
           <div style="margin-top:10px;padding:13px 16px;background:rgba(30,144,232,.07);border:1px solid rgba(30,144,232,.28);border-radius:10px;font-size:13.5px;line-height:1.55">
             <b>📄 Vorlage für euer Team</b><br>
@@ -908,7 +908,7 @@ function oeffneEinwilligungSHK() {
     alert('Bitte tragt zuerst im Schritt „Betrieb" euren Firmennamen ein — das Formular läuft auf euren Namen.');
     return;
   }
-  var url = 'https://handwerksmanufaktur.digital/einwilligung/?betrieb=' + encodeURIComponent(betrieb);
+  var url = 'https://gewerke.handwerksmanufaktur.digital/einwilligung/?betrieb=' + encodeURIComponent(betrieb);
   var namen = mitarbeiterNamenSHK();
   if (namen.length) url += '&namen=' + encodeURIComponent(namen.join('|'));
   window.open(url, '_blank', 'noopener');
@@ -922,7 +922,7 @@ function updateEinwLink() {
   if (!a) return;
   const el = document.getElementById('firmaName') || document.getElementById('shkFirma');
   const fn = (el && el.value ? el.value : '').trim();
-  a.href = 'https://shk.handwerksmanufaktur.digital/einwilligung/' + (fn ? '?betrieb=' + encodeURIComponent(fn) : '');
+  a.href = 'https://handwerksmanufaktur.digital/einwilligung/' + (fn ? '?betrieb=' + encodeURIComponent(fn) : '');
 }
 function toggleBildrechteSHK() {
   bildrechteSHK = !bildrechteSHK;

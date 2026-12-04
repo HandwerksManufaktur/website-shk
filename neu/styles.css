@@ -2405,3 +2405,5 @@ main.takt .faq .faq-anker,main.takt .kontakt-neu .wahl{margin-top:var(--kopf-inh
 /* Bewertungs-Laufband: mehr Luft zur nächsten Sektion (Noah, 15.11.2026) */
 main.takt>section.stimmen:not(.hero):not(.uhero):not(.band):not(:last-of-type){padding-bottom:48px!important}
 @media(max-width:760px){main.takt>section.stimmen:not(.hero):not(.uhero):not(.band):not(:last-of-type){padding-bottom:32px!important}}
+/* Hero-Überzeile Startseite größer (Noah, 04.12.2026: „Branchenpartner für SHK-Betriebe … muss noch bisschen größer hervorkommen“) */
+.kick.gross{font-size:clamp(15px,1.35vw,19px);font-weight:650;color:var(--ink);padding:9px 18px 9px 16px;border-radius:999px;background:rgba(255,255,255,.72);box-shadow:0 0 0 1px rgba(11,20,36,.09),0 6px 18px -10px rgba(11,20,36,.25);margin-bottom:24px}.kick.gross::before{width:30px;height:3px}

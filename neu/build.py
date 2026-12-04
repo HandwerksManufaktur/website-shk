@@ -87,7 +87,7 @@ CSS_INLINE = fonts_css() + css_klein((HIER/'styles.css').read_text(encoding='utf
 MESSUNG_KOPF = messung_kopf('shk-v3')
 
 # ── Bausteine ─────────────────────────────────────────────────────────────
-NAV = [('/monteure/', IK['users'], 'Monteure'), ('/auftraege/', IK['bath'], 'Aufträge'), ('/webdesign/', IK['globe'], 'Websites'), ('/ueber-uns/', IK['handshake'], 'Über uns')]   # Websites im Menü seit 14.11.2026 (Noah)
+NAV = [('/monteure/', IK['users'], 'Monteure'), ('/auftraege/', IK['bath'], 'Aufträge'), ('/webdesign/', IK['globe'], 'Websites'), ('https://gewerke.handwerksmanufaktur.digital/', IK['wrench'], 'Andere Gewerke'), ('/ueber-uns/', IK['handshake'], 'Über uns')]   # Websites im Menü seit 14.11.2026 (Noah); „Andere Gewerke“ → gewerke. seit 04.12.2026 (Domain-Tausch)
 
 # Logo-Intro nur auf der Startseite: auf Unterseiten verdeckte es beim Erstbesuch den Inhalt ~2,2 s (LCP mobil 2,8–3,0 s, 27.09.2026)
 INTRO = '<div id="intro" aria-hidden="true"><img src="/assets/logo-hm-quer-weiss.svg" alt="" width="340" height="91"><span class="strich"><i></i></span></div>'
@@ -96,8 +96,8 @@ def kopf(titel, beschreibung, pfad, dunkel=False, schema_extra=None, og=None, no
     canon = f'{DOMAIN}{pfad}'
     robots = 'noindex, nofollow' if (NOINDEX or noindex) else 'index, follow, max-image-preview:large, max-snippet:-1'
     org = {
-        "@type": "ProfessionalService", "@id": "https://gewerke.handwerksmanufaktur.digital/#organization",
-        "name": "HandwerksManufaktur", "legalName": "HANDWERKSMANUFAKTUR LTD", "url": "https://gewerke.handwerksmanufaktur.digital/",
+        "@type": "ProfessionalService", "@id": "https://handwerksmanufaktur.digital/#organization",
+        "name": "HandwerksManufaktur", "legalName": "HANDWERKSMANUFAKTUR LTD", "url": "https://handwerksmanufaktur.digital/",
         "description": "Marketing-Agentur ausschließlich für Handwerksbetriebe im DACH-Raum. Für SHK-Betriebe: Recruiting-Kampagnen für Monteure und Anlagenmechaniker sowie Auftrags-Kampagnen für Badsanierung und Wärmepumpe.",
         "image": f"{DOMAIN}/og-image.jpg", "logo": {"@type": "ImageObject", "url": f"{DOMAIN}/assets/logo-hm-quer-schwarz-1024.png", "width": 1024, "height": 360},
         "telephone": "+4981947174990", "email": MAIL,
@@ -110,8 +110,8 @@ def kopf(titel, beschreibung, pfad, dunkel=False, schema_extra=None, og=None, no
     graph = [org, {"@type": "WebPage", "url": canon, "name": titel, "description": beschreibung, "inLanguage": "de-DE", "isPartOf": {"@type": "WebSite", "url": f"{DOMAIN}/", "name": "HandwerksManufaktur SHK"}}]
     if schema_extra: graph += schema_extra
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
-    links = ''.join(f'<li><a href="{u(p)}">{ic}{n}</a></li>' for p, ic, n in NAV)
-    mlinks = ''.join(f'<a href="{u(p)}">{ic}{n}</a>' for p, ic, n in NAV)
+    links = ''.join(f'<li><a href="{p if p.startswith("http") else u(p)}">{ic}{n}</a></li>' for p, ic, n in NAV)
+    mlinks = ''.join(f'<a href="{p if p.startswith("http") else u(p)}">{ic}{n}</a>' for p, ic, n in NAV)
     return f'''<!DOCTYPE html>
 <html lang="de">
 <head>
@@ -1182,8 +1182,8 @@ def seite_wissen_artikel(a):
               f'<div class="wx-raster">{"".join(wx_karte(x) for x in verwandt)}</div></div></section>')
     url = f"{DOMAIN}/wissen/{a['slug']}/"
     autor = {"@type": "Person", "name": "Noah Seelau", "jobTitle": "Inhaber", "url": f"{DOMAIN}/ueber-uns/", "image": f"{DOMAIN}/assets/team/noah.jpg",
-             "worksFor": {"@id": "https://gewerke.handwerksmanufaktur.digital/#organization"}}
-    art = {"@type": "Article", "headline": html.unescape(a['h1']), "description": a['beschreibung'], "author": autor, "publisher": {"@id": "https://gewerke.handwerksmanufaktur.digital/#organization"},
+             "worksFor": {"@id": "https://handwerksmanufaktur.digital/#organization"}}
+    art = {"@type": "Article", "headline": html.unescape(a['h1']), "description": a['beschreibung'], "author": autor, "publisher": {"@id": "https://handwerksmanufaktur.digital/#organization"},
            "datePublished": a.get('veroeffentlicht', WX_STAND), "dateModified": a.get('aktualisiert') or a.get('veroeffentlicht', WX_STAND), "mainEntityOfPage": url, "inLanguage": "de-DE",
            "image": f"{DOMAIN}/og-image-hm.jpg", "about": a['kategorie'], "audience": {"@type": "BusinessAudience", "audienceType": "SHK-Betriebe (Sanitär, Heizung, Klima)"}}
     if quellen: art["citation"] = [q['url'] for q in quellen]
@@ -1308,7 +1308,7 @@ def region_fall(art, absatz):
 def seite_region(r):
     url = f"{DOMAIN}/{r['slug']}/"
     schema = [{"@type": "Service", "name": f"Recruiting und Auftragsgewinnung für SHK-Betriebe: {r['name']}", "serviceType": "Marketing für SHK-Betriebe (Recruiting von Monteuren, Anfragen für Badsanierung und Wärmepumpe)",
-               "provider": {"@id": "https://gewerke.handwerksmanufaktur.digital/#organization"}, "areaServed": r['gebiet'], "url": url, "description": r['beschreibung'],
+               "provider": {"@id": "https://handwerksmanufaktur.digital/#organization"}, "areaServed": r['gebiet'], "url": url, "description": r['beschreibung'],
                "audience": {"@type": "BusinessAudience", "audienceType": "SHK-Betriebe (Sanitär, Heizung, Klima)"}}] + faq_schema(r['fragen']) + [
               {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": f"{DOMAIN}/"},
                                                               {"@type": "ListItem", "position": 2, "name": r['krumen'], "item": url}]}]

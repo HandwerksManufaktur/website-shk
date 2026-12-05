@@ -5,7 +5,7 @@ lifestyle hindeutet weg … mit den 3 stellen die wir auf der gewerke seite drau
 Aufbau nach jmvision.de/karriere, schlank: Hero → Wer wir sind (Story + drei Zahlen) → Offene Stellen → Gute Gründe →
 Remote mit Struktur → So läuft die Bewerbung → Fragen → Bewerben. Kein Teamfoto-Band, keine Gehaltsbeispiele (haben wir nicht).
 Texte wie der Opener-Funnel (firma/sales-funnel/korrektur-2026-12-01-*.md): Story seit 2019, über 150 Betriebe vertrauen
-uns, Setup 7–17 Uhr flexibel, Kultur-Satz, warme Leads, ungedeckelte Provision zu 100 % ausgezahlt (David Hock, 01.12.),
+uns, Setup 7–17 Uhr flexibel, Kultur-Satz, warme Leads. 🔴 Keine Vergütungsangaben (Fixum, Provision, Beträge) auf der Seite (Noah, 05.12.: „von wie die bezahlt werden muss da jetzt nichts genau mit drauf“),
 Entwicklung Opener → Setter → Closer → Teamleiter. Kurs Agentur Consulting „Karriere Seite Aufbau“: offene Stellen, Werte,
 konkrete Benefits, echte Fotos aus der Arbeit, Schnellbewerbung ohne Lebenslauf.
 Stellen = firma/website/start-neu/karriere.py (gewerke.), für SHK umgeschrieben. Opener bewirbt sich im Opener-Funnel,
@@ -21,8 +21,8 @@ STELLEN = [
     {"id": "opener", "bereich": "Vertrieb", "titel": "Opener (m/w/d)", "kurz": "Opener", "fakten": ["Remote", "Vollzeit", "ab sofort"],
      "satz": "Du sprichst mit Inhabern von SHK-Betrieben und legst Termine für unser Sales-Team.",
      "punkte": ["Hauptsächlich warme Leads und ein Produkt, das funktioniert",
-                "Fixum plus 40 € für jeden gelegten, qualifizierten Termin, dazu Provision bei jedem Abschluss",
-                "Provision nach oben nicht gedeckelt, zu 100 % ausgezahlt",
+                "Skripte, ein klarer Ablauf und Einarbeitung durch Noah",
+                "Entwicklung zum Setter, Closer und Teamleiter möglich",
                 "Erfahrung im Vertrieb ist schön, aber kein Muss"],
      "knopf": "Als Opener bewerben", "href": FUNNEL, "extern": True},
     {"id": "account", "bereich": "Kundenbetreuung", "titel": "Account Manager / Media Buyer (m/w/d)", "kurz": "Account Manager", "fakten": ["Remote", "Vollzeit", "ab sofort"],
@@ -30,19 +30,19 @@ STELLEN = [
      "punkte": ["Kampagnen im Meta-Werbeanzeigenmanager aufsetzen und nachregeln",
                 "Fester Ansprechpartner der Betriebe, vom Start bis zum Kampagnen-Review",
                 "Erfahrung mit Meta-Ads oder in der Kundenbetreuung einer Agentur",
-                "Feste Vergütung, die Höhe klären wir im Gespräch"],
+                "Reports und Auswertungen laufen automatisch"],
      "knopf": "Als Account Manager bewerben", "href": "#bewerben", "extern": False},
     {"id": "backoffice", "bereich": "Backoffice", "titel": "Backoffice & Administration (m/w/d)", "kurz": "Backoffice", "fakten": ["Remote", "Teilzeit möglich", "ab sofort"],
      "satz": "Du hältst uns den Rücken frei: Kundenakten, Termine, Rechnungen und Postfach.",
      "punkte": ["Neue Betriebe aufnehmen: Unterlagen, Zugänge, Termine für Drehtag und Start",
                 "Rechnungen vorbereiten, Belege ordnen, Zahlungen abgleichen",
                 "Du arbeitest ordentlich und vergisst nichts",
-                "Feste Vergütung, die Höhe klären wir im Gespräch"],
+                "Viele Routinen laufen schon automatisch"],
      "knopf": "Als Backoffice bewerben", "href": "#bewerben", "extern": False},
 ]
 
 GRUENDE = [
-    ("euro", "Fixum plus ungedeckelte Provision", "Im Vertrieb verdienst du bei jedem Termin und jedem Abschluss mit. Nach oben nicht gedeckelt, und jede verdiente Provision wird zu 100 % ausgezahlt."),
+    ("users", "Ein Kernteam, das sich pusht", "Wir sind klein, und jeder gibt Vollgas. Was bei einem funktioniert, teilen wir direkt mit allen."),
     ("phone", "Warme Leads", "Du rufst hauptsächlich Betriebe an, die sich schon für uns interessiert haben. Dazu ein Skript, das funktioniert, und ein klarer Ablauf."),
     ("rocket", "Deine Entwicklung", "Wir bauen gerade aktiv unser Sales-Team auf. Du kannst dich vom Opener zum Setter und später zum Closer weiterentwickeln. Wer dabei gut performt, kann bei uns Teamleiter werden."),
     ("target", "Persönliches Sales-Coaching", "Noah arbeitet dich selbst ein. 1:1-Feedback und enge Betreuung, mit Wissen aus fünfstelligen Coachings."),
@@ -67,7 +67,6 @@ ABLAUF = [
 FRAGEN = [
     ("Brauche ich Erfahrung?", "Als Opener nicht, du wirst eingearbeitet. Im Account Management hilft Erfahrung mit Meta-Ads, im Backoffice Erfahrung im Büro."),
     ("Wo und wann arbeite ich?", "Remote, von zu Hause. Deine Stunden planst du montags bis freitags zwischen 7 und 17 Uhr flexibel. Während der Arbeitszeit brauchst du einen ruhigen Arbeitsplatz und stabiles Internet."),
-    ("Wie wird bezahlt?", "Als Opener bekommst du ein Fixum plus 40 € für jeden gelegten, qualifizierten Termin und eine Provision bei jedem Abschluss. Die Provision ist nach oben nicht gedeckelt und wird zu 100 % ausgezahlt. Account Management und Backoffice haben eine feste Vergütung, die Höhe klären wir im Gespräch."),
     ("Muss ich einen Lebenslauf schicken?", "Nein. Ein paar kurze Fragen reichen, den Rest klären wir im Gespräch."),
     ("Wird meine Bewerbung vertraulich behandelt?", "Ja. Deine Angaben sieht nur Noah, und wir nutzen sie nur für deine Bewerbung."),
     ("Kann ich mich initiativ bewerben?", "Ja. Wähl im Formular unten „Initiativ“ und schreib kurz, was du mitbringst."),
@@ -99,13 +98,13 @@ def seite_karriere(kopf, fuss, faq, ic, u, domain):
                "directApply": not s['extern'], "url": f"{domain}/karriere/#stelle-{s['id']}"} for s in STELLEN]
 
     h = kopf('Karriere bei der HandwerksManufaktur: Jobs im Vertrieb, Remote',
-             'Offene Stellen: Opener im Vertrieb, Account Manager und Backoffice. Remote, Fixum plus ungedeckelte Provision, warme Leads. Bewerbung ohne Lebenslauf.',
+             'Offene Stellen: Opener im Vertrieb, Account Manager und Backoffice. Remote, warme Leads, kleines Kernteam. Bewerbung ohne Lebenslauf.',
              '/karriere/', schema_extra=schema)
     h = h.replace('<main>', '<main class="takt kr-seite">', 1)
 
     body = f'''<section class="hero kr-hero" id="start"><div class="wrap"><div class="kr-hero-grid">
   <div class="kr-hero-text"><p class="kick rv">Karriere · Remote · Vollzeit</p><h1 class="h-xl rv" data-d="1">Werde Teil <span class="em k">unseres Teams.</span></h1>
-  <p class="lead rv" data-d="2">Wir bauen gerade unser Sales-Team auf. Fixum plus ungedeckelte Provision, hauptsächlich warme Leads und ein kleines Kernteam, das Vollgas gibt.</p>
+  <p class="lead rv" data-d="2">Wir bauen gerade unser Sales-Team auf. Hauptsächlich warme Leads, ein klarer Ablauf und ein kleines Kernteam, das Vollgas gibt.</p>
   <div class="hero-cta rv" data-d="3"><a class="btn btn-ink btn-lg" href="#stellen">Offene Stellen ansehen <span aria-hidden="true">→</span></a></div></div>
   <figure class="kr-hero-bild rv" data-d="2"><img src="/assets/karriere/buero-noah-1400.webp" srcset="/assets/karriere/buero-noah-800.webp 800w, /assets/karriere/buero-noah-1400.webp 1400w" sizes="(max-width:900px) 100vw, 48vw" alt="Noah Seelau am Schreibtisch im Büro" width="1400" height="933" fetchpriority="high" style="object-position:62% 40%"></figure>
 </div></div></section>
@@ -122,7 +121,7 @@ def seite_karriere(kopf, fuss, faq, ic, u, domain):
   <p class="kr-initiativ rv">Nichts Passendes dabei? <a href="#bewerben" data-stelle="Initiativ">Initiativ bewerben <span aria-hidden="true">→</span></a></p>
 </div></section>
 <section class="sec kr-gruende-sek" id="gruende"><div class="wrap">
-  <div class="sec-kopf"><div><p class="kick rv">Was wir bieten</p><h2 class="d rv">Gute Gründe <span class="em k">für uns.</span></h2></div><p class="lead rv">Wer bei uns liefert, bekommt mehr zurück als ein Gehalt.</p></div>
+  <div class="sec-kopf"><div><p class="kick rv">Was wir bieten</p><h2 class="d rv">Gute Gründe <span class="em k">für uns.</span></h2></div><p class="lead rv">Was dich bei uns erwartet.</p></div>
   <div class="kr-gruende">{gruende}</div>
 </div></section>
 <section class="sec kr-remote" id="remote"><div class="wrap"><div class="kr-remote-grid">

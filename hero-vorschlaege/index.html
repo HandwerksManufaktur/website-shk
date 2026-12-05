@@ -1,0 +1,139 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Hero-Vorschläge · HandwerksManufaktur</title>
+<style>@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:optional;src:url('/fonts/sub/inter-v20-latin_latin-ext-regular.woff2') format('woff2');} @font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:optional;src:url('/fonts/sub/inter-v20-latin_latin-ext-500.woff2') format('woff2');} @font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/sub/inter-v20-latin_latin-ext-600.woff2') format('woff2');} @font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/sub/inter-v20-latin_latin-ext-700.woff2') format('woff2');} @font-face{font-family:'Inter';font-style:normal;font-weight:800;font-display:swap;src:url('/fonts/sub/inter-v20-latin_latin-ext-800.woff2') format('woff2');} @font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/sub/instrument-serif-v5-latin_latin-ext-regular.woff2') format('woff2');} @font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url('/fonts/sub/instrument-serif-v5-latin_latin-ext-italic.woff2') format('woff2');} @font-face{font-family:'Archivo';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/sub/archivo-latin-700.woff2') format('woff2');} @font-face{font-family:'Archivo';font-style:normal;font-weight:800;font-display:swap;src:url('/fonts/sub/archivo-latin-800.woff2') format('woff2');}@font-face{font-family:'Inter Fallback';src:local('Arial');size-adjust:107.09%;ascent-override:90.46%;descent-override:22.52%;line-gap-override:0%}@font-face{font-family:'Archivo Fallback';src:local('Arial');size-adjust:111.04%;ascent-override:79.07%;descent-override:18.91%;line-gap-override:0%}@font-face{font-family:'Archivo Fallback';font-weight:700;src:local('Arial Bold'),local('Arial-BoldMT');size-adjust:99.70%;ascent-override:88.06%;descent-override:21.06%;line-gap-override:0%}@font-face{font-family:'Archivo Fallback';font-weight:800;src:local('Arial Bold'),local('Arial-BoldMT');size-adjust:104.50%;ascent-override:84.02%;descent-override:20.10%;line-gap-override:0%}@font-face{font-family:'Instrument Serif Fallback';src:local('Times New Roman');size-adjust:87.40%;ascent-override:113.28%;descent-override:35.47%;line-gap-override:0%}@font-face{font-family:'Instrument Serif Fallback';font-style:italic;src:local('Times New Roman Italic'),local('TimesNewRomanPS-ItalicMT');size-adjust:90.50%;ascent-override:109.39%;descent-override:34.25%;line-gap-override:0%}
+:root{--ink:#0B1424;--sub:#4A5666;--kalt:#1E90E8;--warm:#F5762B;--night:#0B1424;--night-sub:#9AA8BC;--paper:#F5F7FA;
+--regler:linear-gradient(90deg,#1E90E8 0%,#7A7EC8 50%,#F5762B 100%);--f:'Inter',system-ui,sans-serif;--fh:'Archivo','Inter',sans-serif}
+*{box-sizing:border-box;margin:0}
+html{background:var(--paper)}
+body{font-family:var(--f);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:clip}
+.einleitung{max-width:1240px;margin:0 auto;padding:40px 24px 24px}
+.einleitung h2{font-family:var(--fh);font-weight:800;font-size:clamp(26px,3vw,36px);letter-spacing:-.03em}
+.einleitung p{color:var(--sub);margin-top:8px;font-size:16px}
+.var{position:relative;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;border-top:1px solid rgba(11,20,36,.08)}
+.var.dunkel{background:#0E1320;color:#fff}
+.var.hell{background:linear-gradient(180deg,#EEF4FB 0%,#F7F4F1 100%)}
+.nr{position:absolute;left:16px;bottom:16px;z-index:20;display:flex;align-items:center;gap:10px;background:#fff;color:var(--ink);
+ font-size:14px;font-weight:600;padding:6px 14px 6px 6px;border-radius:999px;box-shadow:0 6px 24px -8px rgba(0,0,0,.35)}
+.nr b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-size:15px}
+.leiste{position:relative;z-index:10;display:flex;align-items:center;justify-content:space-between;max-width:1240px;width:100%;margin:0 auto;padding:22px 24px}
+.leiste img{height:34px;width:auto}
+.leiste nav{display:flex;gap:26px;align-items:center;font-size:15px;font-weight:600}
+.leiste .nav-cta{background:var(--ink);color:#fff;padding:11px 20px;border-radius:999px}
+.dunkel .leiste .nav-cta{background:#fff;color:var(--ink)}
+.kick{display:inline-flex;align-items:center;gap:10px;font-size:clamp(15px,1.35vw,19px);font-weight:650;color:var(--ink);padding:9px 18px 9px 16px;
+ border-radius:999px;background:rgba(255,255,255,.75);box-shadow:0 0 0 1px rgba(11,20,36,.09),0 6px 18px -10px rgba(11,20,36,.25);margin-bottom:22px}
+.kick::before{content:"";width:30px;height:3px;border-radius:2px;background:var(--regler)}
+.dunkel .kick{background:rgba(255,255,255,.1);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.18);backdrop-filter:blur(10px)}
+h1{font-family:var(--fh);font-weight:800;letter-spacing:-.045em;line-height:.98;font-size:clamp(40px,6.2vw,92px)}
+.wechsel{background:linear-gradient(90deg,#1E90E8,#4FA9F0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dunkel .wechsel{background:linear-gradient(90deg,#5DB2F4,#8FCBF8);-webkit-background-clip:text;background-clip:text}
+.live{display:block;font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--warm);font-size:clamp(34px,4.6vw,68px);letter-spacing:-.01em;line-height:1.1;margin-top:6px}
+.lead{font-size:clamp(17px,1.4vw,20px);line-height:1.55;color:var(--sub);max-width:600px;margin-top:22px}
+.dunkel .lead{color:#C9D2DE}
+.cta{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;font-weight:650;font-size:17px;padding:17px 28px;border-radius:999px;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(11,20,36,.5)}
+.dunkel .btn{background:#fff;color:var(--ink)}
+.google{margin-top:22px;font-size:15px;color:var(--sub)}.dunkel .google{color:#C9D2DE}
+.sterne{color:#F2B33D;letter-spacing:2px}
+.text.mitte{text-align:center;margin:0 auto;display:flex;flex-direction:column;align-items:center}
+.text.mitte .lead{margin-left:auto;margin-right:auto}
+.text.mitte .cta{justify-content:center}
+video{display:block;width:100%;height:100%;object-fit:cover;background:#1a2233}
+figure{margin:0}
+
+/* 1 Drei Säulen dunkel */
+.v1 .saeulen{position:absolute;top:0;bottom:0;right:0;left:46%;display:flex;gap:18px;align-items:flex-end;justify-content:flex-end;padding:0 48px 0 0}
+.v1::before{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(90deg,#0E1320 0%,#0E1320 36%,rgba(14,19,32,.55) 45%,rgba(14,19,32,0) 50%)}
+.v1 .saeule{position:relative;width:33%;overflow:hidden;border-radius:18px 18px 0 0;transform-origin:bottom;animation:hoch 1.1s cubic-bezier(.2,.8,.2,1) both}
+.v1 .s1{height:62%;clip-path:polygon(0 12%,100% 0,100% 100%,0 100%);animation-delay:.05s}
+.v1 .s2{height:78%;clip-path:polygon(0 12%,100% 0,100% 100%,0 100%);animation-delay:.2s}
+.v1 .s3{height:92%;clip-path:polygon(0 10%,100% 0,100% 100%,0 100%);animation-delay:.35s}
+.v1 .saeule::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,19,32,.15) 0%,rgba(14,19,32,.05) 40%,rgba(14,19,32,.85) 100%)}
+.v1 figcaption{position:absolute;left:24px;top:18%;z-index:2;color:#fff;display:flex;flex-direction:column;gap:2px}
+.v1 figcaption b{font-size:17px}.v1 figcaption small{font-size:14px;color:#D6DDE7}
+.v1 .text{position:relative;z-index:5;margin:auto 0;padding:24px 24px 96px max(24px,calc((100vw - 1240px)/2 + 24px));max-width:760px}
+.v1 h1,.v4 h1,.v5 h1{font-size:clamp(40px,5vw,78px)}
+.v1 h1{text-shadow:0 2px 30px rgba(0,0,0,.45)}
+@keyframes hoch{from{transform:translateY(40%);opacity:0}to{transform:none;opacity:1}}
+
+/* 2 Vollbild-Film */
+.v2 .hinten{position:absolute;inset:0;z-index:0}
+.v2 .schleier{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at 50% 55%,rgba(10,14,24,.55) 0%,rgba(10,14,24,.78) 70%),linear-gradient(180deg,rgba(10,14,24,.5),rgba(10,14,24,.2) 40%,rgba(10,14,24,.8))}
+.v2 .text{position:relative;z-index:2;margin:auto;padding:24px 24px 110px;max-width:1000px}
+.v2 .quelle{position:absolute;right:24px;bottom:22px;z-index:3;font-size:13px;color:#B7C2D1}
+
+/* 3 Hell + Filmband */
+.v3 .text{padding:5vh 24px 0;max-width:1000px}
+.v3 .band{display:flex;gap:16px;justify-content:center;align-items:flex-end;margin-top:auto;padding:48px 0 0;width:118%;margin-left:-9%}
+.v3 .kachel{flex:1;overflow:hidden;border-radius:20px 20px 0 0;height:230px;box-shadow:0 20px 40px -20px rgba(11,20,36,.35)}
+.v3 .k1,.v3 .k5{height:290px}.v3 .k3{height:330px}.v3 .k0,.v3 .k6{height:200px}
+
+/* 4 Geteilt + Bento */
+.geteilt{display:grid;grid-template-columns:1.02fr 1fr;gap:48px;align-items:center;max-width:1240px;width:100%;margin:auto;padding:24px 24px 96px}
+.v4 .bento{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:280px 190px;gap:14px}
+.v4 .bento figure{position:relative;overflow:hidden;border-radius:22px;box-shadow:0 24px 50px -28px rgba(11,20,36,.45)}
+.v4 .b-gross{grid-row:1;grid-column:1/4}
+.v4 figcaption{position:absolute;left:14px;bottom:12px;background:rgba(255,255,255,.92);color:var(--ink);font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px}
+
+/* 5 Säulen wie im Logo */
+.v5 .pfeiler-reihe{display:flex;gap:16px;align-items:flex-end;height:560px}
+.v5 .pfeiler{position:relative;flex:1;overflow:hidden;border-radius:16px;animation:hoch 1.1s cubic-bezier(.2,.8,.2,1) both;box-shadow:0 30px 60px -30px rgba(11,20,36,.5)}
+.v5 .p1{height:58%;animation-delay:.05s}.v5 .p2{height:79%;animation-delay:.2s}.v5 .p3{height:100%;animation-delay:.35s}
+.v5 figcaption{position:absolute;left:12px;bottom:12px;background:#fff;color:var(--ink);font-size:14px;font-weight:650;padding:6px 13px;border-radius:999px}
+
+@media (max-width:900px){
+ .leiste nav span:not(.nav-cta){display:none}
+ .leiste img{height:28px}
+ .geteilt{grid-template-columns:1fr;gap:32px;padding-bottom:90px}
+ .v1 .saeulen{position:relative;inset:auto;left:auto;height:300px;padding:0 16px;gap:10px;margin-top:8px}
+ .v1::before{display:none}
+ .v1 .saeule{width:33%}
+ .v1 figcaption{left:12px;top:16%}.v1 figcaption b{font-size:14px}.v1 figcaption small{display:none}
+ .v1 .text{padding:28px 20px 96px}
+ .v3 .band{width:150%;margin-left:-25%;gap:10px}.v3 .kachel{height:150px}.v3 .k3{height:200px}.v3 .k1,.v3 .k5{height:175px}.v3 .k0,.v3 .k6{height:130px}
+ .v4 .bento{grid-template-rows:210px 120px}
+ .v5 .pfeiler-reihe{height:340px;gap:10px}
+ .v5 figcaption{font-size:12px;padding:4px 10px}
+ .v2 .quelle{left:16px;right:auto;bottom:auto;top:84px}
+ .v4 figcaption{font-size:11px;padding:4px 9px;white-space:nowrap;left:8px;bottom:8px}
+}
+@media (prefers-reduced-motion:reduce){.v1 .saeule,.v5 .pfeiler{animation:none}}
+</style></head><body>
+<div class="einleitung"><h2>Fünf Vorschläge für den Hero</h2><p>Texte wie heute live. Filme aus Entenmann und FISCHER. Nummer unten links.</p></div>
+<section class="var v1 dunkel"><div class="nr" aria-hidden="true"><b>1</b>Drei Säulen, wie auf der alten HWM-Seite</div><header class="leiste"><img src="/assets/logo-hm-quer-weiss.svg" alt="HandwerksManufaktur" width="170" height="46"><nav><span>Monteure</span><span>Aufträge</span><span>Websites</span><span>Über uns</span><span class="nav-cta">Potenzialanalyse</span></nav></header>
+  <div class="saeulen"><figure class="saeule s1"><video class="" muted playsinline preload="none" poster="/hero-vorschlaege/v/e-speicher.jpg" data-folge="e-speicher|f-monteur|e-heizung" data-quelle="/hero-vorschlaege/v/e-speicher.mp4"></video><figcaption><b>Monteure.</b><small>Bewerbungen aus deinem Umkreis</small></figcaption></figure><figure class="saeule s2"><video class="" muted playsinline preload="none" poster="/hero-vorschlaege/v/f-bad.jpg" data-folge="f-bad|f-sanierung|e-bad" data-quelle="/hero-vorschlaege/v/f-bad.mp4"></video><figcaption><b>Aufträge.</b><small>Bad &amp; Wärmepumpe</small></figcaption></figure><figure class="saeule s3"><video class="" muted playsinline preload="none" poster="/hero-vorschlaege/v/e-inhaber.jpg" data-folge="e-inhaber|e-wagen|f-team" data-quelle="/hero-vorschlaege/v/e-inhaber.mp4"></video><figcaption><b>Website.</b><small>Gebaut für dein Gewerk</small></figcaption></figure></div>
+  <div class="text"><p class="kick">Branchenpartner für SHK-Betriebe</p><h1>Mehr <span class="wechsel" data-woerter="Bad-Aufträge|Monteure|Heizungs-Aufträge">Bad-Aufträge</span><br>aus deinem Umkreis.</h1><p class="lead">Wir bringen dir Monteure und Aufträge für Bad und Wärmepumpe aus deinem Umkreis und bauen die Website dazu.</p><div class="cta"><a class="btn" href="/potenzialanalyse/">Erstgespräch vereinbaren <span aria-hidden="true">→</span></a></div><p class="google"><span class="sterne" aria-hidden="true">★★★★★</span> <b>5,0</b> bei Google</p></div>
+</section><section class="var v2 dunkel"><div class="nr" aria-hidden="true"><b>2</b>Vollbild-Film aus Fischer und Entenmann</div><header class="leiste"><img src="/assets/logo-hm-quer-weiss.svg" alt="HandwerksManufaktur" width="170" height="46"><nav><span>Monteure</span><span>Aufträge</span><span>Websites</span><span>Über uns</span><span class="nav-cta">Potenzialanalyse</span></nav></header>
+  <video class="hinten" muted playsinline loop preload="none" poster="/hero-vorschlaege/v/film.jpg" data-folge="film" data-quelle="/hero-vorschlaege/v/film.mp4"></video><div class="schleier"></div>
+  <div class="text mitte"><p class="kick">Branchenpartner für SHK-Betriebe</p><h1>Mehr <span class="wechsel" data-woerter="Bad-Aufträge|Monteure|Heizungs-Aufträge">Bad-Aufträge</span><br>aus deinem Umkreis.</h1><span class="live">Live in unter 2 Wochen.</span><p class="lead">Wir bringen dir Monteure und Aufträge für Bad und Wärmepumpe aus deinem Umkreis und bauen die Website dazu.</p><div class="cta"><a class="btn" href="/potenzialanalyse/">Erstgespräch vereinbaren <span aria-hidden="true">→</span></a></div><p class="google"><span class="sterne" aria-hidden="true">★★★★★</span> <b>5,0</b> bei Google</p></div>
+  <p class="quelle">Im Film: Entenmann Haustechnik · FISCHER Bad Heizung Solar</p>
+</section><section class="var v3 hell"><div class="nr" aria-hidden="true"><b>3</b>Heller Hero, darunter Filmband</div><header class="leiste"><img src="/assets/logo-hm-quer-schwarz.svg" alt="HandwerksManufaktur" width="170" height="46"><nav><span>Monteure</span><span>Aufträge</span><span>Websites</span><span>Über uns</span><span class="nav-cta">Potenzialanalyse</span></nav></header>
+  <div class="text mitte"><p class="kick">Branchenpartner für SHK-Betriebe</p><h1>Mehr <span class="wechsel" data-woerter="Bad-Aufträge|Monteure|Heizungs-Aufträge">Bad-Aufträge</span><br>aus deinem Umkreis.</h1><span class="live">Live in unter 2 Wochen.</span><p class="lead">Wir bringen dir Monteure und Aufträge für Bad und Wärmepumpe aus deinem Umkreis und bauen die Website dazu.</p><div class="cta"><a class="btn" href="/potenzialanalyse/">Erstgespräch vereinbaren <span aria-hidden="true">→</span></a></div></div>
+  <div class="band"><figure class="kachel k0"><video class="" muted playsinline loop preload="none" poster="/hero-vorschlaege/v/f-team.jpg" data-folge="f-team" data-quelle="/hero-vorschlaege/v/f-team.mp4"></video></figure><figure class="kachel k1"><video class="" muted playsinline loop preload="none" poster="/hero-vorschlaege/v/e-flex.jpg" data-folge="e-flex" data-quelle="/hero-vorschlaege/v/e-flex.mp4"></video></figure><figure class="kachel k2"><video class="" muted playsinline loop preload="none" poster="/hero-vorschlaege/v/f-bad.jpg" data-folge="f-bad" data-quelle="/hero-vorschlaege/v/f-bad.mp4"></video></figure><figure class="kachel k3"><video class="" muted playsinline loop preload="none" poster="/hero-vorschlaege/v/e-wagen.jpg" data-folge="e-wagen" data-quelle="/hero-vorschlaege/v/e-wagen.mp4"></video></figure><figure class="kachel k4"><video class="" muted playsinline loop preload="none" poster="/hero-vorschlaege/v/f-heizung.jpg" data-folge="f-heizung" data-quelle="/hero-vorschlaege/v/f-heizung.mp4"></video></figure><figure class="kachel k5"><video class="" muted playsinline loop preload="none" poster="/hero-vorschlaege/v/e-speicher.jpg" data-folge="e-speicher" data-quelle="/hero-vorschlaege/v/e-speicher.mp4"></video></figure><figure class="kachel k6"><video class="" muted playsinline loop preload="none" poster="/hero-vorschlaege/v/f-wagen.jpg" data-folge="f-wagen" data-quelle="/hero-vorschlaege/v/f-wagen.mp4"></video></figure></div>
+</section><section class="var v4 hell"><div class="nr" aria-hidden="true"><b>4</b>Text links, Kacheln mit Filmen rechts</div><header class="leiste"><img src="/assets/logo-hm-quer-schwarz.svg" alt="HandwerksManufaktur" width="170" height="46"><nav><span>Monteure</span><span>Aufträge</span><span>Websites</span><span>Über uns</span><span class="nav-cta">Potenzialanalyse</span></nav></header>
+  <div class="geteilt">
+    <div class="text"><p class="kick">Branchenpartner für SHK-Betriebe</p><h1>Mehr <span class="wechsel" data-woerter="Bad-Aufträge|Monteure|Heizungs-Aufträge">Bad-Aufträge</span><br>aus deinem Umkreis.</h1><span class="live">Live in unter 2 Wochen.</span><p class="lead">Wir bringen dir Monteure und Aufträge für Bad und Wärmepumpe aus deinem Umkreis und bauen die Website dazu.</p><div class="cta"><a class="btn" href="/potenzialanalyse/">Erstgespräch vereinbaren <span aria-hidden="true">→</span></a></div><p class="google"><span class="sterne" aria-hidden="true">★★★★★</span> <b>5,0</b> bei Google</p></div>
+    <div class="bento">
+      <figure class="b-gross"><video class="" muted playsinline preload="none" poster="/hero-vorschlaege/v/f-team.jpg" data-folge="f-team|f-wagen" data-quelle="/hero-vorschlaege/v/f-team.mp4"></video><figcaption>FISCHER · Chemnitz</figcaption></figure>
+      <figure class="b-a"><video class="" muted playsinline preload="none" poster="/hero-vorschlaege/v/e-flex.jpg" data-folge="e-flex|e-speicher" data-quelle="/hero-vorschlaege/v/e-flex.mp4"></video></figure>
+      <figure class="b-b"><video class="" muted playsinline preload="none" poster="/hero-vorschlaege/v/f-bad.jpg" data-folge="f-bad|f-sanierung" data-quelle="/hero-vorschlaege/v/f-bad.mp4"></video></figure>
+      <figure class="b-c"><video class="" muted playsinline preload="none" poster="/hero-vorschlaege/v/e-inhaber.jpg" data-folge="e-inhaber|e-wagen" data-quelle="/hero-vorschlaege/v/e-inhaber.mp4"></video><figcaption>Entenmann · Weilheim</figcaption></figure>
+    </div>
+  </div>
+</section><section class="var v5 hell"><div class="nr" aria-hidden="true"><b>5</b>Drei Säulen wie im Logo, heller Grund</div><header class="leiste"><img src="/assets/logo-hm-quer-schwarz.svg" alt="HandwerksManufaktur" width="170" height="46"><nav><span>Monteure</span><span>Aufträge</span><span>Websites</span><span>Über uns</span><span class="nav-cta">Potenzialanalyse</span></nav></header>
+  <div class="geteilt">
+    <div class="text"><p class="kick">Branchenpartner für SHK-Betriebe</p><h1>Mehr <span class="wechsel" data-woerter="Bad-Aufträge|Monteure|Heizungs-Aufträge">Bad-Aufträge</span><br>aus deinem Umkreis.</h1><span class="live">Live in unter 2 Wochen.</span><p class="lead">Wir bringen dir Monteure und Aufträge für Bad und Wärmepumpe aus deinem Umkreis und bauen die Website dazu.</p><div class="cta"><a class="btn" href="/potenzialanalyse/">Erstgespräch vereinbaren <span aria-hidden="true">→</span></a></div><p class="google"><span class="sterne" aria-hidden="true">★★★★★</span> <b>5,0</b> bei Google</p></div>
+    <div class="pfeiler-reihe"><figure class="pfeiler p1"><video class="" muted playsinline preload="none" poster="/hero-vorschlaege/v/f-monteur.jpg" data-folge="f-monteur|e-heizung" data-quelle="/hero-vorschlaege/v/f-monteur.mp4"></video><figcaption>Monteure</figcaption></figure><figure class="pfeiler p2"><video class="" muted playsinline preload="none" poster="/hero-vorschlaege/v/f-bad.jpg" data-folge="f-bad|e-bad" data-quelle="/hero-vorschlaege/v/f-bad.mp4"></video><figcaption>Aufträge</figcaption></figure><figure class="pfeiler p3"><video class="" muted playsinline preload="none" poster="/hero-vorschlaege/v/e-wagen.jpg" data-folge="e-wagen|f-team" data-quelle="/hero-vorschlaege/v/e-wagen.mp4"></video><figcaption>Website</figcaption></figure></div>
+  </div>
+</section>
+<script>
+// Wechselwort wie live (Bad-Aufträge → Monteure → Heizungs-Aufträge)
+document.querySelectorAll('.wechsel').forEach(el=>{const w=el.dataset.woerter.split('|');let i=0;
+ setInterval(()=>{i=(i+1)%w.length;el.style.opacity=0;setTimeout(()=>{el.textContent=w[i];el.style.opacity=1},250)},2600);el.style.transition='opacity .25s'});
+// Videos erst laden, wenn sichtbar; mehrere Clips nacheinander
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;
+ if(e.isIntersecting){if(!v.src){v.src=v.dataset.quelle}v.play().catch(()=>{})}else v.pause()}),{rootMargin:'200px'});
+document.querySelectorAll('video[data-quelle]').forEach(v=>{io.observe(v);const f=v.dataset.folge.split('|');
+ if(f.length>1){let i=0;v.addEventListener('ended',()=>{i=(i+1)%f.length;v.src='/hero-vorschlaege/v/'+f[i]+'.mp4';v.play().catch(()=>{})})}});
+</script></body></html>

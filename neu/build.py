@@ -87,7 +87,7 @@ CSS_INLINE = fonts_css() + css_klein((HIER/'styles.css').read_text(encoding='utf
 MESSUNG_KOPF = messung_kopf('shk-v3')
 
 # ── Bausteine ─────────────────────────────────────────────────────────────
-NAV = [('/monteure/', IK['users'], 'Monteure'), ('/auftraege/', IK['bath'], 'Aufträge'), ('/webdesign/', IK['globe'], 'Websites'), ('https://gewerke.handwerksmanufaktur.digital/', IK['wrench'], 'Andere Gewerke'), ('/ueber-uns/', IK['handshake'], 'Über uns')]   # Websites im Menü seit 14.11.2026 (Noah); „Andere Gewerke“ → gewerke. seit 04.12.2026 (Domain-Tausch)
+NAV = [('/monteure/', IK['users'], 'Monteure'), ('/auftraege/', IK['bath'], 'Aufträge'), ('/webdesign/', IK['globe'], 'Websites'), ('/ueber-uns/', IK['handshake'], 'Über uns')]   # Websites im Menü seit 14.11.2026 (Noah); „Andere Gewerke“ nur im Fuß (Noah, 05.12.2026: „braucht nicht oben in der menüzeile sein“)
 
 # Logo-Intro nur auf der Startseite: auf Unterseiten verdeckte es beim Erstbesuch den Inhalt ~2,2 s (LCP mobil 2,8–3,0 s, 27.09.2026)
 INTRO = '<div id="intro" aria-hidden="true"><img src="/assets/logo-hm-quer-weiss.svg" alt="" width="340" height="91"><span class="strich"><i></i></span></div>'
@@ -173,7 +173,7 @@ def fuss():
       <div><h4>Handwerks&shy;Manufaktur</h4><ul>
         <li><a href="{u('/ueber-uns/')}">{ic('handshake')}Über uns</a></li>
         <li><a href="{u('/wissen/')}">{ic('docs')}Wissen &amp; Ratgeber</a></li>
-        <li><a href="https://gewerke.handwerksmanufaktur.digital/">{ic('globe')}Webdesign für Handwerk</a></li>
+        <li><a href="https://gewerke.handwerksmanufaktur.digital/">{ic('globe')}Andere Gewerke</a></li>
       </ul></div>
       <div><h4>Kontakt</h4><ul>
         <li><a href="{TEL_HREF}">{ic('phone')}{TEL}</a></li>
@@ -479,8 +479,9 @@ ESS_LOGO = '/assets/logos-box/erwin-schmidt.png'
 SEN_LOGO = '/assets/logos-box/senftleben.png'
 SUS_LOGO = '/assets/logos-box/sussmann.png'
 STI_LOGO = '/assets/logos-box/stimpfle.png'
+FIS_LOGO = '/assets/logos-box/fischer.png'
 
-ICON = {'mit Erfahrung im Fach': IK['wrench'], 'Stelle: Anlagenmechaniker': IK['hardhat'], 'Erster Auftrag nach gut 2 Wochen': IK['euro'], 'Bewerbungen': IK['inbox'], 'Stelle besetzt': IK['check'], 'Wochen Laufzeit': IK['clock'], 'Aufrufe im Umkreis': IK['eye'], 'Bad-Anfragen': IK['bath'], 'Vor-Ort-Termine': IK['pin'], 'Erster Auftrag': IK['euro'], 'Tage Kampagne': IK['clock'], 'Tage Laufzeit': IK['clock'], 'Tage bis dahin': IK['clock'], 'Stelle: Lohn &amp; Buchhaltung': IK['check'], 'Aufrufe im 25-km-Umkreis': IK['eye'], 'Bad-Anfragen über den Funnel': IK['bath'], 'Vor-Ort-Termine in 2 Monaten': IK['pin'], 'Wochen Kampagnen-Laufzeit': IK['clock'], 'Stelle besetzt: Anlagenmechaniker SHK': IK['check'], 'Auftrag: Teilsanierung Bad': IK['euro'], 'Bad-Anfragen in 2 Monaten': IK['bath'], 'Bad-Anfragen in 2 Wochen': IK['bath'], 'Aufrufe im 25-km-Umkreis ': IK['eye']}
+ICON = {'Projekte im Angebot': IK['pin'], 'Größtes Angebot, ca.': IK['clock'], 'Umkreis': IK['pin'], 'mit Erfahrung im Fach': IK['wrench'], 'Stelle: Anlagenmechaniker': IK['hardhat'], 'Erster Auftrag nach gut 2 Wochen': IK['euro'], 'Bewerbungen': IK['inbox'], 'Stelle besetzt': IK['check'], 'Wochen Laufzeit': IK['clock'], 'Aufrufe im Umkreis': IK['eye'], 'Bad-Anfragen': IK['bath'], 'Vor-Ort-Termine': IK['pin'], 'Erster Auftrag': IK['euro'], 'Tage Kampagne': IK['clock'], 'Tage Laufzeit': IK['clock'], 'Tage bis dahin': IK['clock'], 'Stelle: Lohn &amp; Buchhaltung': IK['check'], 'Aufrufe im 25-km-Umkreis': IK['eye'], 'Bad-Anfragen über den Funnel': IK['bath'], 'Vor-Ort-Termine in 2 Monaten': IK['pin'], 'Wochen Kampagnen-Laufzeit': IK['clock'], 'Stelle besetzt: Anlagenmechaniker SHK': IK['check'], 'Auftrag: Teilsanierung Bad': IK['euro'], 'Bad-Anfragen in 2 Monaten': IK['bath'], 'Bad-Anfragen in 2 Wochen': IK['bath'], 'Aufrufe im 25-km-Umkreis ': IK['eye']}
 def zahl_html(b, s, k):
     ic = ICON.get(s, '')
     zi = f'<span class="zi" aria-hidden="true">{ic}</span>' if ic else ''
@@ -525,16 +526,17 @@ def kaskade(variante='senftleben', kick_neu=None):
   </div></section>'''
 
 def fallstudien_teaser():
-    # Fünf Fallstudien, 3 oben + 2 unten (Noah, 14.11.2026: „oben 3 hinmacht … und dann unten 2“), Bilder aus den Shootings statt Video-Standbild
+    # Sechs Fallstudien, 3 + 3 (seit 05.12.2026 mit Fischer; vorher 3 oben + 2 unten, Noah 14.11.2026), Bilder aus den Shootings statt Video-Standbild
     return f'''<section class="fall" id="fallstudien">
   <div class="wrap">
     <div class="sec-kopf"><div><p class="kick rv">Fallstudien</p><h2 class="d rv">Ergebnisse <span class="em w">unserer Kunden.</span></h2></div><figure class="kopf-zitat rv"><blockquote>„Dass so schnell so viele Anfragen kommen, hätte ich nicht gedacht.“</blockquote><figcaption>Benjamin Senftleben · Senftleben Haustechnik</figcaption></figure></div>
-    <div class="fall-grid drei fuenf">
+    <div class="fall-grid drei">
       {fall_karte(ESS_LOGO, 'Erwin Schmidt &amp; Sohn', 'Sindelfingen · SHK-Familienbetrieb in 3. Generation', 'Mitarbeiter', '', '/assets/fotos/erwin-schmidt-team-wagen.jpg', '/assets/testimonial/ess-testimonial.mp4', '2:20', '25 Bewerbungen in 4&nbsp;Wochen, 1&nbsp;Anlagenmechaniker eingestellt.', [('25', 'Bewerbungen'), ('1', 'Stelle besetzt'), ('4', 'Wochen Laufzeit')], 'Florian Schmidt, Geschäftsführer · Zahlen aus den ersten 4 Wochen', pos='50% 30%')}
       {senftleben_recruiting_karte(1)}
       {stimpfle_karte(2)}
       {sussmann_karte(3)}
       {fall_karte(SEN_LOGO, 'Senftleben Haustechnik', 'Ehingen (Donau) · Badsanierung in 3. Generation', 'Aufträge', 'w', '/assets/fotos/senftleben-benjamin-buero-team.jpg', '/assets/testimonial/senftleben-testimonial.mp4', '1:59', '21 Bad-Anfragen in 2&nbsp;Monaten, 10+ Vor-Ort-Termine.', [('21', 'Bad-Anfragen'), ('10<span class="plus">+</span>', 'Vor-Ort-Termine'), ('125.000', 'Aufrufe im Umkreis')], 'Benjamin Senftleben, Inhaber · Zahlen aus den ersten 2 Monaten', 4, pos='50% 30%')}
+      {fischer_karte(5)}
     </div>
   </div>
 </section>'''
@@ -611,6 +613,19 @@ def stimpfle_karte(d=2):
     <p class="erg">10 Bad-Anfragen seit dem 29.&nbsp;Oktober.</p>
     <div class="betrieb"><span class="lg"><img src="{STI_LOGO}" alt="Yannick Stimpfle Sanitär- und Heizungstechnik"></span><span><b>Stimpfle Sanitär &amp; Heizung</b></span></div>
     <div class="zahlen">{zahl_html('10', 'Bad-Anfragen', 'w')}{zahl_html('3', 'Projekte im Angebot', 'w')}{zahl_html('31.000&nbsp;€', 'Größtes Angebot, ca.', 'w')}</div>
+  </div>
+</article>'''
+
+def fischer_karte(d=5):
+    # Kampagne seit 29.11.2026, Meta zählte 5 Anfragen in den ersten 4 Tagen, davon 1 Testanfrage (04.12.2026); Anzeigen nur fürs Bad, 30 km Umkreis
+    # Noah, 05.12.2026: „mach btw auch fischer da rein bei den testimonials“
+    return f'''<article class="fall-karte rv" data-d="{d}">
+  <div class="vid"><img src="/assets/fotos/fischer-team-wagen.jpg" alt="Das Team der Fischer GmbH vor den Firmenwagen in Chemnitz" loading="lazy" width="1600" height="1062" style="object-position:56% 42%"></div>
+  <div class="txt">
+    <span class="chip w"><i aria-hidden="true"></i>Aufträge</span>
+    <p class="erg">4 Bad-Anfragen in den ersten 4&nbsp;Tagen.</p>
+    <div class="betrieb"><span class="lg"><img src="{FIS_LOGO}" alt="FISCHER Bad Heizung Solar"></span><span><b>FISCHER Bad Heizung Solar</b></span></div>
+    <div class="zahlen">{zahl_html('4', 'Bad-Anfragen', 'w')}{zahl_html('4', 'Tage Kampagne', 'w')}{zahl_html('30&nbsp;km', 'Umkreis', 'w')}</div>
   </div>
 </article>'''
 

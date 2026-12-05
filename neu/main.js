@@ -571,7 +571,7 @@
         Nur stumme Schleifen-Videos (nicht die Kundenstimmen mit Ton), nur bis 760 px; bei play/loadeddata nachziehen, weil neues Laden das Tempo zurücksetzt. ---- */
 (() => {
   if (!matchMedia('(max-width: 760px)').matches) return;
-  const TEMPO = 1.3;
+  const TEMPO = 1.3;   // nicht für den Hero-Film .film: echte Leute wirken sonst gehetzt (Noah 05.12.2026: „unnatürlich schnell“)
   const setze = v => { v.defaultPlaybackRate = TEMPO; if (v.playbackRate !== TEMPO) v.playbackRate = TEMPO; };
-  document.querySelectorAll('video[muted][loop]').forEach(v => { setze(v); ['loadeddata', 'play'].forEach(e => v.addEventListener(e, () => setze(v))); });
+  document.querySelectorAll('video[muted][loop]:not(.film)').forEach(v => { setze(v); ['loadeddata', 'play'].forEach(e => v.addEventListener(e, () => setze(v))); });
 })();

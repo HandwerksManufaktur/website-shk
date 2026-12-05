@@ -2425,7 +2425,7 @@ main.takt>section.stimmen:not(.hero):not(.uhero):not(.band):not(:last-of-type){p
 .btn-glas:hover{background:rgba(255,255,255,.16)}
 .film-hero .film-quelle{position:absolute;right:24px;bottom:20px;z-index:2;margin:0;font-size:13px;color:#AEB9C8}
 @media (max-width:700px){.film-hero{padding:calc(var(--nav-h) + 24px) 0 72px}.film-hero .film-quelle{left:16px;right:16px;text-align:center;bottom:14px}}
-@media (prefers-reduced-motion:reduce){.film-hero .film{display:none}.film-hero{background:#0E1320 url(/assets/hero/film-poster.jpg) center/cover}}
+@media (prefers-reduced-motion:reduce){.film-hero .film{display:none}.film-hero{background:#0E1320 url(/assets/hero/film-poster-c4b2a637.jpg) center/cover}}
 .hero-h1 .wechsel.fest .wechsel-lauf{display:none}
 /* Mehr + Wechselwort in einer Zeile, Breite = Mehr Anlagenmechaniker (Noah, 05.12.2026: 4 Zeilen zu lang) */
 .film-hero .hero-h1.zwei{font-size:min(clamp(36px,5.1vw,72px),calc((100vw - 40px) / 12.3))}

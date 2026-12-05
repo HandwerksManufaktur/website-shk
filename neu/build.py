@@ -997,7 +997,7 @@ def seite_ueber():
     # Wachstumspartner-Framing nach JM Vision (Branchenpartner, planbar, messbar), nie „bleiben dran, solange dein Betrieb wächst“ (Noah, 05.12.2026)
     body += f'''<section class="sec" id="wie"><div class="wrap">
   <div class="sec-kopf"><div><p class="kick k rv">Wie wir arbeiten</p><h2 class="d rv">Dein Partner <span class="em k">fürs Wachstum.</span></h2></div><p class="lead rv">Als Branchenpartner für SHK-Betriebe gewinnen wir für dich planbar Aufträge und Monteure, und du siehst jede Zahl dahinter.</p></div>
-  {vorteile_bild([('', v_logos(), 'Spezialisiert auf SHK', 'Wir wissen, was einen Monteur zum Wechseln bringt und was ein Kunde vor dem Badumbau wissen will.'), ('', v_kachelwand(), 'Persönlich und authentisch', 'Deine Anzeigen zeigen dein Team und deine Arbeit. Darauf melden sich Kunden und Monteure, weil sie sehen, mit wem sie es zu tun haben.'), ('', v_kurve(), 'Planbar mehr Anfragen', 'Wir sehen, was jede Anfrage und jede Bewerbung kostet. Läuft etwas nicht, regeln wir nach.')])}
+  {vorteile_bild([('', v_logos(), 'Spezialisiert auf SHK', 'Wir wissen, was einen Monteur zum Wechseln bringt und was ein Kunde vor dem Badumbau wissen will.'), ('', v_kachelwand(), 'Persönlich und authentisch', 'Deine Anzeigen zeigen dein Team und deine Arbeit. So sehen Kunden und Monteure, mit wem sie es zu tun haben.'), ('', v_kurve(), 'Planbar mehr Anfragen', 'Wir sehen, was jede Anfrage und jede Bewerbung kostet. Läuft etwas nicht, regeln wir nach.')])}
 </div></section>'''
     body += stimmen(h2='Wir lassen unsere <span class="em k">Kunden sprechen.</span>', kick='Die Zusammenarbeit')
     h = h.replace('<main>', '<main class="takt">', 1)   # einheitliche Abstände wie auf den anderen Seiten (Noah, 15.11.2026)

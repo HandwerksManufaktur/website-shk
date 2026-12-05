@@ -11,7 +11,7 @@ konkrete Benefits, echte Fotos aus der Arbeit, Schnellbewerbung ohne Lebenslauf.
 Stellen = firma/website/start-neu/karriere.py (gewerke.), für SHK umgeschrieben. Opener bewirbt sich im Opener-Funnel,
 Account Manager, Backoffice und Initiativ über das kurze Formular (Web3Forms an info@, wie auf gewerke.).
 Fotos nur aus firma/sales-funnel/assets/Arbeit/ (Büro, Handschlag, Arbeitsplatz, Weiterbildung), alle angesehen; keine
-Strand-, Pool-, Palmen- oder Reisebilder.
+Strand-, Pool-, Palmen- oder Reisebilder. Hero = Foto Noah + Joshua (Noah, 05.12.: „teil unseres teams kannst das bild von mir und joshua reinmachen ganz oben“).
 """
 
 FUNNEL = 'https://jobs.handwerksmanufaktur.digital/'
@@ -106,7 +106,7 @@ def seite_karriere(kopf, fuss, faq, ic, u, domain):
   <div class="kr-hero-text"><p class="kick rv">Karriere · Remote · Vollzeit</p><h1 class="h-xl rv" data-d="1">Werde Teil <span class="em k">unseres Teams.</span></h1>
   <p class="lead rv" data-d="2">Wir bauen gerade unser Sales-Team auf. Hauptsächlich warme Leads, ein klarer Ablauf und ein kleines Kernteam, das Vollgas gibt.</p>
   <div class="hero-cta rv" data-d="3"><a class="btn btn-ink btn-lg" href="#stellen">Offene Stellen ansehen <span aria-hidden="true">→</span></a></div></div>
-  <figure class="kr-hero-bild rv" data-d="2"><img src="/assets/karriere/buero-noah-1400.webp" srcset="/assets/karriere/buero-noah-800.webp 800w, /assets/karriere/buero-noah-1400.webp 1400w" sizes="(max-width:900px) 100vw, 48vw" alt="Noah Seelau am Schreibtisch im Büro" width="1400" height="933" fetchpriority="high" style="object-position:62% 40%"></figure>
+  <figure class="kr-hero-bild rv" data-d="2"><img src="/assets/karriere/noah-joshua-1400.webp" srcset="/assets/karriere/noah-joshua-800.webp 800w, /assets/karriere/noah-joshua-1400.webp 1400w" sizes="(max-width:900px) 100vw, 48vw" alt="Noah und Joshua arbeiten gemeinsam am Laptop" width="1400" height="933" fetchpriority="high" style="object-position:50% 45%"></figure>
 </div></div></section>
 <section class="sec kr-wir" id="wir"><div class="wrap"><div class="kr-wir-grid">
   <figure class="kr-wir-bild rv"><img src="/assets/karriere/handschlag-1400.webp" srcset="/assets/karriere/handschlag-800.webp 800w, /assets/karriere/handschlag-1400.webp 1400w" sizes="(max-width:900px) 100vw, 46vw" alt="Noah begrüßt einen Kunden auf dem Betriebshof" width="1400" height="933" loading="lazy" style="object-position:55% 50%"></figure>

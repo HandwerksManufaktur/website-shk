@@ -162,7 +162,7 @@ def fuss():
     <div class="oben">
       <div class="marke">
         <img src="/assets/logo-hm-quer-schwarz.svg" alt="HandwerksManufaktur" width="340" height="91">
-        <p>Branchenpartner für SHK-Betriebe: Monteure und Aufträge, planbar statt nach Zufall. Über 150 Handwerksbetriebe vertrauen uns.</p>
+        <p>Branchen- und Wachstumspartner für SHK-Betriebe im DACH-Raum: Monteure und Aufträge, planbar statt nach Zufall. Über 150 Handwerksbetriebe vertrauen uns.</p>
       </div>
       <div><h4>Leistungen</h4><ul>
         <li><a href="{u('/monteure/')}">{ic('users')}Monteure gewinnen</a></li>
@@ -806,7 +806,7 @@ def galerie(oben_buendig=True):
 
 # ── Seiten ────────────────────────────────────────────────────────────────
 def seite_start():
-    h = kopf('Branchenpartner für SHK-Betriebe: Recruiting & Marketing',   # 05.12.2026 Noah: Branchenpartner statt Agentur (JM Vision, David-Call); Suchwörter Recruiting/Marketing bleiben im Titel
+    h = kopf('Branchenpartner für SHK-Betriebe in DACH: Recruiting & Marketing',   # 05.12.2026 Noah: Branchenpartner statt Agentur (JM Vision, David-Call); Suchwörter Recruiting/Marketing bleiben im Titel
          'Monteure und Bad-Anfragen, die nur du bekommst: Anzeigen mit deinen Leuten im eigenen Umkreis, Filterfragen vor jeder Bewerbung. 150+ Betriebe, 5,0 auf Google.', '/', schema_extra=faq_schema(FAQ_START))
     hero = f'''<section class="hero" id="start">
   <div class="wrap">
@@ -846,13 +846,13 @@ WECHSEL_WOERTER = ['Monteure', 'Bad-Aufträge', 'Anlagenmechaniker', 'Heizungs-A
 
 def seite_start_neu(pfad='/start-neu/', versteckt=True):
     """Entwurf der Startseite mit rotem Faden über Monteure, Aufträge und Website (Noah, 14.11.2026). Versteckt unter /start-neu/, noindex; die Live-Startseite bleibt, bis Noah abnimmt."""
-    h = kopf('Branchenpartner für SHK-Betriebe: Recruiting & Marketing', 'Branchenpartner für SHK-Betriebe: Monteure, Aufträge für Bad und Wärmepumpe und die Website. 150+ Betriebe, 8 Jahre Erfahrung, 5,0 auf Google.', pfad, dunkel=True, schema_extra=faq_schema(FAQ_START), noindex=versteckt)
+    h = kopf('Branchenpartner für SHK-Betriebe in DACH: Recruiting & Marketing', 'Branchenpartner für SHK-Betriebe im DACH-Raum: Monteure, Aufträge für Bad und Wärmepumpe und die Website. 150+ Betriebe, 8 Jahre Erfahrung, 5,0 auf Google.', pfad, dunkel=True, schema_extra=faq_schema(FAQ_START), noindex=versteckt)
     # Hero-Handys (Noah, 15.11.2026): links Bad-Funnel Fischer, Mitte Video, rechts Monteur-Funnel Irlbacher. Beide mit ganzem Logo unter der Kamera-Aussparung; „Du verdienst mehr“ und die abgeschnittene Entenmann-Website sind raus.
     # Hero = Vorschlag 2 „Vollbild-Film aus Fischer und Entenmann“ (Noah, 05.12.2026: „ja es wird slide nummer 2, passt“). Handy-Bühne raus.
     hero = f'''<section class="hero film-hero" id="start">
   <video class="film" autoplay muted loop playsinline preload="metadata" poster="/assets/hero/film-poster-c4b2a637.jpg" aria-hidden="true"><source src="/assets/hero/film-5bc503ce.mp4" type="video/mp4"></video><div class="film-schleier" aria-hidden="true"></div>
   <div class="wrap">
-    <p class="kick gross rv">Branchenpartner für SHK-Betriebe</p>
+    <p class="kick gross rv">Branchenpartner für SHK-Betriebe im DACH-Raum</p>
     <h1 class="h-xl hero-h1 zwei"><span class="zl wz" aria-hidden="true"><span>Mehr {wechsel_alt(WECHSEL_WOERTER)}</span></span><span class="zl" aria-hidden="true"><span>aus deinem Umkreis.</span></span><span class="zl" aria-hidden="true"><span class="em w glut">Live in unter 2 Wochen.</span></span><span class="sr">Mehr Monteure und Aufträge aus deinem Umkreis. Live in unter 2 Wochen.</span></h1>
     <p class="lead rv" data-d="2">Wir bringen dir Monteure und Aufträge für Bad und Wärmepumpe aus deinem Umkreis und bauen die Website dazu.</p>
     <div class="hero-cta rv" data-d="3"><a class="btn btn-white btn-lg" href="#kontakt">{ic('calendar','ic')}Erstgespräch vereinbaren</a><a class="btn btn-glas btn-lg" href="#fallstudien">{ic('play','ic')}Fallstudien ansehen</a></div>

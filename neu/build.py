@@ -173,6 +173,7 @@ def fuss():
       <div><h4>Handwerks&shy;Manufaktur</h4><ul>
         <li><a href="{u('/ueber-uns/')}">{ic('handshake')}Über uns</a></li>
         <li><a href="{u('/wissen/')}">{ic('docs')}Wissen &amp; Ratgeber</a></li>
+        <li><a href="{u('/karriere/')}">{ic('users')}Karriere</a></li>
       </ul></div>
       <div><h4>Kontakt</h4><ul>
         <li><a href="{TEL_HREF}">{ic('phone')}{TEL}</a></li>
@@ -1578,6 +1579,8 @@ def seite_entwurf_webdesign(pfad='/start-neu/webdesign/', versteckt=True):
 SEITEN = {'/': lambda: seite_start_neu('/', False), '/monteure/': lambda: seite_entwurf_monteure('/monteure/', False), '/auftraege/': lambda: seite_entwurf_auftraege('/auftraege/', False), '/ueber-uns/': seite_ueber, '/potenzialanalyse/': seite_potenzial, '/webdesign/': lambda: seite_entwurf_webdesign('/webdesign/', False), '/start-neu/': entwurf(seite_start_neu),
           '/start-neu/monteure/': entwurf(seite_entwurf_monteure), '/start-neu/auftraege/': entwurf(seite_entwurf_auftraege), '/start-neu/webdesign/': entwurf(seite_entwurf_webdesign)}
 for _p in RECHT: SEITEN[_p] = (lambda p: lambda: seite_recht(p))(_p)
+from karriere_seite import seite_karriere   # Karriereseite mit drei Stellen (Noah, 05.12.2026), Inhalt in neu/karriere_seite.py
+SEITEN['/karriere/'] = lambda: seite_karriere(kopf, fuss, faq, ic, u, DOMAIN)
 if WISSEN:
     SEITEN['/wissen/'] = seite_wissen
     for _a in WISSEN: SEITEN[f'/wissen/{_a["slug"]}/'] = (lambda x: lambda: seite_wissen_artikel(x))(_a)

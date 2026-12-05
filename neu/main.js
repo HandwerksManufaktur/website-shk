@@ -575,3 +575,27 @@
   const setze = v => { v.defaultPlaybackRate = TEMPO; if (v.playbackRate !== TEMPO) v.playbackRate = TEMPO; };
   document.querySelectorAll('video[muted][loop]:not(.film)').forEach(v => { setze(v); ['loadeddata', 'play'].forEach(e => v.addEventListener(e, () => setze(v))); });
 })();
+
+/* Fuß „Anderes Gewerk?“: beim Drüberfahren kleine Live-Vorschau des Heros der Gewerke-Seite (Noah, 06.12.2026).
+   Die Gewerke-Seite zeigt eingebettet keinen Cookie-Hinweis und zählt keinen Besuch (tracking.js, eingebettet). Am Handy nur Link. */
+(function () {
+  var a = document.querySelector('.fuss-vorschau'); if (!a) return;
+  if (!(window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches)) return;
+  var B = 1280, H = 800, M = 0.28, k = null;
+  var st = document.createElement('style');
+  st.textContent = '.fuss-vorschau{position:relative}.fv-kasten{position:absolute;left:0;bottom:calc(100% + 10px);z-index:300;width:' + B * M + 'px;height:' + H * M + 'px;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#0b1424;box-shadow:0 24px 64px rgba(11,20,36,.28);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s ease,transform .2s ease,visibility 0s .2s;pointer-events:none}.fuss-vorschau.fv-auf .fv-kasten{opacity:1;visibility:visible;transform:none;transition:opacity .2s ease,transform .2s ease}.fv-kasten iframe{width:' + B + 'px;height:' + H + 'px;border:0;transform:scale(' + M + ');transform-origin:0 0;pointer-events:none}@media (prefers-reduced-motion:reduce){.fv-kasten{transition:none}}';
+  document.head.appendChild(st);
+  function auf() {
+    if (!k) {
+      k = document.createElement('span'); k.className = 'fv-kasten'; k.setAttribute('aria-hidden', 'true');
+      var f = document.createElement('iframe'); f.src = a.href; f.title = 'Vorschau Gewerke-Seite'; f.tabIndex = -1; f.setAttribute('scrolling', 'no');
+      k.appendChild(f); a.appendChild(k);
+      var r = a.getBoundingClientRect(); if (r.left + B * M > innerWidth - 8) { k.style.left = 'auto'; k.style.right = '0'; }
+      void k.offsetWidth;
+    }
+    a.classList.add('fv-auf');
+  }
+  function zu() { a.classList.remove('fv-auf'); }
+  a.addEventListener('mouseenter', auf); a.addEventListener('focus', auf);
+  a.addEventListener('mouseleave', zu); a.addEventListener('blur', zu);
+})();

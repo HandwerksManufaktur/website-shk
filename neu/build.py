@@ -151,7 +151,7 @@ def kopf(titel, beschreibung, pfad, dunkel=False, schema_extra=None, og=None, no
     <button class="burger" aria-label="Menü" aria-expanded="false" aria-controls="mobilmenu"><span></span><span></span><span></span></button>
   </div>
 </header>
-<div class="mobilmenu" id="mobilmenu">{mlinks}<a class="nav-cta" href="{u('/potenzialanalyse/')}">{ic('target')}Potenzialanalyse</a></div>
+<div class="mobilmenu" id="mobilmenu">{mlinks}<a class="nav-cta" href="{u('/potenzialanalyse/')}">{ic('chart')}Potenzialanalyse</a></div>
 <main>
 '''
 
@@ -168,13 +168,13 @@ def fuss():
         <li><a href="{u('/monteure/')}">{ic('users')}Monteure gewinnen</a></li>
         <li><a href="{u('/auftraege/')}">{ic('bath')}Aufträge gewinnen</a></li>
         <li><a href="{u('/webdesign/')}">{ic('globe')}Websites für SHK-Betriebe</a></li>
-        <li><a href="{u('/potenzialanalyse/')}">{ic('target')}Potenzialanalyse</a></li>
+        <li><a href="{u('/potenzialanalyse/')}">{ic('chart')}Potenzialanalyse</a></li>
       </ul></div>
       <div><h4>Handwerks&shy;Manufaktur</h4><ul>
         <li><a href="{u('/ueber-uns/')}">{ic('handshake')}Über uns</a></li>
         <li><a href="{u('/wissen/')}">{ic('docs')}Wissen &amp; Ratgeber</a></li>
-        <li><a href="{u('/karriere/')}">{ic('users')}Karriere</a></li>
-        <li><a href="https://gewerke.handwerksmanufaktur.digital/">{ic('hardhat')}Andere Gewerke</a></li>
+        <li><a href="{u('/karriere/')}">{ic('rocket')}Karriere</a></li>
+        <li><a class="fuss-vorschau" href="https://gewerke.handwerksmanufaktur.digital/">{ic('hardhat')}Anderes Gewerk?</a></li>
       </ul></div>
       <div><h4>Kontakt</h4><ul>
         <li><a href="{TEL_HREF}">{ic('phone')}{TEL}</a></li>
@@ -193,6 +193,7 @@ def fuss():
 
 GOOGLE_G = '<svg class="g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.6 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.3l7.8 6.1C12.3 13.5 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v8.6h12.7c-.6 3-2.2 5.5-4.7 7.2l7.5 5.8c4.4-4.1 7-10.1 7-17.1z"/><path fill="#FBBC05" d="M10.4 28.6A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.1.8-4.6l-7.8-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.7l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.7-4-13.6-9.9l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>'
 
+# Fuß: „Anderes Gewerk?“ als normaler Punkt, beim Drüberfahren Vorschau des Gewerke-Heros ohne Cookie-Hinweis (Noah, 05./06.12.2026)
 # Fuß: „Andere Gewerke“ als normaler Punkt unter HandwerksManufaktur, keine eigene Zeile „Kein SHK-Betrieb?“ (Noah, 05.12.2026: „nicht als extra punkt … sollte nicht auffallen“)
 def trust(hell=True):
     return f'<p class="trust"><span><span class="stern" aria-hidden="true">{ic("star","voll")*5}</span> <b>5,0</b> auf Google</span><span>·</span><span><b>150+</b> Betriebe</span><span>·</span><span><b>Spezialisiert</b> auf SHK</span></p>'

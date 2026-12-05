@@ -979,7 +979,7 @@ def v_kurve():
             f'<path class="flaeche" d="M20 112 ' + ' '.join(f'L{x} {y}' for x, y in pkt[1:]) + ' L280 128 L20 128 Z"/>'
             f'<polyline class="linie" points="{linie}"/>'
             + ''.join(f'<circle class="punkt" cx="{x}" cy="{y}" r="4.5"/>' for x, y in pkt)
-            + '<text x="20" y="145">Start</text><text x="280" y="145" text-anchor="end">Woche 6</text></svg>')
+            + '</svg>')   # keine Zeitachse („Start/Woche 6“), das wäre ein Zeitversprechen (Noah, 05.12.2026: „nicht woche 6“)
 
 def v_kachelwand():
     """Kachelwand 3 × 2 aus den SHK-Shootings statt eines einzelnen Kundenfotos (Noah, 15.11.2026). Startbild je Betrieb einmal

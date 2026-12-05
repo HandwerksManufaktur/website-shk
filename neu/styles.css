@@ -2429,3 +2429,4 @@ main.takt>section.stimmen:not(.hero):not(.uhero):not(.band):not(:last-of-type){p
 /* Mehr + Wechselwort in einer Zeile, Breite = Mehr Anlagenmechaniker (Noah, 05.12.2026: 4 Zeilen zu lang) */
 .film-hero .hero-h1.zwei{font-size:min(clamp(36px,5.1vw,72px),calc((100vw - 40px) / 12.3))}
 .film-hero .hero-h1 .zl.wz .wechsel{display:inline-grid;margin:0}.film-hero .hero-h1 .zl.wz .wechsel>span{justify-self:start}
+/* Wechselwort wie vorher (Breite folgt dem Wort), aber weich: Breite gleitet, Wörter gleiten rein/raus (Noah, 05.12.2026: „genauso, nur dass die animation wenn das wort switched halt auch smooth ist und es trotzdem in derselben zeile ist“) */.film-hero .hero-h1 .wechsel{color:#6CB9F5;transition:width .7s cubic-bezier(.22,.8,.24,1)}.film-hero .hero-h1 .wechsel>span{transition:transform .7s cubic-bezier(.22,.8,.24,1),opacity .5s ease}

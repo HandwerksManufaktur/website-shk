@@ -5,7 +5,7 @@ lifestyle hindeutet weg … mit den 3 stellen die wir auf der gewerke seite drau
 Aufbau nach jmvision.de/karriere, schlank: Hero → Wer wir sind (Story + drei Zahlen) → Offene Stellen → Gute Gründe →
 Remote mit Struktur → So läuft die Bewerbung → Fragen → Bewerben. Kein Teamfoto-Band, keine Gehaltsbeispiele (haben wir nicht).
 Texte wie der Opener-Funnel (firma/sales-funnel/korrektur-2026-12-01-*.md): Story seit 2019, über 150 Betriebe vertrauen
-uns, Setup 7–17 Uhr flexibel, Kultur-Satz, warme Leads. 🔴 Keine Vergütungsangaben (Fixum, Provision, Beträge) auf der Seite (Noah, 05.12.: „von wie die bezahlt werden muss da jetzt nichts genau mit drauf“),
+uns, Setup 7–17 Uhr flexibel, Kultur-Satz. 🔴 Kein „Leads“ und keine Vertriebsmechanik im Text, Kunden lesen mit (Noah, 05.12.: „schreiben wir hier auch leads wenn das potentiell auch kunden sehen könnten?“). 🔴 Bilder so hoch wie die Textspalte daneben (Noah, 05.12.: „designregeln beim bild nicht eingehalten“). 🔴 Keine Vergütungsangaben (Fixum, Provision, Beträge) auf der Seite (Noah, 05.12.: „von wie die bezahlt werden muss da jetzt nichts genau mit drauf“),
 Entwicklung Opener → Setter → Closer → Teamleiter. Kurs Agentur Consulting „Karriere Seite Aufbau“: offene Stellen, Werte,
 konkrete Benefits, echte Fotos aus der Arbeit, Schnellbewerbung ohne Lebenslauf.
 Stellen = firma/website/start-neu/karriere.py (gewerke.), für SHK umgeschrieben. Opener bewirbt sich im Opener-Funnel,
@@ -44,12 +44,12 @@ STELLEN = [
 # Jede Aussage steht nur EINMAL auf der Seite (Noah, 05.12.: „paar sache müssten dir selber auffaleln“): Stellenkarten = Aufgaben,
 # Gründe = was wir bieten, Struktur = wie gearbeitet wird, Fragen = nur, was oben noch nicht steht.
 GRUENDE = [
-    ("Warme Leads", "Im Vertrieb sprichst du hauptsächlich mit Betrieben, die sich schon gemeldet haben. Dazu ein Skript, das funktioniert."),
-    ("Deine Entwicklung", "Du kannst dich vom Opener zum Setter und später zum Closer weiterentwickeln. Wer dabei gut performt, kann bei uns Teamleiter werden."),
-    ("Persönliches Sales-Coaching", "1:1-Feedback, enge Betreuung und Wissen aus fünfstelligen Coaching-Invests."),
-    ("Ein Team, das sich pusht", "Wir bauen ein Team aus Leuten, die Bock haben und sich gegenseitig pushen. Feedback gibt es direkt und ehrlich."),
-    ("Ein ehrliches Produkt", "Du bietest SHK-Betrieben etwas an, das ihnen wirklich Monteure und Aufträge bringt."),
-    ("100 % remote", "In Vollzeit aus Deutschland oder einem anderen europäischen Land. Du brauchst einen ruhigen Arbeitsplatz und stabiles Internet."),
+    ("phone", "Gespräche mit Interessierten", "Im Vertrieb sprichst du hauptsächlich mit Betrieben, die sich schon für uns interessiert haben. Dazu ein klarer Ablauf und eine gute Einarbeitung."),
+    ("rocket", "Deine Entwicklung", "Du kannst dich vom Opener zum Setter und später zum Closer weiterentwickeln. Wer dabei gut performt, kann bei uns Teamleiter werden."),
+    ("target", "Persönliches Sales-Coaching", "1:1-Feedback, enge Betreuung und Wissen aus fünfstelligen Coaching-Invests."),
+    ("users", "Ein Team, das sich pusht", "Wir bauen ein Team aus Leuten, die Bock haben und sich gegenseitig pushen. Feedback gibt es direkt und ehrlich."),
+    ("handshake", "Ein ehrliches Produkt", "Du bietest SHK-Betrieben etwas an, das ihnen wirklich Monteure und Aufträge bringt."),
+    ("globe", "100 % remote", "In Vollzeit aus Deutschland oder einem anderen europäischen Land. Du brauchst einen ruhigen Arbeitsplatz und stabiles Internet."),
 ]
 
 ABLAUF = [
@@ -80,7 +80,7 @@ def seite_karriere(kopf, fuss, faq, ic, u, domain):
                 f'<ul>{punkte}</ul><a class="btn btn-ink kr-knopf" href="{s["href"]}"{ziel}>{s["knopf"]} <span aria-hidden="true">→</span></a></article>')
 
     stellen = ''.join(stelle(i, s) for i, s in enumerate(STELLEN))
-    gruende = ''.join(f'<li class="rv" data-d="{i % 3 + 1}"><b>{t}</b><span>{x}</span></li>' for i, (t, x) in enumerate(GRUENDE))
+    gruende = ''.join(f'<li class="rv" data-d="{i % 3 + 1}"><span class="kr-lic" aria-hidden="true">{ic(k)}</span><b>{t}</b><span>{x}</span></li>' for i, (k, t, x) in enumerate(GRUENDE))
     ablauf = ''.join(f'<li class="kr-schritt rv" data-d="{i + 1}"><span class="kr-nr">{i + 1}</span><h3>{t}</h3><p>{x}</p></li>' for i, (t, x) in enumerate(ABLAUF))
     wahl = ''.join(f'<option value="{s["titel"]}">{s["kurz"]}</option>' for s in STELLEN[1:]) + '<option value="Initiativbewerbung">Initiativ</option>'
 
@@ -91,7 +91,7 @@ def seite_karriere(kopf, fuss, faq, ic, u, domain):
                "directApply": not s['extern'], "url": f"{domain}/karriere/#stelle-{s['id']}"} for s in STELLEN]
 
     h = kopf('Karriere bei der HandwerksManufaktur: Jobs im Vertrieb, Remote',
-             'Offene Stellen: Opener im Vertrieb, Account Manager und Backoffice. Remote, warme Leads und ein Team, das sich pusht. Bewerbung ohne Lebenslauf.',
+             'Offene Stellen: Opener im Vertrieb, Account Manager und Backoffice. Remote, mit Einarbeitung und einem Team, das sich pusht. Bewerbung ohne Lebenslauf.',
              '/karriere/', schema_extra=schema)
     h = h.replace('<main>', '<main class="takt kr-seite">', 1)
 
@@ -202,9 +202,17 @@ STIL = """
 .kr-liste li:hover{padding-left:6px}
 .kr-liste li b{color:var(--ink);font-weight:700}
 .kr-liste li span{color:var(--sub)}
-.kr-duo-bild.kr-duo-breit{aspect-ratio:16/9}
+.kr-duo-bild.kr-duo-breit{aspect-ratio:auto;min-height:340px}
 .kr-liste-zwei{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(32px,5vw,72px);margin-top:0}
-.kr-liste-zwei li{display:block;padding:22px 0}
+.kr-liste-zwei li{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:14px;padding:22px 0}
+.kr-liste-zwei li>span:last-child{grid-column:2}
+.kr-lic{grid-row:span 2;color:var(--kalt-deep);padding-top:2px}
+.kr-lic svg{width:24px;height:24px}
+.kr-duo,.kr-hero-grid{align-items:stretch}
+.kr-hero-text{align-self:center}
+.kr-wir .kr-duo-bild,.kr-hero-bild{align-self:stretch;height:auto}
+.kr-hero-bild{aspect-ratio:auto!important;min-height:340px}
+.kr-duo-text{align-self:start}
 .kr-liste-zwei li:nth-last-child(2){border-bottom:1px solid var(--line)}
 .kr-liste-zwei li b{display:block;font-family:var(--fh);font-weight:800;font-size:19px;letter-spacing:-.02em;margin-bottom:6px}
 .kr-zahlen{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr)}.kr-zahlen span{white-space:nowrap}
@@ -226,5 +234,5 @@ STIL = """
 .kr-form-kopf{margin:0;font-size:13.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--kalt-deep)}
 @media (max-width:1000px){.kr-stellen,.kr-gruende{grid-template-columns:1fr 1fr}}
 @media (max-width:900px){.kr-hero-grid,.kr-duo,.kr-bew-grid{grid-template-columns:1fr}.kr-duo:not(.kr-duo-um) .kr-duo-bild{order:2}}
-@media (max-width:640px){.kr-stellen,.kr-gruende,.kr-zwei{grid-template-columns:1fr}.kr-zahlen{gap:8px}.kr-zahlen div{padding:14px 10px}.kr-zahlen{grid-template-columns:repeat(3,minmax(0,1fr))}.kr-zahlen span{font-size:13px;white-space:normal}.kr-struktur li,.kr-liste li{grid-template-columns:1fr;gap:2px}.kr-liste-zwei{grid-template-columns:1fr}.kr-liste-zwei li:nth-last-child(2){border-bottom:0}.kr-duo-bild.kr-duo-hoch{min-height:0;aspect-ratio:4/3}.kr-hero h1{font-size:clamp(40px,11vw,54px)}}
+@media (max-width:640px){.kr-stellen,.kr-gruende,.kr-zwei{grid-template-columns:1fr}.kr-zahlen{gap:8px}.kr-zahlen div{padding:14px 10px}.kr-zahlen{grid-template-columns:repeat(3,minmax(0,1fr))}.kr-zahlen span{font-size:13px;white-space:normal}.kr-struktur li,.kr-liste li{grid-template-columns:1fr;gap:2px}.kr-liste-zwei{grid-template-columns:1fr}.kr-hero-bild{aspect-ratio:4/3!important;min-height:0}.kr-liste-zwei li{grid-template-columns:28px minmax(0,1fr)}.kr-duo-bild.kr-duo-breit{min-height:0;aspect-ratio:16/9}.kr-liste-zwei li:nth-last-child(2){border-bottom:0}.kr-duo-bild.kr-duo-hoch{min-height:0;aspect-ratio:4/3}.kr-hero h1{font-size:clamp(40px,11vw,54px)}}
 """

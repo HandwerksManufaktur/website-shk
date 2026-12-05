@@ -1045,6 +1045,7 @@ h3{font-weight:700;letter-spacing:-.02em;font-size:20px;line-height:1.25}
 .kunden-reihe img,.kunden-reihe img[width][height]{width:52px;height:52px}
 .mit-wem img,.mit-wem img[width][height]{width:56px;height:56px}
 .kunden-reihe{margin:18px 0 0}
+.kontakt-hinweis{margin:14px 0 0;font-size:14px;line-height:1.5;color:var(--night-sub)}   /* Noah 05.12.2026: wie JM Vision, nur Inhaber */
 .kontakt-zeile{display:flex;flex-wrap:wrap;gap:6px 22px;margin:8px 0 0}
 .kontakt-zeile a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px;font-weight:600;color:var(--night-sub);transition:color .25s}
 .kontakt-zeile a:hover{color:#fff} .kontakt-zeile .ik{width:16px;height:16px;opacity:.85}

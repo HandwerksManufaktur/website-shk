@@ -764,6 +764,7 @@ def kontakt(h2='Was ist in deinem <span class="em w">Umkreis drin?</span>', kick
         <a href="{CAL_REC}" target="_blank" rel="noopener">{ic('users','ic')}<span><h3>Monteure finden</h3><small>Monteur-Potenzial deiner Region</small></span><span class="pfeil" aria-hidden="true">→</span></a>
         <a class="w" href="{CAL_LEAD}" target="_blank" rel="noopener">{ic('bath','ic')}<span><h3>Aufträge gewinnen</h3><small>Bad- und Wärmepumpen-Potenzial</small></span><span class="pfeil" aria-hidden="true">→</span></a>"""}
       </div>
+      <p class="kontakt-hinweis">Wir bitten um Verständnis, dass wir Erstgespräche ausschließlich mit Geschäftsführern oder Inhabern führen.</p>
       <p class="kontakt-zeile"><a href="{TEL_HREF}">{ic('phone')}{TEL}</a><a href="mailto:{MAIL}">{ic('mail')}{MAIL}</a></p>
     </div>
   </div></div>

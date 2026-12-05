@@ -44,12 +44,12 @@ STELLEN = [
 # Jede Aussage steht nur EINMAL auf der Seite (Noah, 05.12.: „paar sache müssten dir selber auffaleln“): Stellenkarten = Aufgaben,
 # Gründe = was wir bieten, Struktur = wie gearbeitet wird, Fragen = nur, was oben noch nicht steht.
 GRUENDE = [
-    ("phone", "Warme Kontakte", "Im Vertrieb sprichst du hauptsächlich mit Betrieben, die sich schon für uns interessiert haben. Dazu ein klarer Ablauf und eine gute Einarbeitung."),
     ("rocket", "Deine Entwicklung", "Du kannst dich vom Opener zum Setter und später zum Closer weiterentwickeln. Wer dabei gut performt, kann bei uns Teamleiter werden."),
-    ("target", "Persönliches Sales-Coaching", "1:1-Feedback, enge Betreuung und Wissen aus fünfstelligen Coaching-Invests."),
+    ("phone", "Warme Kontakte", "Im Vertrieb sprichst du hauptsächlich mit Betrieben, die sich schon für uns interessiert haben. Dazu ein klarer Ablauf und eine gute Einarbeitung."),
+    ("target", "Persönliches Sales-Coaching", "1:1-Feedback, enge Betreuung und Wissen aus fünfstelligen Coaching-Invests. So wirst du von Woche zu Woche besser am Telefon."),
     ("users", "Ein Team, das sich pusht", "Wir bauen ein Team aus Leuten, die Bock haben und sich gegenseitig pushen. Feedback gibt es direkt und ehrlich."),
-    ("handshake", "Ein ehrliches Produkt", "Du bietest SHK-Betrieben etwas an, das ihnen wirklich Monteure und Aufträge bringt."),
-    ("globe", "100 % remote", "In Vollzeit aus Deutschland oder einem anderen europäischen Land. Du brauchst einen ruhigen Arbeitsplatz und stabiles Internet."),
+    ("handshake", "Ein ehrliches Produkt", "Du bietest SHK-Betrieben etwas an, das ihnen wirklich Monteure und Aufträge bringt. Du stehst hinter dem, was du anbietest, und das merkt man dir im Gespräch an."),
+    ("globe", "Remote in Vollzeit", "In Vollzeit aus Deutschland oder einem anderen europäischen Land. Du brauchst einen ruhigen Arbeitsplatz und stabiles Internet."),
 ]
 
 ABLAUF = [
@@ -80,7 +80,16 @@ def seite_karriere(kopf, fuss, faq, ic, u, domain):
                 f'<ul>{punkte}</ul><a class="btn btn-ink kr-knopf" href="{s["href"]}"{ziel}>{s["knopf"]} <span aria-hidden="true">→</span></a></article>')
 
     stellen = ''.join(stelle(i, s) for i, s in enumerate(STELLEN))
-    gruende = ''.join(f'<li class="rv" data-d="{i % 3 + 1}"><span class="kr-lic" aria-hidden="true">{ic(k)}</span><b>{t}</b><span>{x}</span></li>' for i, (k, t, x) in enumerate(GRUENDE))
+    def grund(i, k, t, x):
+        extra = ''
+        if k == 'rocket':
+            stufen = ['Opener', 'Setter', 'Closer', 'Teamleiter']
+            extra = '<ol class="kr-leiter" aria-label="Dein Weg">' + ''.join(f'<li style="--h:{40 + j * 20}%"><span>{st}</span></li>' for j, st in enumerate(stufen)) + '</ol>'
+        if k == 'globe':
+            extra = '<p class="kr-gross">100 %<small>remote</small></p>'
+        return (f'<article class="kr-karte kr-k-{k} rv" data-d="{i % 3 + 1}"><span class="kr-kic" aria-hidden="true">{ic(k)}</span>'
+                f'<h3>{t}</h3><p>{x}</p>{extra}</article>')
+    gruende = ''.join(grund(i, k, t, x) for i, (k, t, x) in enumerate(GRUENDE))
     ablauf = ''.join(f'<li class="kr-schritt rv" data-d="{i + 1}"><span class="kr-nr">{i + 1}</span><h3>{t}</h3><p>{x}</p></li>' for i, (t, x) in enumerate(ABLAUF))
     wahl = ''.join(f'<option value="{s["titel"]}">{s["kurz"]}</option>' for s in STELLEN[1:]) + '<option value="Initiativbewerbung">Initiativ</option>'
 
@@ -106,16 +115,15 @@ def seite_karriere(kopf, fuss, faq, ic, u, domain):
   <div class="kr-stellen">{stellen}</div>
   <p class="kr-initiativ rv">Nichts Passendes dabei? <a href="#bewerben" data-stelle="Initiativ">Initiativ bewerben <span aria-hidden="true">→</span></a></p>
 </div></section>
-<section class="sec kr-wir" id="wir"><div class="wrap"><div class="kr-duo">
-  <figure class="kr-duo-bild kr-duo-breit rv"><img src="/assets/karriere/weiterbildung-1400.webp" srcset="/assets/karriere/weiterbildung-800.webp 800w, /assets/karriere/weiterbildung-1400.webp 1400w" sizes="(max-width:900px) 100vw, 46vw" alt="Team bei einer Vertriebsschulung im Seminarraum" width="1400" height="788" loading="lazy" style="object-position:50% 50%"></figure>
-  <div class="kr-duo-text"><p class="kick rv">Wer wir sind</p><h2 class="d rv">Partner für <span class="em k">SHK-Betriebe.</span></h2>
+<section class="sec kr-wir" id="wir"><div class="wrap"><div class="kr-wir-grid">
+  <div class="kr-wir-text"><p class="kick rv">Wer wir sind</p><h2 class="d rv">Partner für <span class="em k">SHK-Betriebe.</span></h2>
   <p class="rv">Seit 2019 arbeiten wir ausschließlich für Handwerksbetriebe. Heute gewinnen wir für SHK-Betriebe Monteure und Aufträge für Bad und Wärmepumpe aus ihrem Umkreis.</p>
-  <p class="rv">Wir bauen ein Team aus Leuten, die wirklich Bock haben: durchzuziehen, zu wachsen, sich weiterzubilden und das Beste aus ihrem Leben zu machen.</p>
-  <div class="kr-zahlen rv"><div><b>150</b><span>Betriebe vertrauen uns</span></div><div><b>5,0</b><span>auf Google</span></div><div><b>SHK</b><span>spezialisiert</span></div></div></div>
+  <p class="rv">Wir bauen ein Team aus Leuten, die wirklich Bock haben: durchzuziehen, zu wachsen, sich weiterzubilden und das Beste aus ihrem Leben zu machen.</p></div>
+  <div class="kr-zahlen rv" data-d="1"><div><b>150</b><span>Betriebe vertrauen uns</span></div><div><b>5,0</b><span>Sterne auf Google</span></div><div><b>SHK</b><span>darauf sind wir spezialisiert</span></div></div>
 </div></div></section>
 <section class="sec kr-gruende-sek" id="gruende"><div class="wrap">
   <div class="sec-kopf"><div><p class="kick rv">Was wir bieten</p><h2 class="d rv">Was dich bei uns <span class="em k">erwartet.</span></h2></div></div>
-  <ul class="kr-liste kr-liste-zwei">{gruende}</ul>
+  <div class="kr-bento">{gruende}</div>
 </div></section>
 <section class="sec kr-bewerben" id="bewerben"><div class="wrap"><div class="kr-bew-grid">
   <div class="kr-bew-text"><p class="kick rv">Bewerben</p><h2 class="d rv">So kommst du <span class="em k">zu uns.</span></h2>
@@ -142,6 +150,37 @@ def seite_karriere(kopf, fuss, faq, ic, u, domain):
 
 
 STIL = """
+.kr-wir-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,6vw,96px);align-items:center}
+.kr-wir-text p:not(.kick){font-size:clamp(16px,1.2vw,18px);line-height:1.6;color:var(--sub);max-width:54ch;margin-top:16px}
+.kr-wir .kr-zahlen{display:grid;grid-template-columns:1fr!important;gap:0;margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:8px clamp(22px,3vw,36px);box-shadow:var(--shadow-md)}
+.kr-wir .kr-zahlen div{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:18px;background:none;border:0;border-radius:0;border-top:1px solid var(--line);padding:24px 0}
+.kr-wir .kr-zahlen div:first-child{border-top:0}
+.kr-wir .kr-zahlen div:hover{transform:translateX(4px)}
+.kr-wir .kr-zahlen b{font-size:clamp(40px,4vw,58px);color:var(--kalt-deep)}
+.kr-wir .kr-zahlen span{white-space:normal;font-size:16px;color:var(--ink);font-weight:600}
+.kr-bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.kr-karte{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:28px 26px;display:flex;flex-direction:column;gap:10px;transition:transform .4s var(--spring),box-shadow .4s var(--spring),border-color .3s}
+.kr-karte:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--kalt)}
+.kr-kic{color:var(--kalt-deep);display:block;line-height:0}.kr-kic svg{width:30px;height:30px}
+.kr-karte h3{font-family:var(--fh);font-weight:800;font-size:clamp(19px,1.5vw,22px);letter-spacing:-.025em;line-height:1.2;margin:8px 0 0}
+.kr-karte p{margin:0;color:var(--sub);font-size:15.5px;line-height:1.55}
+.kr-k-rocket{grid-column:span 2}
+.kr-k-rocket p{max-width:46ch}
+.kr-leiter{list-style:none;margin:auto 0 0;padding:22px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:end;height:170px}
+.kr-leiter li{height:var(--h);border-radius:12px 12px 4px 4px;background:var(--kalt-soft);display:flex;align-items:flex-end;padding:10px 12px;transition:background .3s}
+.kr-leiter li:last-child{background:var(--kalt);}
+.kr-leiter li:last-child span{color:#fff}
+.kr-leiter span{font-size:14px;font-weight:700;color:var(--kalt-deep)}
+.kr-karte:hover .kr-leiter li:not(:last-child){background:color-mix(in srgb,var(--kalt) 22%,#fff)}
+.kr-k-globe{grid-column:span 2;background:var(--ink);border-color:var(--ink);display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:center}
+.kr-k-globe>*:not(.kr-gross){grid-column:1}
+.kr-k-globe .kr-gross{grid-column:2;grid-row:1/span 3}
+.kr-k-globe h3{color:#fff}.kr-k-globe p{color:#C9D3E1}.kr-k-globe .kr-kic{color:#8FC2FF}
+.kr-k-globe:hover{border-color:var(--ink)}
+.kr-karte .kr-gross{margin:0;font-family:var(--fh);font-weight:800;font-size:clamp(56px,6vw,88px);letter-spacing:-.05em;line-height:.9;color:#fff!important;text-align:right}
+.kr-gross small{display:block;font-size:16px;letter-spacing:.04em;font-weight:700;color:#8FC2FF;margin-top:8px}
+@media (max-width:1000px){.kr-bento{grid-template-columns:repeat(2,minmax(0,1fr))}.kr-wir-grid{grid-template-columns:1fr}}
+@media (max-width:640px){.kr-bento{grid-template-columns:1fr}.kr-k-rocket,.kr-k-globe{grid-column:auto}.kr-k-globe{grid-template-columns:1fr}.kr-k-globe .kr-gross{grid-column:1;grid-row:auto;text-align:left;margin-top:10px}.kr-leiter{height:150px;gap:6px}.kr-leiter span{font-size:13px;letter-spacing:-.02em}.kr-leiter li{padding:8px 0;justify-content:center}.kr-wir .kr-zahlen div{grid-template-columns:1fr;gap:4px;padding:18px 0}}
 .kr-hero{text-align:left;padding-bottom:0!important}
 .kr-hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,72px);align-items:center}
 .kr-hero .kick{justify-content:flex-start}

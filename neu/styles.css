@@ -2450,3 +2450,4 @@ main.takt>section.stimmen:not(.hero):not(.uhero):not(.band):not(:last-of-type){p
 @media(min-width:601px){.vorteile.bilder-v .vorteil.mit-bild.bsp{grid-row:span 4}}
 .vorteil.mit-bild .v-bild.duo.solo .browser{justify-self:center;margin-left:0;width:84%}
 @media(max-width:760px){.vorteile.bsp-reihe{align-items:stretch}}
+@media(max-width:600px){.vorteil.mit-bild .v-bild.duo{height:auto;padding-top:22px}.vorteil.mit-bild .v-bild.duo .browser{width:84%}.vorteil.mit-bild .v-bild.duo.solo .browser{width:88%}}

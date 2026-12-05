@@ -19,54 +19,56 @@ W3F_KEY = '9a4e6ba4-58e9-4782-8953-e53eed867640'   # derselbe Schlüssel wie das
 
 STELLEN = [
     {"id": "opener", "bereich": "Vertrieb", "titel": "Opener (m/w/d)", "kurz": "Opener", "fakten": ["Remote", "Vollzeit", "ab sofort"],
-     "satz": "Du sprichst mit Inhabern von SHK-Betrieben und legst Termine für unser Sales-Team.",
-     "punkte": ["Hauptsächlich warme Leads und ein Produkt, das funktioniert",
-                "Skripte, ein klarer Ablauf und Einarbeitung durch Noah",
-                "Entwicklung zum Setter, Closer und Teamleiter möglich",
-                "Erfahrung im Vertrieb ist schön, aber kein Muss"],
+     "satz": "Du führst die ersten Gespräche mit Inhabern von SHK-Betrieben.",
+     "punkte": ["Du sprichst jeden Tag mit vielen Betrieben am Telefon",
+                "Du legst qualifizierte Termine in den Kalender unseres Sales-Teams",
+                "Du hältst jeden Anruf sauber im CRM fest",
+                "Du bleibst dran, auch wenn mal ein Nein kommt"],
      "knopf": "Als Opener bewerben", "href": FUNNEL, "extern": True},
-    {"id": "account", "bereich": "Kundenbetreuung", "titel": "Account Manager / Media Buyer (m/w/d)", "kurz": "Account Manager", "fakten": ["Remote", "Vollzeit", "ab sofort"],
+    {"id": "account", "bereich": "Kundenbetreuung", "titel": "Account Manager / Media Buyer (m/w/d)", "kurz": "Account Manager / Media Buyer", "fakten": ["Remote", "Vollzeit", "ab sofort"],
      "satz": "Du betreust unsere SHK-Betriebe und sorgst dafür, dass ihre Anzeigen Bewerbungen und Anfragen bringen.",
-     "punkte": ["Kampagnen im Meta-Werbeanzeigenmanager aufsetzen und nachregeln",
-                "Fester Ansprechpartner der Betriebe, vom Start bis zum Kampagnen-Review",
-                "Erfahrung mit Meta-Ads oder in der Kundenbetreuung einer Agentur",
-                "Reports und Auswertungen laufen automatisch"],
+     "punkte": ["Du setzt Kampagnen im Meta-Werbeanzeigenmanager auf und regelst nach",
+                "Du bist der feste Ansprechpartner der Betriebe, vom Start bis zum Kampagnen-Review",
+                "Du planst mit, was am Drehtag gefilmt wird",
+                "Du hast Erfahrung mit Meta-Ads oder in der Kundenbetreuung einer Agentur"],
      "knopf": "Als Account Manager bewerben", "href": "#bewerben", "extern": False},
     {"id": "backoffice", "bereich": "Backoffice", "titel": "Backoffice & Administration (m/w/d)", "kurz": "Backoffice", "fakten": ["Remote", "Teilzeit möglich", "ab sofort"],
      "satz": "Du hältst uns den Rücken frei: Kundenakten, Termine, Rechnungen und Postfach.",
-     "punkte": ["Neue Betriebe aufnehmen: Unterlagen, Zugänge, Termine für Drehtag und Start",
-                "Rechnungen vorbereiten, Belege ordnen, Zahlungen abgleichen",
-                "Du arbeitest ordentlich und vergisst nichts",
-                "Viele Routinen laufen schon automatisch"],
+     "punkte": ["Du nimmst neue Betriebe auf: Unterlagen, Zugänge, Termine",
+                "Du bereitest Rechnungen vor, ordnest Belege und gleichst Zahlungen ab",
+                "Du sortierst das Postfach und beantwortest einfache Anfragen",
+                "Du arbeitest ordentlich und vergisst nichts"],
      "knopf": "Als Backoffice bewerben", "href": "#bewerben", "extern": False},
 ]
 
+# Jede Aussage steht nur EINMAL auf der Seite (Noah, 05.12.: „paar sache müssten dir selber auffaleln“): Stellenkarten = Aufgaben,
+# Gründe = was wir bieten, Struktur = wie gearbeitet wird, Fragen = nur, was oben noch nicht steht.
 GRUENDE = [
-    ("users", "Ein Kernteam, das sich pusht", "Wir sind klein, und jeder gibt Vollgas. Was bei einem funktioniert, teilen wir direkt mit allen."),
-    ("phone", "Warme Leads", "Du rufst hauptsächlich Betriebe an, die sich schon für uns interessiert haben. Dazu ein Skript, das funktioniert, und ein klarer Ablauf."),
-    ("rocket", "Deine Entwicklung", "Wir bauen gerade aktiv unser Sales-Team auf. Du kannst dich vom Opener zum Setter und später zum Closer weiterentwickeln. Wer dabei gut performt, kann bei uns Teamleiter werden."),
-    ("target", "Persönliches Sales-Coaching", "Noah arbeitet dich selbst ein. 1:1-Feedback und enge Betreuung, mit Wissen aus fünfstelligen Coachings."),
-    ("handshake", "Ein Produkt, hinter dem du stehst", "Du bietest SHK-Betrieben etwas an, das ihnen wirklich Monteure und Aufträge bringt. Echte Lösungen für gestandene Unternehmen."),
-    ("chart", "Viel läuft automatisch", "CRM, Automationen und eigene KI-Werkzeuge nehmen dir Kleinkram ab. Du kümmerst dich um die Gespräche."),
+    ("phone", "Im Vertrieb: warme Leads", "Du sprichst du hauptsächlich mit Betrieben, die sich schon gemeldet haben. Dazu ein Skript, das funktioniert."),
+    ("rocket", "Im Vertrieb: dein Aufstieg", "Du kannst dich vom Opener zum Setter und später zum Closer weiterentwickeln. Wer dabei gut performt, kann bei uns Teamleiter werden."),
+    ("target", "Persönliches Coaching", "Noah arbeitet dich selbst ein, mit 1:1-Feedback und enger Betreuung."),
+    ("users", "Ein kleines Kernteam", "Jeder gibt Vollgas. Was bei einem funktioniert, teilen wir direkt mit allen."),
+    ("handshake", "Ein ehrliches Produkt", "Du bietest SHK-Betrieben etwas an, das ihnen wirklich Monteure und Aufträge bringt."),
+    ("chart", "Viel läuft automatisch", "CRM, Automationen und eigene KI-Werkzeuge nehmen dir den Kleinkram ab."),
 ]
 
 STRUKTUR = [
-    ("Remote in Vollzeit", "Von deinem Schreibtisch zu Hause. Ruhiger Arbeitsplatz und stabiles Internet."),
+    ("Von zu Hause", "Ein ruhiger Arbeitsplatz und stabiles Internet reichen."),
     ("Mo bis Fr, 7 bis 17 Uhr", "Deine Stunden planst du in diesem Zeitfenster flexibel."),
-    ("Feste Abläufe", "Skripte, Tagesziele und ein CRM, in dem jeder Anruf sauber steht."),
-    ("Enge Abstimmung", "Kurze Wege zu Noah und zum Team, Feedback am selben Tag."),
+    ("Feste Abläufe", "Tagesziele, klare Zuständigkeiten und ein CRM, in dem alles sauber steht."),
+    ("Kurze Wege", "Abstimmung im Team jeden Tag, Feedback am selben Tag."),
 ]
 
 ABLAUF = [
-    ("Bewerbung", "Ein paar kurze Fragen, ohne Anschreiben und Lebenslauf."),
-    ("Kurzes Video", "Du stellst dich in etwa einer Minute vor."),
-    ("Gespräch", "Wir gehen die Stelle zusammen durch, du stellst deine Fragen."),
+    ("Bewerbung", "Ein paar kurze Fragen, ohne Anschreiben."),
+    ("Kurzer Anruf", "Noah ruft dich an, damit ihr euch kennenlernt."),
+    ("Video-Gespräch", "Wir gehen die Stelle im Detail durch, du stellst deine Fragen."),
     ("Start", "Du wirst eingearbeitet und legst los."),
 ]
 
 FRAGEN = [
     ("Brauche ich Erfahrung?", "Als Opener nicht, du wirst eingearbeitet. Im Account Management hilft Erfahrung mit Meta-Ads, im Backoffice Erfahrung im Büro."),
-    ("Wo und wann arbeite ich?", "Remote, von zu Hause. Deine Stunden planst du montags bis freitags zwischen 7 und 17 Uhr flexibel. Während der Arbeitszeit brauchst du einen ruhigen Arbeitsplatz und stabiles Internet."),
+    ("Geht auch Teilzeit?", "Im Backoffice ja. Vertrieb und Account Management besetzen wir in Vollzeit."),
     ("Muss ich einen Lebenslauf schicken?", "Nein. Ein paar kurze Fragen reichen, den Rest klären wir im Gespräch."),
     ("Wird meine Bewerbung vertraulich behandelt?", "Ja. Deine Angaben sieht nur Noah, und wir nutzen sie nur für deine Bewerbung."),
     ("Kann ich mich initiativ bewerben?", "Ja. Wähl im Formular unten „Initiativ“ und schreib kurz, was du mitbringst."),
@@ -98,50 +100,50 @@ def seite_karriere(kopf, fuss, faq, ic, u, domain):
                "directApply": not s['extern'], "url": f"{domain}/karriere/#stelle-{s['id']}"} for s in STELLEN]
 
     h = kopf('Karriere bei der HandwerksManufaktur: Jobs im Vertrieb, Remote',
-             'Offene Stellen: Opener im Vertrieb, Account Manager und Backoffice. Remote, warme Leads, kleines Kernteam. Bewerbung ohne Lebenslauf.',
+             'Offene Stellen: Opener im Vertrieb, Account Manager und Backoffice. Remote, warme Leads, kleines Kernteam. Bewerbung in zwei Minuten.',
              '/karriere/', schema_extra=schema)
     h = h.replace('<main>', '<main class="takt kr-seite">', 1)
 
     body = f'''<section class="hero kr-hero" id="start"><div class="wrap"><div class="kr-hero-grid">
-  <div class="kr-hero-text"><p class="kick rv">Karriere · Remote · Vollzeit</p><h1 class="h-xl rv" data-d="1">Werde Teil <span class="em k">unseres Teams.</span></h1>
-  <p class="lead rv" data-d="2">Wir bauen gerade unser Sales-Team auf. Hauptsächlich warme Leads, ein klarer Ablauf und ein kleines Kernteam, das Vollgas gibt.</p>
+  <div class="kr-hero-text"><p class="kick rv">Karriere</p><h1 class="h-xl rv" data-d="1">Werde Teil <span class="em k">unseres Teams.</span></h1>
+  <p class="lead rv" data-d="2">Wir wachsen und suchen Verstärkung im Vertrieb, in der Kundenbetreuung und im Backoffice.</p>
   <div class="hero-cta rv" data-d="3"><a class="btn btn-ink btn-lg" href="#stellen">Offene Stellen ansehen <span aria-hidden="true">→</span></a></div></div>
   <figure class="kr-hero-bild rv" data-d="2"><img src="/assets/karriere/noah-joshua-1400.webp" srcset="/assets/karriere/noah-joshua-800.webp 800w, /assets/karriere/noah-joshua-1400.webp 1400w" sizes="(max-width:900px) 100vw, 48vw" alt="Noah und Joshua arbeiten gemeinsam am Laptop" width="1400" height="933" fetchpriority="high" style="object-position:50% 45%"></figure>
 </div></div></section>
 <section class="sec kr-wir" id="wir"><div class="wrap"><div class="kr-wir-grid">
   <figure class="kr-wir-bild rv"><img src="/assets/karriere/handschlag-1400.webp" srcset="/assets/karriere/handschlag-800.webp 800w, /assets/karriere/handschlag-1400.webp 1400w" sizes="(max-width:900px) 100vw, 46vw" alt="Noah begrüßt einen Kunden auf dem Betriebshof" width="1400" height="933" loading="lazy" style="object-position:55% 50%"></figure>
-  <div class="kr-wir-text"><p class="kick rv">Wer wir sind</p><h2 class="d rv">Branchenpartner für <span class="em k">SHK-Betriebe.</span></h2>
-  <p class="rv">Seit 2019 arbeiten wir ausschließlich für Handwerksbetriebe. Für SHK-Betriebe gewinnen wir Monteure und Aufträge für Bad und Wärmepumpe aus ihrem Umkreis.</p>
+  <div class="kr-wir-text"><p class="kick rv">Wer wir sind</p><h2 class="d rv">Partner für <span class="em k">SHK-Betriebe.</span></h2>
+  <p class="rv">Seit 2019 arbeiten wir ausschließlich für Handwerksbetriebe. Heute gewinnen wir für SHK-Betriebe Monteure und Aufträge für Bad und Wärmepumpe aus ihrem Umkreis.</p>
   <p class="rv">Wir bauen ein Team aus Leuten, die wirklich Bock haben: durchzuziehen, zu wachsen, sich weiterzubilden und das Beste aus ihrem Leben zu machen.</p>
   <div class="kr-zahlen rv"><div><b>2019</b><span>gegründet</span></div><div><b>150+</b><span>Betriebe vertrauen uns</span></div><div><b>5,0</b><span>auf Google</span></div></div></div>
 </div></div></section>
 <section class="sec kr-stellen-sek" id="stellen"><div class="wrap">
-  <div class="sec-kopf"><div><p class="kick rv">Offene Stellen</p><h2 class="d rv">Hier steigst <span class="em k">du ein.</span></h2></div><p class="lead rv">Drei Stellen, alle remote. Lebenslauf brauchst du nicht, ein paar kurze Fragen reichen.</p></div>
+  <div class="sec-kopf"><div><p class="kick rv">Offene Stellen</p><h2 class="d rv">Hier steigst <span class="em k">du ein.</span></h2></div><p class="lead rv">Drei offene Stellen, alle remote und ab sofort.</p></div>
   <div class="kr-stellen">{stellen}</div>
   <p class="kr-initiativ rv">Nichts Passendes dabei? <a href="#bewerben" data-stelle="Initiativ">Initiativ bewerben <span aria-hidden="true">→</span></a></p>
 </div></section>
 <section class="sec kr-gruende-sek" id="gruende"><div class="wrap">
-  <div class="sec-kopf"><div><p class="kick rv">Was wir bieten</p><h2 class="d rv">Gute Gründe <span class="em k">für uns.</span></h2></div><p class="lead rv">Was dich bei uns erwartet.</p></div>
+  <div class="sec-kopf"><div><p class="kick rv">Was wir bieten</p><h2 class="d rv">Was dich bei uns <span class="em k">erwartet.</span></h2></div><p class="lead rv">Ein kleines Team, klare Abläufe und ein Produkt, das funktioniert.</p></div>
   <div class="kr-gruende">{gruende}</div>
 </div></section>
 <section class="sec kr-remote" id="remote"><div class="wrap"><div class="kr-remote-grid">
   <div><p class="kick rv">So arbeiten wir</p><h2 class="d rv">Remote. Aber <span class="em k">mit Struktur.</span></h2>
   <p class="lead rv">Ein fester Job im Team, mit klarem Rhythmus und kurzen Wegen.</p><ul class="kr-struktur">{struktur}</ul></div>
-  <div class="kr-remote-bilder"><figure class="rv"><img src="/assets/karriere/arbeitsplatz-800.webp" alt="Arbeitsplatz mit Bildschirm und Laptop" width="800" height="1067" loading="lazy"></figure><figure class="rv" data-d="1"><img src="/assets/karriere/weiterbildung-800.webp" alt="Team bei einer Weiterbildung im Besprechungsraum" width="800" height="1067" loading="lazy"></figure></div>
+  <div class="kr-remote-bilder"><figure class="rv"><img src="/assets/karriere/arbeitsplatz-800.webp" alt="Arbeitsplatz mit Bildschirm und Laptop" width="800" height="1067" loading="lazy"></figure><figure class="rv" data-d="1"><img src="/assets/karriere/whiteboard-800.webp" alt="Whiteboard mit Notizen aus einer Vertriebsschulung" width="800" height="1067" loading="lazy"></figure></div>
 </div></div></section>
 <section class="sec kr-ablauf-sek" id="ablauf"><div class="wrap">
-  <div class="sec-kopf"><div><p class="kick rv">Die Bewerbung</p><h2 class="d rv">So kommst du <span class="em k">zu uns.</span></h2></div><p class="lead rv">Vom ersten Klick bis zum Start dauert es meist nur ein paar Tage.</p></div>
+  <div class="sec-kopf"><div><p class="kick rv">Die Bewerbung</p><h2 class="d rv">So kommst du <span class="em k">zu uns.</span></h2></div><p class="lead rv">Vier Schritte bis zu deinem ersten Tag.</p></div>
   <ol class="kr-ablauf">{ablauf}</ol>
 </div></section>
 '''
-    body += faq(FRAGEN, 'Was Bewerber <span class="em k">oft fragen.</span>', 'Die Fragen, die fast jeder Bewerber stellt, kurz beantwortet.')
+    body += faq(FRAGEN, 'Was Bewerber <span class="em k">oft fragen.</span>', 'Kurz beantwortet. Alles andere klären wir im Gespräch.')
     body += f'''<section class="sec kr-bewerben" id="bewerben"><div class="wrap"><div class="kr-bew-grid">
   <div class="kr-bew-text"><p class="kick rv">Bewerben</p><h2 class="d rv">Bewirb dich in <span class="em w">zwei Minuten.</span></h2>
   <p class="lead rv">Für Account Management, Backoffice oder initiativ. Noah meldet sich persönlich bei dir.</p>
   <p class="kr-opener rv">Du willst als Opener starten? <a href="{FUNNEL}" target="_blank" rel="noopener">Hier geht es zur Opener-Bewerbung <span aria-hidden="true">→</span></a></p></div>
   <form class="kr-form rv" data-d="1" action="https://api.web3forms.com/submit" method="post">
     <input type="hidden" name="access_key" value="{W3F_KEY}"><input type="hidden" name="subject" value="Neue Bewerbung über die SHK-Seite"><input type="hidden" name="from_name" value="SHK-Seite · Bewerbung"><input type="hidden" name="redirect" value="{domain}/karriere/?danke=1#bewerben"><input type="checkbox" name="botcheck" class="kr-honig" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <label>Stelle<select name="stelle" required>{wahl}</select></label>
+    <label>Stelle<select name="stelle" required><option value="" disabled selected>Bitte wählen</option>{wahl}</select></label>
     <label>Name<input type="text" name="name" autocomplete="name" placeholder="Vor- und Nachname" required></label>
     <div class="kr-zwei"><label>Telefon<input type="tel" name="telefon" autocomplete="tel" inputmode="tel" placeholder="0170 1234567" required></label><label>E-Mail<input type="email" name="email" autocomplete="email" placeholder="name@beispiel.de" required></label></div>
     <label>Was bringst du mit? (optional)<textarea name="nachricht" rows="3" placeholder="Ein, zwei Sätze reichen."></textarea></label>
@@ -157,7 +159,7 @@ def seite_karriere(kopf, fuss, faq, ic, u, domain):
 
 
 STIL = """
-.kr-hero{text-align:left;padding-bottom:clamp(40px,5vw,72px)}
+.kr-hero{text-align:left;padding-bottom:0!important}
 .kr-hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,72px);align-items:center}
 .kr-hero .kick{justify-content:flex-start}
 .kr-hero h1{font-size:clamp(44px,6vw,88px)}
@@ -198,6 +200,7 @@ STIL = """
 .kr-grund h3{font-family:var(--fh);font-weight:800;font-size:clamp(19px,1.5vw,22px);letter-spacing:-.025em;line-height:1.2;margin:6px 0 0}
 .kr-grund p{margin:0;color:var(--sub);font-size:15.5px;line-height:1.55}
 .kr-remote{background:var(--ink);color:#fff}
+main.takt>section.sec.kr-remote.kr-remote.kr-remote{padding-bottom:clamp(80px,9vw,120px)!important}
 .kr-remote .kick{color:var(--night-sub,#9FB0C6)}
 .kr-remote h2{color:#fff}.kr-remote .em.k{color:#6FB8F5}
 .kr-remote .lead{color:var(--night-sub,#B7C4D6);margin-top:18px}

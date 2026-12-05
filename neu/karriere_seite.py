@@ -44,7 +44,7 @@ STELLEN = [
 # Jede Aussage steht nur EINMAL auf der Seite (Noah, 05.12.: „paar sache müssten dir selber auffaleln“): Stellenkarten = Aufgaben,
 # Gründe = was wir bieten, Struktur = wie gearbeitet wird, Fragen = nur, was oben noch nicht steht.
 GRUENDE = [
-    ("phone", "Gespräche mit Interessierten", "Im Vertrieb sprichst du hauptsächlich mit Betrieben, die sich schon für uns interessiert haben. Dazu ein klarer Ablauf und eine gute Einarbeitung."),
+    ("phone", "Warme Kontakte", "Im Vertrieb sprichst du hauptsächlich mit Betrieben, die sich schon für uns interessiert haben. Dazu ein klarer Ablauf und eine gute Einarbeitung."),
     ("rocket", "Deine Entwicklung", "Du kannst dich vom Opener zum Setter und später zum Closer weiterentwickeln. Wer dabei gut performt, kann bei uns Teamleiter werden."),
     ("target", "Persönliches Sales-Coaching", "1:1-Feedback, enge Betreuung und Wissen aus fünfstelligen Coaching-Invests."),
     ("users", "Ein Team, das sich pusht", "Wir bauen ein Team aus Leuten, die Bock haben und sich gegenseitig pushen. Feedback gibt es direkt und ehrlich."),
@@ -91,7 +91,7 @@ def seite_karriere(kopf, fuss, faq, ic, u, domain):
                "directApply": not s['extern'], "url": f"{domain}/karriere/#stelle-{s['id']}"} for s in STELLEN]
 
     h = kopf('Karriere bei der HandwerksManufaktur: Jobs im Vertrieb, Remote',
-             'Offene Stellen: Opener im Vertrieb, Account Manager und Backoffice. Remote, mit Einarbeitung und einem Team, das sich pusht. Bewerbung ohne Lebenslauf.',
+             'Offene Stellen: Opener im Vertrieb, Account Manager und Backoffice. Remote, warme Kontakte und ein Team, das sich pusht. Bewerbung ohne Lebenslauf.',
              '/karriere/', schema_extra=schema)
     h = h.replace('<main>', '<main class="takt kr-seite">', 1)
 

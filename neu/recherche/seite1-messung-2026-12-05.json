@@ -1,0 +1,896 @@
+{
+ "gemessen": "2026-12-05T09:03:16.992Z",
+ "apify_lauf": "2IF09eHXqcpyCqHoH",
+ "apify_status": "TIMED-OUT",
+ "methode": "Apify google-search-scraper, countryCode de, languageCode de, 2 Seiten, organische Treffer, ohne Anmeldung",
+ "kunden": [
+  {
+   "kunde": "Senftleben Haustechnik",
+   "domain": "richard-senftleben.de",
+   "ort": "Ehingen",
+   "suchen": [
+    {
+     "suche": "haustechnik ehingen",
+     "rang": null,
+     "treffer_seite1": 10,
+     "treffer_gesamt": 19,
+     "url": null,
+     "top10": [
+      "heizungsbau.net",
+      "dasoertliche.de",
+      "mapquest.com",
+      "kleinanzeigen.de",
+      "wasserwaermeluft.de",
+      "sanitaer-finden.de",
+      "heizungsbau.net",
+      "gelbeseiten.de",
+      "m.unser-stadtplan.de",
+      "gelbeseiten.de"
+     ],
+     "google_url": "http://www.google.com/search?q=haustechnik+ehingen&gl=de&hl=de",
+     "gegenprobe_rang": 1,
+     "gegenprobe_treffer": 9,
+     "gegenprobe_top10": [
+      "richard-senftleben.de",
+      "dreher-ehingen.de",
+      "groeber-sanitaer-heizung.de",
+      "redel-haustechnik.de",
+      "keim-ehingen.de",
+      "dein-heizungsbauer.de",
+      "gelbeseiten.de",
+      "zeller-ehingen.de",
+      "wasserwaermeluft.de"
+     ]
+    },
+    {
+     "suche": "heizung sanitär ehingen",
+     "rang": null,
+     "treffer_seite1": 10,
+     "treffer_gesamt": 19,
+     "url": null,
+     "top10": [
+      "regioregister.branchen-info.net",
+      "sanitaer-finden.de",
+      "gewusst-wo.de",
+      "groeber-sanitaer-heizung.de",
+      "dasoertliche.de",
+      "mapquest.com",
+      "hansgrohe.de",
+      "dasoertliche.de",
+      "energie-experten.org",
+      "dasoertliche.de"
+     ],
+     "google_url": "http://www.google.com/search?q=heizung+sanit%C3%A4r+ehingen&gl=de&hl=de",
+     "gegenprobe_rang": 8,
+     "gegenprobe_treffer": 10,
+     "gegenprobe_top10": [
+      "dreher-ehingen.de",
+      "keim-ehingen.de",
+      "groeber-sanitaer-heizung.de",
+      "gelbeseiten.de",
+      "binnig-gmbh.de",
+      "zeller-ehingen.de",
+      "dasoertliche.de",
+      "richard-senftleben.de",
+      "gc-gruppe.de",
+      "wasserwaermeluft.de"
+     ]
+    }
+   ]
+  },
+  {
+   "kunde": "Hannes Schmidt GmbH",
+   "domain": "heizung-schmidt-kruen.de",
+   "ort": "Krün",
+   "suchen": [
+    {
+     "suche": "heizung krün",
+     "rang": 11,
+     "treffer_seite1": 8,
+     "treffer_gesamt": 17,
+     "url": "https://heizung-schmidt-kruen.de/impressum/",
+     "top10": [
+      "gelbeseiten.de",
+      "gelbeseiten.de",
+      "gelbeseiten.de",
+      "orte.muenchen.de",
+      "gelbeseiten.de",
+      "kerp-haustechnik.de",
+      "gelbeseiten.de",
+      "gewusst-wo.de",
+      "firmeneintrag.creditreform.de",
+      "hanisch-kurt.de"
+     ],
+     "google_url": "http://www.google.com/search?q=heizung+kr%C3%BCn&gl=de&hl=de",
+     "gegenprobe_rang": 1,
+     "gegenprobe_treffer": 9,
+     "gegenprobe_top10": [
+      "heizung-schmidt-kruen.de",
+      "niggl-kruen.de",
+      "wasserwaermeluft.de",
+      "dasoertliche.de",
+      "dastelefonbuch.de",
+      "klimatechniker.net",
+      "niggl-kruen.de",
+      "sellwerk.de",
+      "firmeneintrag.creditreform.de"
+     ]
+    },
+    {
+     "suche": "sanitär krün",
+     "rang": null,
+     "treffer_seite1": 11,
+     "treffer_gesamt": 21,
+     "url": null,
+     "top10": [
+      "niggl-kruen.de",
+      "santec-nkr.de",
+      "gelbeseiten.de",
+      "heinze.de",
+      "instagram.com",
+      "gelbeseiten.de",
+      "gelbeseiten.de",
+      "unser-wuermtal.de",
+      "dasoertliche.de",
+      "unser-wuermtal.de"
+     ],
+     "google_url": "http://www.google.com/search?q=sanit%C3%A4r+kr%C3%BCn&gl=de&hl=de",
+     "gegenprobe_rang": null,
+     "gegenprobe_treffer": 9,
+     "gegenprobe_top10": [
+      "tn.kompass.com",
+      "youtube.com",
+      "yelp.de",
+      "lu.kompass.com",
+      "sueddeutsche.de",
+      "mapquest.com",
+      "gulasidorna.cybo.com",
+      "klimatechniker.net",
+      "mapquest.com"
+     ]
+    }
+   ]
+  },
+  {
+   "kunde": "Kramer Heizungsbau",
+   "domain": "kramer-heizungsbau.de",
+   "ort": "Kümmersbruck",
+   "suchen": [
+    {
+     "suche": "heizungsbau kümmersbruck",
+     "rang": null,
+     "treffer_seite1": 10,
+     "treffer_gesamt": 20,
+     "url": null,
+     "top10": [
+      "dasoertliche.de",
+      "dasoertliche.de",
+      "inteka.de",
+      "firmenabc.com",
+      "dasoertliche.de",
+      "dasoertliche.de",
+      "starofservice.de",
+      "dasoertliche.de",
+      "heizungsbau.net",
+      "dasoertliche.de"
+     ],
+     "google_url": "http://www.google.com/search?q=heizungsbau+k%C3%BCmmersbruck&gl=de&hl=de",
+     "gegenprobe_rang": null,
+     "gegenprobe_treffer": 10,
+     "gegenprobe_top10": [
+      "golocal.de",
+      "gelbeseiten.de",
+      "northdata.de",
+      "gelbeseiten.de",
+      "sanitaer.org",
+      "gelbeseiten.de",
+      "heizungsbau.net",
+      "mapquest.com",
+      "web2.cylex.de",
+      "dastelefonbuch.de"
+     ]
+    },
+    {
+     "suche": "heizung kümmersbruck",
+     "rang": null,
+     "treffer_seite1": 10,
+     "treffer_gesamt": 20,
+     "url": null,
+     "top10": [
+      "golocal.de",
+      "firmeneintrag.creditreform.de",
+      "mapquest.com",
+      "golocal.de",
+      "sanitaer.org",
+      "fliesenleger24.com",
+      "golocal.de",
+      "sanitaer-finden.de",
+      "dasoertliche.de",
+      "dastelefonbuch.de"
+     ],
+     "google_url": "http://www.google.com/search?q=heizung+k%C3%BCmmersbruck&gl=de&hl=de",
+     "gegenprobe_rang": 2,
+     "gegenprobe_treffer": 10,
+     "gegenprobe_top10": [
+      "gradl-haustechnik.de",
+      "kramer-heizungsbau.de",
+      "wasserwaermeluft.de",
+      "gelbeseiten.de",
+      "sanitaer.org",
+      "dasoertliche.de",
+      "sellwerk.de",
+      "wasserwaermeluft.de",
+      "weber-heizungsanitaer.de",
+      "tschirner-gmbh.de"
+     ]
+    }
+   ]
+  },
+  {
+   "kunde": "Süßmeier Heizungstechnik GmbH",
+   "domain": "suessmeier-heizung-solar.de",
+   "ort": "Moorenweis",
+   "suchen": [
+    {
+     "suche": "heizung moorenweis",
+     "rang": null,
+     "treffer_seite1": 8,
+     "treffer_gesamt": 18,
+     "url": null,
+     "top10": [
+      "energie-experten.org",
+      "sanitaer.org",
+      "gelbeseiten.de",
+      "dastelefonbuch.de",
+      "dasoertliche.de",
+      "heizungsbau.net",
+      "moorenweis.staedte-info.net",
+      "gelbeseiten.de",
+      "hwk-muenchen.de",
+      "moorenweis.branchen-info.net"
+     ],
+     "google_url": "http://www.google.com/search?q=heizung+moorenweis&gl=de&hl=de",
+     "gegenprobe_rang": 1,
+     "gegenprobe_treffer": 9,
+     "gegenprobe_top10": [
+      "suessmeier-heizung-solar.de",
+      "mhg.de",
+      "dasoertliche.de",
+      "wasserwaermeluft.de",
+      "energie-experten.org",
+      "gelbeseiten.de",
+      "sueddeutsche.de",
+      "xn--smeier-bta5u.de",
+      "suessmeier-heizung-solar.de"
+     ]
+    },
+    {
+     "suche": "heizungsbauer moorenweis",
+     "rang": null,
+     "treffer_seite1": 8,
+     "treffer_gesamt": 17,
+     "url": null,
+     "top10": [
+      "energie-experten.org",
+      "energie-experten.org",
+      "gelbeseiten.de",
+      "energie-experten.org",
+      "wunderprop.io",
+      "sanitaer.org",
+      "directory.cosuno.com",
+      "elektrikerportal.com",
+      "dasoertliche.de",
+      "sellwerk.de"
+     ],
+     "google_url": "http://www.google.com/search?q=heizungsbauer+moorenweis&gl=de&hl=de",
+     "gegenprobe_rang": 1,
+     "gegenprobe_treffer": 9,
+     "gegenprobe_top10": [
+      "suessmeier-heizung-solar.de",
+      "mhg.de",
+      "dasoertliche.de",
+      "wasserwaermeluft.de",
+      "gelbeseiten.de",
+      "sueddeutsche.de",
+      "energie-experten.org",
+      "hwk-muenchen.de",
+      "heizungsbau.net"
+     ]
+    }
+   ]
+  },
+  {
+   "kunde": "Goldacker Gebäudetechnik",
+   "domain": "goldacker-gebaeudetechnik.de",
+   "ort": "Schöngeising",
+   "suchen": [
+    {
+     "suche": "gebäudetechnik schöngeising",
+     "rang": 1,
+     "treffer_seite1": 9,
+     "treffer_gesamt": 18,
+     "url": "https://goldacker-gebaeudetechnik.de/",
+     "top10": [
+      "goldacker-gebaeudetechnik.de",
+      "dein-heizungsbauer.de",
+      "klimatechniker.net",
+      "wasserwaermeluft.de",
+      "instagram.com",
+      "stumbaum.de",
+      "dasoertliche.de",
+      "hwk-muenchen.de",
+      "goldacker-gebaeudetechnik.de",
+      "11880.com"
+     ],
+     "google_url": "http://www.google.com/search?q=geb%C3%A4udetechnik+sch%C3%B6ngeising&gl=de&hl=de",
+     "gegenprobe_rang": 1,
+     "gegenprobe_treffer": 9,
+     "gegenprobe_top10": [
+      "goldacker-gebaeudetechnik.de",
+      "dein-heizungsbauer.de",
+      "instagram.com",
+      "wasserwaermeluft.de",
+      "dasoertliche.de",
+      "hwk-muenchen.de",
+      "goldacker-gebaeudetechnik.de",
+      "klimatechniker.net",
+      "firmeneintrag.creditreform.de"
+     ]
+    },
+    {
+     "suche": "heizung schöngeising",
+     "rang": 16,
+     "treffer_seite1": 8,
+     "treffer_gesamt": 17,
+     "url": "https://goldacker-gebaeudetechnik.de/impressum/",
+     "top10": [
+      "facebook.com",
+      "stumbaum.de",
+      "dasoertliche.de",
+      "dasoertliche.de",
+      "dasoertliche.de",
+      "wlw.de",
+      "carrier.de",
+      "gelbeseiten.de",
+      "wer-zu-wem.de",
+      "stumbaum.de"
+     ],
+     "google_url": "http://www.google.com/search?q=heizung+sch%C3%B6ngeising&gl=de&hl=de",
+     "gegenprobe_rang": 2,
+     "gegenprobe_treffer": 9,
+     "gegenprobe_top10": [
+      "stumbaum.de",
+      "goldacker-gebaeudetechnik.de",
+      "dein-heizungsbauer.de",
+      "instagram.com",
+      "klimatechniker.net",
+      "dasoertliche.de",
+      "hwk-muenchen.de",
+      "wasserwaermeluft.de",
+      "my-hammer.de"
+     ]
+    }
+   ]
+  },
+  {
+   "kunde": "Yannick Stimpfle SHK",
+   "domain": "stimpfle-sanitaer.de",
+   "ort": "Stadtbergen",
+   "suchen": [
+    {
+     "suche": "sanitär stadtbergen",
+     "rang": null,
+     "treffer_seite1": 10,
+     "treffer_gesamt": 10,
+     "url": null,
+     "top10": [
+      "cakir-shk.de",
+      "kaminbau.net",
+      "my-hammer.de",
+      "energie-experten.org",
+      "gelbeseiten.de",
+      "sackmann-sanitaer.de",
+      "inteka.de",
+      "kachelofen-bader.de",
+      "handwerk.check24.de",
+      "sanitaer.org"
+     ],
+     "google_url": "http://www.google.com/search?q=sanit%C3%A4r+stadtbergen&gl=de&hl=de",
+     "gegenprobe_rang": 4,
+     "gegenprobe_treffer": 9,
+     "gegenprobe_top10": [
+      "cakir-shk.de",
+      "gelbeseiten.de",
+      "sanitaer-kratzer.de",
+      "stimpfle-sanitaer.de",
+      "clera-mayershofer.de",
+      "sanitaer.org",
+      "my-hammer.de",
+      "frank-sanitaer.de",
+      "mapquest.com"
+     ]
+    },
+    {
+     "suche": "heizung stadtbergen",
+     "rang": null,
+     "treffer_seite1": 9,
+     "treffer_gesamt": 19,
+     "url": null,
+     "top10": [
+      "gelbeseiten.de",
+      "lifeguide-augsburg.de",
+      "inteka.de",
+      "hobmaier-haustechnik.de",
+      "my-hammer.de",
+      "yourfirm.de",
+      "sanitaer.org",
+      "inteka.de",
+      "mapquest.com",
+      "trustlocal.de"
+     ],
+     "google_url": "http://www.google.com/search?q=heizung+stadtbergen&gl=de&hl=de",
+     "gegenprobe_rang": null,
+     "gegenprobe_treffer": 9,
+     "gegenprobe_top10": [
+      "gelbeseiten.de",
+      "lifeguide-augsburg.de",
+      "sanitaer.org",
+      "inteka.de",
+      "my-hammer.de",
+      "yourfirm.de",
+      "my-hammer.de",
+      "golocal.de",
+      "mapquest.com"
+     ]
+    }
+   ]
+  },
+  {
+   "kunde": "Haustechnik Buchschmid",
+   "domain": "haustechnik-buchschmid.de",
+   "ort": "Laaber",
+   "suchen": [
+    {
+     "suche": "haustechnik laaber",
+     "rang": null,
+     "treffer_seite1": 10,
+     "treffer_gesamt": 10,
+     "url": null,
+     "top10": [
+      "google.com",
+      "dastelefonbuch.de",
+      "firmenabc.com",
+      "sanitaer.org",
+      "gelbeseiten.de",
+      "firmeneintrag.creditreform.de",
+      "klimatechniker.net",
+      "handelsregister.ai",
+      "trustlocal.de",
+      "gelbeseiten.de"
+     ],
+     "google_url": "http://www.google.com/search?q=haustechnik+laaber&gl=de&hl=de",
+     "gegenprobe_rang": null,
+     "gegenprobe_treffer": 10,
+     "gegenprobe_top10": [
+      "dasoertliche.de",
+      "dasoertliche.de",
+      "sanitaer.org",
+      "mapquest.com",
+      "mapquest.com",
+      "inteka.de",
+      "dasoertliche.de",
+      "hansgrohe.de",
+      "mapquest.com",
+      "dasoertliche.de"
+     ]
+    },
+    {
+     "suche": "heizung laaber",
+     "rang": null,
+     "treffer_seite1": 10,
+     "treffer_gesamt": 10,
+     "url": null,
+     "top10": [
+      "klimatechniker.net",
+      "dasoertliche.de",
+      "gelbeseiten.de",
+      "gelbeseiten.de",
+      "instagram.com",
+      "handelsregister.ai",
+      "sanitaer.org",
+      "gelbeseiten.de",
+      "gelbeseiten.de",
+      "dastelefonbuch.de"
+     ],
+     "google_url": "http://www.google.com/search?q=heizung+laaber&gl=de&hl=de",
+     "gegenprobe_rang": null,
+     "gegenprobe_treffer": 10,
+     "gegenprobe_top10": [
+      "klimatechniker.net",
+      "heizungsbau.net",
+      "gelbeseiten.de",
+      "dastelefonbuch.de",
+      "instagram.com",
+      "handelsregister.ai",
+      "sanitaer.org",
+      "adresse.dastelefonbuch.de",
+      "gelbeseiten.de",
+      "heizungsbau.net"
+     ]
+    }
+   ]
+  },
+  {
+   "kunde": "Lanzinger GmbH",
+   "domain": "lanzinger-gmbh.de",
+   "ort": "Prittriching",
+   "suchen": [
+    {
+     "suche": "heizung sanitär prittriching",
+     "rang": null,
+     "treffer_seite1": 8,
+     "treffer_gesamt": 8,
+     "url": null,
+     "top10": [
+      "es.cybo.com",
+      "mapquest.com",
+      "meineregion.digital",
+      "mapquest.com",
+      "dasoertliche.de",
+      "my-hammer.de",
+      "firmenverzeichnis.backinjob.de",
+      "mapquest.com"
+     ],
+     "google_url": "http://www.google.com/search?q=heizung+sanit%C3%A4r+prittriching&gl=de&hl=de",
+     "gegenprobe_rang": null,
+     "gegenprobe_treffer": 9,
+     "gegenprobe_top10": [
+      "wasserwaermeluft.de",
+      "dasoertliche.de",
+      "orte.muenchen.de",
+      "my-hammer.de",
+      "handwerksradar.com",
+      "wunderprop.io",
+      "handwerkerfinden.reisser.de",
+      "ditsch-haustechnik.de",
+      "northdata.de"
+     ]
+    },
+    {
+     "suche": "heizung prittriching",
+     "rang": 2,
+     "treffer_seite1": 9,
+     "treffer_gesamt": 9,
+     "url": "https://lanzinger-gmbh.de/",
+     "top10": [
+      "hammer-haustechnik.de",
+      "lanzinger-gmbh.de",
+      "sanitaer.org",
+      "facebook.com",
+      "ditsch-haustechnik.de",
+      "dasoertliche.de",
+      "wasserwaermeluft.de",
+      "my-hammer.de",
+      "hammer-haustechnik.de"
+     ],
+     "google_url": "http://www.google.com/search?q=heizung+prittriching&gl=de&hl=de",
+     "gegenprobe_rang": null,
+     "gegenprobe_treffer": 9,
+     "gegenprobe_top10": [
+      "ditsch-haustechnik.de",
+      "dasoertliche.de",
+      "handwerksradar.com",
+      "khs-landsberg.de",
+      "my-hammer.de",
+      "handwerkerfinden.reisser.de",
+      "firmeneintrag.creditreform.de",
+      "wunderprop.io",
+      "elektriker.org"
+     ]
+    }
+   ]
+  },
+  {
+   "kunde": "Gallenberger SHK",
+   "domain": "gallenberger-shk.de",
+   "ort": "Erdweg",
+   "suchen": [
+    {
+     "suche": "sanitär heizung erdweg",
+     "rang": null,
+     "treffer_seite1": 10,
+     "treffer_gesamt": 10,
+     "url": null,
+     "top10": [
+      "dasoertliche.de",
+      "gelbeseiten.de",
+      "web2.cylex.de",
+      "mapquest.com",
+      "orte.muenchen.de",
+      "mapquest.com",
+      "firmenabc.com",
+      "11880.com",
+      "firmenabc.com",
+      "wasserwaermeluft.de"
+     ],
+     "google_url": "http://www.google.com/search?q=sanit%C3%A4r+heizung+erdweg&gl=de&hl=de",
+     "gegenprobe_rang": null,
+     "gegenprobe_treffer": 11,
+     "gegenprobe_top10": [
+      "unsin-heizung.de",
+      "erdgas-heizungen.de",
+      "instagram.com",
+      "orte.muenchen.de",
+      "erdwaermeheizung.net",
+      "shk-rueger.de",
+      "dasoertliche.de",
+      "erdell.de",
+      "firmenabc.com",
+      "hwk-muenchen.de"
+     ]
+    },
+    {
+     "suche": "heizung erdweg",
+     "rang": null,
+     "treffer_seite1": 10,
+     "treffer_gesamt": 10,
+     "url": null,
+     "top10": [
+      "unsin-heizung.de",
+      "heizungsbau.net",
+      "gelbeseiten.de",
+      "unsin.de",
+      "wasserwaermeluft.de",
+      "energie-experten.org",
+      "dasoertliche.de",
+      "brandl-huber.de",
+      "hwk-muenchen.de",
+      "heinze.de"
+     ],
+     "google_url": "http://www.google.com/search?q=heizung+erdweg&gl=de&hl=de",
+     "gegenprobe_rang": null,
+     "gegenprobe_treffer": 10,
+     "gegenprobe_top10": [
+      "unsin-heizung.de",
+      "heizungsbau.net",
+      "unsin.de",
+      "gelbeseiten.de",
+      "wasserwaermeluft.de",
+      "hwk-muenchen.de",
+      "northdata.de",
+      "dasoertliche.de",
+      "brandl-huber.de",
+      "wunderprop.io"
+     ]
+    }
+   ]
+  },
+  {
+   "kunde": "Erwin Schmidt & Sohn GmbH",
+   "domain": "erwin-schmidt-sohn.de",
+   "ort": "Sindelfingen",
+   "suchen": [
+    {
+     "suche": "heizung sanitär sindelfingen",
+     "rang": 6,
+     "treffer_seite1": 10,
+     "treffer_gesamt": 10,
+     "url": "https://erwin-schmidt-sohn.de/",
+     "top10": [
+      "moritz-poess.de",
+      "deine-heizungsmeister.de",
+      "serviceteam-sifi.de",
+      "gelbeseiten.de",
+      "wasserwaermeluft.de",
+      "erwin-schmidt-sohn.de",
+      "krieg-sanitaer.de",
+      "beuttler-haustechnik.de",
+      "dasoertliche.de",
+      "mundle.de"
+     ],
+     "google_url": "http://www.google.com/search?q=heizung+sanit%C3%A4r+sindelfingen&gl=de&hl=de",
+     "gegenprobe_rang": 7,
+     "gegenprobe_treffer": 10,
+     "gegenprobe_top10": [
+      "moritz-poess.de",
+      "serviceteam-sifi.de",
+      "gelbeseiten.de",
+      "beuttler-haustechnik.de",
+      "handwerksratgeber.de",
+      "deine-heizungsmeister.de",
+      "erwin-schmidt-sohn.de",
+      "boehm-schmid.de",
+      "krieg-sanitaer.de",
+      "wasserwaermeluft.de"
+     ]
+    },
+    {
+     "suche": "sanitär sindelfingen",
+     "rang": 1,
+     "treffer_seite1": 11,
+     "treffer_gesamt": 11,
+     "url": "http://www.erwin-schmidt-sohn.de/",
+     "top10": [
+      "erwin-schmidt-sohn.de",
+      "dasoertliche.de",
+      "gelbeseiten.de",
+      "gelbeseiten.de",
+      "dasoertliche.de",
+      "gelbeseiten.de",
+      "aroundhome.de",
+      "klimatechniker.net",
+      "trustlocal.de",
+      "facebook.com"
+     ],
+     "google_url": "http://www.google.com/search?q=sanit%C3%A4r+sindelfingen&gl=de&hl=de",
+     "gegenprobe_rang": 8,
+     "gegenprobe_treffer": 10,
+     "gegenprobe_top10": [
+      "moritz-poess.de",
+      "serviceteam-sifi.de",
+      "gelbeseiten.de",
+      "mundle.de",
+      "klauss-shk.de",
+      "beuttler-haustechnik.de",
+      "deine-heizungsmeister.de",
+      "erwin-schmidt-sohn.de",
+      "handwerksratgeber.de",
+      "krieg-sanitaer.de"
+     ]
+    }
+   ]
+  },
+  {
+   "kunde": "Irlbacher GmbH",
+   "domain": "hs-irlbacher.de",
+   "ort": "Fensterbach",
+   "suchen": [
+    {
+     "suche": "heizung fensterbach",
+     "rang": 4,
+     "treffer_seite1": 9,
+     "treffer_gesamt": 9,
+     "url": "https://www.hs-irlbacher.de/",
+     "top10": [
+      "sellwerk.de",
+      "dasoertliche.de",
+      "fensterbach.de",
+      "hs-irlbacher.de",
+      "heizungsbau.net",
+      "mhg.de",
+      "firmeneintrag.creditreform.de",
+      "adresse.dastelefonbuch.de",
+      "gelbeseiten.de"
+     ],
+     "google_url": "http://www.google.com/search?q=heizung+fensterbach&gl=de&hl=de",
+     "gegenprobe_rang": null,
+     "gegenprobe_treffer": 9,
+     "gegenprobe_top10": [
+      "mapquest.com",
+      "firmenabc.com",
+      "adresse.dastelefonbuch.de",
+      "mein-tirschenreuth.de",
+      "fensterbau-regional.de",
+      "energie-experten.org",
+      "dasoertliche.de",
+      "energie-experten.org",
+      "klimatechnik.co.de"
+     ]
+    },
+    {
+     "suche": "sanitär fensterbach",
+     "rang": null,
+     "treffer_seite1": 9,
+     "treffer_gesamt": 9,
+     "url": null,
+     "top10": [
+      "dasoertliche.de",
+      "dasoertliche.de",
+      "mhg.de",
+      "firmeneintrag.creditreform.de",
+      "sanitaer.org",
+      "gelbeseiten.de",
+      "sanitaer.org",
+      "heizungexperten.de",
+      "fensterbau.org"
+     ],
+     "google_url": "http://www.google.com/search?q=sanit%C3%A4r+fensterbach&gl=de&hl=de",
+     "gegenprobe_rang": 2,
+     "gegenprobe_treffer": 9,
+     "gegenprobe_top10": [
+      "dasoertliche.de",
+      "hs-irlbacher.de",
+      "sanitaer.org",
+      "sellwerk.de",
+      "fensterbach.de",
+      "firmeneintrag.creditreform.de",
+      "dastelefonbuch.de",
+      "companyhouse.de",
+      "mapquest.com"
+     ]
+    }
+   ]
+  },
+  {
+   "kunde": "Entenmann Haustechnik",
+   "domain": "entenmann-haustechnik.de",
+   "ort": "Weilheim",
+   "suchen": [
+    {
+     "suche": "haustechnik weilheim",
+     "rang": 6,
+     "treffer_seite1": 10,
+     "treffer_gesamt": 10,
+     "url": "http://www.entenmann-haustechnik.de/",
+     "top10": [
+      "haustechnik-oberland.de",
+      "schroeter-haustechnik.de",
+      "hoefler-haustechnik.de",
+      "stawm.de",
+      "dietrich-haustechnik.com",
+      "entenmann-haustechnik.de",
+      "gelbeseiten.de",
+      "facebook.com",
+      "strasser-haustechnik.com",
+      "wasserwaermeluft.de"
+     ],
+     "google_url": "http://www.google.com/search?q=haustechnik+weilheim&gl=de&hl=de",
+     "gegenprobe_rang": null,
+     "gegenprobe_treffer": 10,
+     "gegenprobe_top10": [
+      "oberland-zirkel.de",
+      "gelbeseiten.de",
+      "gelbeseiten.de",
+      "dasoertliche.de",
+      "11880.com",
+      "mapquest.com",
+      "klimatechniker.net",
+      "11880.com",
+      "mapquest.com",
+      "facebook.com"
+     ]
+    },
+    {
+     "suche": "heizung weilheim",
+     "rang": null,
+     "treffer_seite1": 10,
+     "treffer_gesamt": 10,
+     "url": null,
+     "top10": [
+      "fixius.de",
+      "mapquest.com",
+      "dasoertliche.de",
+      "weilheim-in-oberbayern.branchen-info.net",
+      "weilheim-in-oberbayern.branchen-info.net",
+      "infobel.com",
+      "gelbeseiten.de",
+      "infobel.com",
+      "11880.com",
+      "adresse.dastelefonbuch.de"
+     ],
+     "google_url": "http://www.google.com/search?q=heizung+weilheim&gl=de&hl=de",
+     "gegenprobe_rang": 10,
+     "gegenprobe_treffer": 10,
+     "gegenprobe_top10": [
+      "schroeter-haustechnik.de",
+      "haustechnik-oberland.de",
+      "gelbeseiten.de",
+      "hoefler-haustechnik.de",
+      "alois-mueller.com",
+      "stawm.de",
+      "wasserwaermeluft.de",
+      "naasz-heizung.de",
+      "dietrich-haustechnik.com",
+      "entenmann-haustechnik.de"
+     ]
+    }
+   ]
+  }
+ ],
+ "gegenprobe": {
+  "gemessen": "2026-12-05T09:13:02.035Z",
+  "apify_lauf": "t3cF7ZmntsoNJMkLC",
+  "apify_status": "SUCCEEDED",
+  "usd": 0.10354999999999999
+ }
+}

@@ -2441,3 +2441,12 @@ main.takt>section.stimmen:not(.hero):not(.uhero):not(.band):not(:last-of-type){p
 /* Noah, 05.12.2026: Abstände in der Überschrift gleich – sichtbare Luft 2→3 = 1→2 (Kursivzeile hat niedrigere Großbuchstaben) */.film-hero .hero-h1>.zl:nth-child(3){margin-top:.24em}
 /* Noah, 05.12.2026: „nicht SOOO fett … schlichter“ */.fuss .gewerke-leiste{background:none;padding:0;border-radius:0;justify-content:flex-start;flex-direction:row;gap:6px;margin-top:30px;font-size:14px;color:var(--sub);text-align:left}.fuss .gewerke-leiste a{font-weight:500;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}.fuss .gewerke-leiste a:hover{text-decoration-color:currentColor;color:var(--ink)}
 /* Noah, 05.12.2026: „minimal noch verkleinern die abstände, schaut bisschen unnatürlich aus“ */.film-hero .hero-h1.zwei{line-height:.94}
+/* Beispiele im Kartenraster (Noah, 05.12.2026: Karriereseiten auf /monteure/, Website auf /auftraege/): Karte ist der Link, Bildschirm im Browser-Rahmen, Handy davor */
+.vorteil.mit-bild .mehr{display:inline-flex;align-items:center;gap:6px;margin:0 24px 22px;font-weight:700;font-size:15px;color:var(--ink)}
+.vorteil.mit-bild.bsp p{margin-bottom:12px}
+.vorteil.mit-bild .v-bild.duo{background:var(--night);padding:20px 0 0;align-items:end}
+.vorteil.mit-bild .v-bild.duo .browser{grid-area:1/1;width:80%;justify-self:start;margin-left:6%;border-bottom:0;border-radius:var(--r-md) var(--r-md) 0 0}
+.vorteil.mit-bild .v-bild.duo .v-phone{grid-area:1/1;justify-self:end;align-self:end;width:24%;margin:0 6% -14px 0;border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,.5);z-index:1}
+@media(min-width:601px){.vorteile.bilder-v .vorteil.mit-bild.bsp{grid-row:span 4}}
+.vorteil.mit-bild .v-bild.duo.solo .browser{justify-self:center;margin-left:0;width:84%}
+@media(max-width:760px){.vorteile.bsp-reihe{align-items:stretch}}

@@ -1504,6 +1504,42 @@ def drei_schritte(kick, h2, lead, schritte, farbe='k'):
             f'<div class="sec-kopf"><div><p class="kick {farbe} rv">{kick}</p><h2 class="d rv">{h2}</h2></div><p class="lead rv">{lead}</p></div>'
             f'<div class="web-schritte">{k}</div></div></section>')
 
+# Beispiel-Karten im Vorteile-Raster: die ganze Karte ist der Link, oben die Seite im Browser-Rahmen, optional das Handy davor.
+def bsp_karten(karten, farbe=''):
+    """karten = [(Rahmentitel, Bild am Bildschirm, Handy-Bild oder '', Alt-Text, Titel, Satz, Adresse, Linktext)]; fremde Adressen öffnen neu."""
+    k = ''
+    for i, (leiste, desk, mobil, alt, titel, satz, url, mehr) in enumerate(karten):
+        neu_tab = ' target="_blank" rel="noopener"' if url.startswith('http') else ''
+        handy = f'<div class="mini-phone v-phone"><img src="{mobil}" alt="{alt} am Handy" width="390" height="844" loading="lazy"></div>' if mobil else ''
+        k += (f'<a class="vorteil mit-bild bsp {farbe} rv" data-d="{i+1}" href="{url}"{neu_tab}><div class="v-bild duo{"" if mobil else " solo"}">'
+              f'<div class="browser"><div class="b-leiste" aria-hidden="true"><i></i><i></i><i></i><span>{leiste}</span></div><div class="scroller"><img src="{desk}" alt="{alt}" width="800" height="500" loading="lazy"></div></div>{handy}</div>'
+              f'<h3>{titel}</h3><p>{satz}</p><span class="mehr">{mehr} <span aria-hidden="true">→</span></span></a>')
+    return f'<div class="vorteile bilder-v bsp-reihe">{k}</div>'
+
+# Karriereseite als Teil des Pakets (Noah, 05.12.2026: „die jobs und karriereseite kommen dann als beispiele auch u.a. als sektion rein bei mitarbeiter einstellen“).
+# Drei von uns gebaute Karriereseiten; Vorschau-Adressen, deshalb keine Aussage „live“ und keine Zahlen dazu. Bilder: assets/karriere-beispiele/.
+KARRIERE_BSP = [('irlbacher', 'Irlbacher GmbH', 'Im Film spricht der Chef selbst.', 'https://irlbacher-vorschau.handwerksmanufaktur.workers.dev/jobs'),
+                ('entenmann', 'Entenmann Haustechnik', 'Für Monteure und Azubis.', 'https://entenmann-preview.pages.dev/jobs'),
+                ('senftleben', 'Senftleben Haustechnik', 'Mit einem Film von den Kollegen.', 'https://senftleben-vorschau.handwerksmanufaktur.workers.dev/jobs')]
+def karriere_beispiele():
+    karten = [(f'{name.split()[0]} · Jobs', f'/assets/karriere-beispiele/{s}-desk-800.jpg', f'/assets/karriere-beispiele/{s}-mobil.jpg', f'Karriereseite {name}', name, satz, url, 'Seite ansehen') for s, name, satz, url in KARRIERE_BSP]
+    return ('<section class="sec" id="karriereseite"><div class="wrap">'
+            '<div class="sec-kopf"><div><p class="kick k rv">Zur Kampagne</p><h2 class="d rv">Die Karriereseite <span class="em k">bauen wir dazu.</span></h2></div>'
+            '<p class="lead rv">Sie steht auf deiner eigenen Website. Ein Monteur bewirbt sich dort in 60 Sekunden, ohne Lebenslauf.</p></div>'
+            f'{bsp_karten(karten)}</div></section>')
+
+# Website, Google und KI-Suche als Teil des Pakets (Noah, 05.12.2026: „bei aufträge gewinnen gehen wir halt auch voll auf thema SEO, geo … dass wirs auf der seite einfach mit dabei haben“).
+# Zahl „auf Seite 1“ nur aus neu/recherche/seite1-messung-2026-12-05.md; ohne Messung bleibt SEITE1_SATZ leer.
+SEITE1_SATZ = ''
+def website_google():
+    karten = [('Entenmann', '/assets/webdesign/entenmann-heizung-800.jpg', '', 'Leistungsseite Heizung und Wärmepumpe von Entenmann Haustechnik', 'Eine Seite je Leistung', 'Bad und Wärmepumpe bekommen je eine eigene Seite, mit deinem Ort drin.', u('/webdesign/') + '#entenmann', 'Beispiel ansehen'),
+              ('Irlbacher', '/assets/webdesign/irlbacher-leistungen-800.jpg', '', 'Leistungsübersicht der Irlbacher GmbH', 'Dein Google-Profil', 'Mit Leistungen und Fotos, damit dich die Karte zeigt.', u('/webdesign/') + '#irlbacher', 'Beispiel ansehen'),
+              ('Erwin Schmidt', '/assets/webdesign/erwin-schmidt-start-kopf-800.jpg', '', 'Startseite von Erwin Schmidt &amp; Sohn', 'Auch bei ChatGPT', 'Fragt jemand ChatGPT nach einem Heizungsbauer in deinem Ort, soll dein Name fallen.', u('/webdesign/') + '#erwin-schmidt', 'Beispiel ansehen')]
+    return ('<section class="sec" id="website"><div class="wrap">'
+            '<div class="sec-kopf"><div><p class="kick w rv">Gefunden werden</p><h2 class="d rv">Die Website <span class="em w">bauen wir dazu.</span></h2></div>'
+            f'<p class="lead rv">Dein nächster Kunde tippt „Badsanierung“ und seinen Ort bei Google ein und ruft den an, der oben steht.{SEITE1_SATZ}</p></div>'
+            f'{bsp_karten(karten, "w")}</div></section>')
+
 FAQ_REC5 = [FAQ_REC[i] for i in (0, 1, 2, 3, 5)]
 FAQ_LEAD5 = [FAQ_LEAD[i] for i in (0, 1, 2, 3, 5)]
 FAQ_WEB5 = FAQ_WEB[:5]
@@ -1520,6 +1556,7 @@ def seite_entwurf_monteure(pfad='/start-neu/monteure/', versteckt=True):
         ('camera', 'Dreh bei dir', 'Wir drehen bei dir im Betrieb, mit deinen Leuten vor der Kamera.', ''),
         ('eye', 'Nur dein Umkreis', 'Die Anzeigen laufen auf deinen Namen und nur in deinem Umkreis.', ''),
         ('inbox', 'Bewerbung am Handy', 'Anlagenmechaniker bewerben sich in 60 Sekunden, vorher mit Filterfragen.', '')])
+    body += karriere_beispiele()
     body += fall_sektion('Die Ergebnisse', '25 Bewerbungen in <span class="em k">4 Wochen.</span>', 'Erwin Schmidt &amp; Sohn suchte einen Anlagenmechaniker und bekam 25 Bewerbungen, die Stelle ist besetzt.',
                          f'{FALL_ESS()}<div class="fall-abstand">{FALL_SEN_REC()}</div><div class="fall-abstand">{FALL_KLASS()}</div>')
     body += stimmen(h2='Wir lassen unsere <span class="em k">Kunden sprechen.</span>', kick='Die Zusammenarbeit')
@@ -1540,6 +1577,7 @@ def seite_entwurf_auftraege(pfad='/start-neu/auftraege/', versteckt=True):
         ('camera', 'Dreh bei dir', 'Wir drehen bei dir im Betrieb, mit dir und deinem Team vor der Kamera.', ''),
         ('eye', 'Nur dein Umkreis', 'Die Anzeigen laufen auf deinen Namen und nur in deinem Umkreis.', ''),
         ('inbox', 'Anfragen fürs Bad', 'Anfragen für Bad und Wärmepumpe, vorab nach Eigentum gefiltert.', '')], farbe='w')
+    body += website_google()
     body += fall_sektion('Die Ergebnisse', '21 Bad-Anfragen in <span class="em w">2 Monaten.</span>', 'Senftleben Haustechnik in Ehingen, Anzeigen im Umkreis von 25 km.',
                          f'{FALL_SEN()}<div class="fall-abstand">{FALL_SUS()}</div>')
     body += stimmen(h2='Wir lassen unsere <span class="em k">Kunden sprechen.</span>', kick='Die Zusammenarbeit')

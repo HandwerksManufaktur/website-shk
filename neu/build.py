@@ -849,9 +849,10 @@ def seite_start_neu(pfad='/start-neu/', versteckt=True):
     """Entwurf der Startseite mit rotem Faden über Monteure, Aufträge und Website (Noah, 14.11.2026). Versteckt unter /start-neu/, noindex; die Live-Startseite bleibt, bis Noah abnimmt."""
     h = kopf('Branchenpartner für SHK-Betriebe in DACH: Recruiting & Marketing', 'Branchenpartner für SHK-Betriebe im DACH-Raum: Monteure, Aufträge für Bad und Wärmepumpe und die Website. 150+ Betriebe, 8 Jahre Erfahrung, 5,0 auf Google.', pfad, dunkel=True, schema_extra=faq_schema(FAQ_START), noindex=versteckt)
     # Hero-Handys (Noah, 15.11.2026): links Bad-Funnel Fischer, Mitte Video, rechts Monteur-Funnel Irlbacher. Beide mit ganzem Logo unter der Kamera-Aussparung; „Du verdienst mehr“ und die abgeschnittene Entenmann-Website sind raus.
+    # 4. Einstellung: Fischer-Team steht schon im Bus und lächelt raus, nicht das Reinspringen (Noah, 05.12.2026)
     # Hero = Vorschlag 2 „Vollbild-Film aus Fischer und Entenmann“ (Noah, 05.12.2026: „ja es wird slide nummer 2, passt“). Handy-Bühne raus.
     hero = f'''<section class="hero film-hero" id="start">
-  <video class="film" autoplay muted loop playsinline preload="metadata" poster="/assets/hero/film-poster-c4b2a637.jpg" aria-hidden="true"><source src="/assets/hero/film-5bc503ce.mp4" type="video/mp4"></video><div class="film-schleier" aria-hidden="true"></div>
+  <video class="film" autoplay muted loop playsinline preload="metadata" poster="/assets/hero/film-poster-c4b2a637.jpg" aria-hidden="true"><source src="/assets/hero/film-bd5675e7.mp4" type="video/mp4"></video><div class="film-schleier" aria-hidden="true"></div>
   <div class="wrap">
     <p class="kick gross rv">Branchenpartner für SHK-Betriebe im DACH-Raum</p>
     <h1 class="h-xl hero-h1 zwei"><span class="zl wz" aria-hidden="true"><span>Mehr {wechsel_alt(WECHSEL_WOERTER)}</span></span><span class="zl" aria-hidden="true"><span>aus deinem Umkreis.</span></span><span class="zl" aria-hidden="true"><span class="em w glut">Live in unter 2 Wochen.</span></span><span class="sr">Mehr Monteure und Aufträge aus deinem Umkreis. Live in unter 2 Wochen.</span></h1>

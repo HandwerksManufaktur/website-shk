@@ -173,13 +173,13 @@ def fuss():
       <div><h4>Handwerks&shy;Manufaktur</h4><ul>
         <li><a href="{u('/ueber-uns/')}">{ic('handshake')}Über uns</a></li>
         <li><a href="{u('/wissen/')}">{ic('docs')}Wissen &amp; Ratgeber</a></li>
-        <li><a href="https://gewerke.handwerksmanufaktur.digital/">{ic('globe')}Andere Gewerke</a></li>
       </ul></div>
       <div><h4>Kontakt</h4><ul>
         <li><a href="{TEL_HREF}">{ic('phone')}{TEL}</a></li>
         <li><a href="mailto:{MAIL}">{ic('mail')}{MAIL}</a></li>
       </ul></div>
     </div>
+    <div class="gewerke-leiste"><span>Kein SHK-Betrieb?</span><a href="https://gewerke.handwerksmanufaktur.digital/">Wir arbeiten für alle Gewerke <span aria-hidden="true">→</span></a></div>
     <div class="unten"><span><i class="kante" aria-hidden="true"></i>© 2026 HandwerksManufaktur</span><nav class="recht" aria-label="Rechtliches"><a href="{u('/impressum/')}">Impressum</a><a href="{u('/datenschutz/')}">Datenschutz</a></nav></div>
   </div>
 </footer>

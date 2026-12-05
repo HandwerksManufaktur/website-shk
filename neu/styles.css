@@ -2407,3 +2407,22 @@ main.takt>section.stimmen:not(.hero):not(.uhero):not(.band):not(:last-of-type){p
 @media(max-width:760px){main.takt>section.stimmen:not(.hero):not(.uhero):not(.band):not(:last-of-type){padding-bottom:32px!important}}
 /* Hero-Überzeile Startseite größer (Noah, 04.12.2026: „Branchenpartner für SHK-Betriebe … muss noch bisschen größer hervorkommen“) */
 .kick.gross{font-size:clamp(15px,1.35vw,19px);font-weight:650;color:var(--ink);padding:9px 18px 9px 16px;border-radius:999px;background:rgba(255,255,255,.72);box-shadow:0 0 0 1px rgba(11,20,36,.09),0 6px 18px -10px rgba(11,20,36,.25);margin-bottom:24px}.kick.gross::before{width:30px;height:3px}
+/* Wechselwort in eigener Zeile mit fester Breite des längsten Worts (Noah, 05.12.2026: „nicht jedes mal nen Bruch bei Heizungs-Aufträge“) */
+.hero-h1 .zl.wz>span{white-space:nowrap}.hero-h1 .wechsel.fest{color:var(--kalt)}.hero-h1 .wechsel.fest>span{justify-self:center}
+
+/* Film-Hero (05.12.2026, Vorschlag 2): Zusammenschnitt Fischer + Entenmann im Hintergrund, Text hell darauf */
+.film-hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--nav-h) + 40px) 0 96px;background:#0E1320;color:#fff;overflow:hidden}
+.film-hero .film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.film-hero .film-schleier{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at 50% 55%,rgba(10,14,24,.55) 0%,rgba(10,14,24,.78) 70%),linear-gradient(180deg,rgba(10,14,24,.55),rgba(10,14,24,.2) 40%,rgba(10,14,24,.85))}
+.film-hero .wrap{z-index:2}
+.film-hero .hero-h1{color:#fff;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.film-hero .hero-h1 .wechsel.fest{color:#6CB9F5}
+.film-hero .lead{color:#D3DBE6}
+.film-hero .kick.gross{background:rgba(255,255,255,.1);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.film-hero .trust{justify-content:center;color:#C9D2DE}.film-hero .trust b{color:#fff}
+.btn-glas{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.btn-glas:hover{background:rgba(255,255,255,.16)}
+.film-hero .film-quelle{position:absolute;right:24px;bottom:20px;z-index:2;margin:0;font-size:13px;color:#AEB9C8}
+@media (max-width:700px){.film-hero{padding:calc(var(--nav-h) + 24px) 0 72px}.film-hero .film-quelle{left:16px;right:16px;text-align:center;bottom:14px}}
+@media (prefers-reduced-motion:reduce){.film-hero .film{display:none}.film-hero{background:#0E1320 url(/assets/hero/film-poster.jpg) center/cover}}
+.hero-h1 .wechsel.fest .wechsel-lauf{display:none}

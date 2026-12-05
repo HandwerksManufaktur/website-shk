@@ -20,7 +20,8 @@ KICK = "Branchenpartner für SHK-Betriebe"
 LEAD = "Wir bringen dir Monteure und Aufträge für Bad und Wärmepumpe aus deinem Umkreis und bauen die Website dazu."
 CTA = '<a class="btn" href="/potenzialanalyse/">Erstgespräch vereinbaren <span aria-hidden="true">→</span></a>'
 GOOGLE = '<p class="google"><span class="sterne" aria-hidden="true">★★★★★</span> <b>5,0</b> bei Google</p>'
-H1 = 'Mehr <span class="wechsel" data-woerter="Bad-Aufträge|Monteure|Heizungs-Aufträge">Bad-Aufträge</span><br>aus deinem Umkreis.'
+# Wechselwort in eigener Zeile; alle Wörter liegen übereinander im selben Feld, die Zeile ist so breit wie das längste Wort (Noah, 05.12.2026: „nicht jedes mal nen Bruch“)
+H1 = 'Mehr<br><span class="wechsel"><span class="an">Monteure</span><span>Bad-Aufträge</span><span>Anlagenmechaniker</span><span>Heizungs-Aufträge</span><span>PV-Aufträge</span><span>Klima-Aufträge</span></span><br>aus deinem Umkreis.'
 LIVE = '<span class="live">Live in unter 2 Wochen.</span>'
 
 
@@ -115,13 +116,17 @@ body{font-family:var(--f);color:var(--ink);background:var(--paper);-webkit-font-
 .leiste nav{display:flex;gap:26px;align-items:center;font-size:15px;font-weight:600}
 .leiste .nav-cta{background:var(--ink);color:#fff;padding:11px 20px;border-radius:999px}
 .dunkel .leiste .nav-cta{background:#fff;color:var(--ink)}
+.text{container-type:inline-size;width:100%}
 .kick{display:inline-flex;align-items:center;gap:10px;font-size:clamp(15px,1.35vw,19px);font-weight:650;color:var(--ink);padding:9px 18px 9px 16px;
  border-radius:999px;background:rgba(255,255,255,.75);box-shadow:0 0 0 1px rgba(11,20,36,.09),0 6px 18px -10px rgba(11,20,36,.25);margin-bottom:22px}
 .kick::before{content:"";width:30px;height:3px;border-radius:2px;background:var(--regler)}
 .dunkel .kick{background:rgba(255,255,255,.1);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.18);backdrop-filter:blur(10px)}
-h1{font-family:var(--fh);font-weight:800;letter-spacing:-.045em;line-height:.98;font-size:clamp(40px,6.2vw,92px)}
-.wechsel{background:linear-gradient(90deg,#1E90E8,#4FA9F0);-webkit-background-clip:text;background-clip:text;color:transparent}
-.dunkel .wechsel{background:linear-gradient(90deg,#5DB2F4,#8FCBF8);-webkit-background-clip:text;background-clip:text}
+h1{font-family:var(--fh);font-weight:800;letter-spacing:-.045em;line-height:.98;font-size:min(clamp(40px,6.2vw,92px),calc(100cqi / 9.4))}
+.wechsel{display:inline-grid;white-space:nowrap;color:var(--kalt)}
+.wechsel>span{grid-area:1/1;opacity:0;transform:translateY(.25em);transition:opacity .45s,transform .45s}
+.wechsel>span.an{opacity:1;transform:none}
+.text:not(.mitte) .wechsel>span{justify-self:start}.text.mitte .wechsel>span{justify-self:center}
+.dunkel .wechsel{color:#6CB9F5}
 .live{display:block;font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:var(--warm);font-size:clamp(34px,4.6vw,68px);letter-spacing:-.01em;line-height:1.1;margin-top:6px}
 .lead{font-size:clamp(17px,1.4vw,20px);line-height:1.55;color:var(--sub);max-width:600px;margin-top:22px}
 .dunkel .lead{color:#C9D2DE}
@@ -148,7 +153,7 @@ figure{margin:0}
 .v1 figcaption{position:absolute;left:24px;top:18%;z-index:2;color:#fff;display:flex;flex-direction:column;gap:2px}
 .v1 figcaption b{font-size:17px}.v1 figcaption small{font-size:14px;color:#D6DDE7}
 .v1 .text{position:relative;z-index:5;margin:auto 0;padding:24px 24px 96px max(24px,calc((100vw - 1240px)/2 + 24px));max-width:760px}
-.v1 h1,.v4 h1,.v5 h1{font-size:clamp(40px,5vw,78px)}
+.v1 h1,.v4 h1,.v5 h1{font-size:min(clamp(40px,5vw,78px),calc(100cqi / 9.4))}
 .v1 h1{text-shadow:0 2px 30px rgba(0,0,0,.45)}
 @keyframes hoch{from{transform:translateY(40%);opacity:0}to{transform:none;opacity:1}}
 
@@ -198,8 +203,8 @@ figure{margin:0}
 
 JS = r"""
 // Wechselwort wie live (Bad-Aufträge → Monteure → Heizungs-Aufträge)
-document.querySelectorAll('.wechsel').forEach(el=>{const w=el.dataset.woerter.split('|');let i=0;
- setInterval(()=>{i=(i+1)%w.length;el.style.opacity=0;setTimeout(()=>{el.textContent=w[i];el.style.opacity=1},250)},2600);el.style.transition='opacity .25s'});
+document.querySelectorAll('.wechsel').forEach(el=>{const w=[...el.children];let i=0;
+ setInterval(()=>{w[i].classList.remove('an');i=(i+1)%w.length;w[i].classList.add('an')},2600)});
 // Videos erst laden, wenn sichtbar; mehrere Clips nacheinander
 const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;
  if(e.isIntersecting){if(!v.src){v.src=v.dataset.quelle}v.play().catch(()=>{})}else v.pause()}),{rootMargin:'200px'});

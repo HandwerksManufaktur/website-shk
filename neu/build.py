@@ -810,7 +810,7 @@ def seite_start():
     hero = f'''<section class="hero" id="start">
   <div class="wrap">
     <p class="kick rv">Spezialisiert auf SHK-Betriebe</p>
-    <h1 class="h-xl hero-h1 zwei"><span class="zl" aria-hidden="true"><span>Mehr <span class="wechsel"><span class="an">Monteure</span><span>Bad-Aufträge</span><span>Heizungs-Aufträge</span><i class="wechsel-lauf"></i></span></span></span><span class="zl" aria-hidden="true"><span>aus deinem Umkreis.</span></span><span class="zl" aria-hidden="true"><span class="em w glut">Live in unter 2 Wochen.</span></span><span class="sr">Mehr Monteure und Aufträge aus deinem Umkreis. Live in unter 2 Wochen.</span></h1>
+    <h1 class="h-xl hero-h1 zwei"><span class="zl" aria-hidden="true"><span>Mehr</span></span><span class="zl wz" aria-hidden="true"><span><span class="wechsel fest" data-takt="2600"><span class="an">Monteure</span><span>Bad-Aufträge</span><span>Heizungs-Aufträge</span><i class="wechsel-lauf"></i></span></span></span><span class="zl" aria-hidden="true"><span>aus deinem Umkreis.</span></span><span class="zl" aria-hidden="true"><span class="em w glut">Live in unter 2 Wochen.</span></span><span class="sr">Mehr Monteure und Aufträge aus deinem Umkreis. Live in unter 2 Wochen.</span></h1>
     <p class="lead rv" data-d="2">Anzeigen mit deinen Leuten, nur in deinem Einzugsgebiet, Filterfragen vor jeder Bewerbung und Anfrage. Du führst nur noch die Gespräche, den Rest machen wir.</p>
     <div class="hero-cta rv" data-d="3"><a class="btn btn-ink btn-lg" href="{u('/potenzialanalyse/')}">{ic('target','ic')}Potenzialanalyse für meinen Umkreis</a><a class="btn btn-white btn-lg" href="#fallstudien">{ic('play','ic')}Fallstudien ansehen</a></div>
     <div class="rv" data-d="4">{trust()}</div>
@@ -840,25 +840,24 @@ def hebel_drei():
   </div>
 </section>'''
 
+# Wechselwörter im Hero (Noah, 05.12.2026: „PV … oder Heizung oder Klima … Monteure, Anlagenmechaniker“); bei Kunden belegt: PV, Heizung, Klima, Anlagenmechaniker
+WECHSEL_WOERTER = ['Monteure', 'Bad-Aufträge', 'Anlagenmechaniker', 'Heizungs-Aufträge', 'PV-Aufträge', 'Klima-Aufträge']
+
 def seite_start_neu(pfad='/start-neu/', versteckt=True):
     """Entwurf der Startseite mit rotem Faden über Monteure, Aufträge und Website (Noah, 14.11.2026). Versteckt unter /start-neu/, noindex; die Live-Startseite bleibt, bis Noah abnimmt."""
-    h = kopf('Recruiting- und Marketing-Agentur für SHK-Betriebe', 'Branchenpartner für SHK-Betriebe: Monteure, Aufträge für Bad und Wärmepumpe und die Website. 150+ Betriebe, 8 Jahre Erfahrung, 5,0 auf Google.', pfad, schema_extra=faq_schema(FAQ_START), noindex=versteckt)
+    h = kopf('Recruiting- und Marketing-Agentur für SHK-Betriebe', 'Branchenpartner für SHK-Betriebe: Monteure, Aufträge für Bad und Wärmepumpe und die Website. 150+ Betriebe, 8 Jahre Erfahrung, 5,0 auf Google.', pfad, dunkel=True, schema_extra=faq_schema(FAQ_START), noindex=versteckt)
     # Hero-Handys (Noah, 15.11.2026): links Bad-Funnel Fischer, Mitte Video, rechts Monteur-Funnel Irlbacher. Beide mit ganzem Logo unter der Kamera-Aussparung; „Du verdienst mehr“ und die abgeschnittene Entenmann-Website sind raus.
-    hero = f'''<section class="hero" id="start">
+    # Hero = Vorschlag 2 „Vollbild-Film aus Fischer und Entenmann“ (Noah, 05.12.2026: „ja es wird slide nummer 2, passt“). Handy-Bühne raus.
+    hero = f'''<section class="hero film-hero" id="start">
+  <video class="film" autoplay muted loop playsinline preload="metadata" poster="/assets/hero/film-poster.jpg" aria-hidden="true"><source src="/assets/hero/film.mp4" type="video/mp4"></video><div class="film-schleier" aria-hidden="true"></div>
   <div class="wrap">
     <p class="kick gross rv">Branchenpartner für SHK-Betriebe</p>
-    <h1 class="h-xl hero-h1 zwei"><span class="zl" aria-hidden="true"><span>Mehr {wechsel_alt(['Monteure', 'Bad-Aufträge', 'Heizungs-Aufträge'])}</span></span><span class="zl" aria-hidden="true"><span>aus deinem Umkreis.</span></span><span class="zl" aria-hidden="true"><span class="em w glut">Live in unter 2 Wochen.</span></span><span class="sr">Mehr Monteure und Aufträge aus deinem Umkreis. Live in unter 2 Wochen.</span></h1>
+    <h1 class="h-xl hero-h1 zwei"><span class="zl" aria-hidden="true"><span>Mehr</span></span><span class="zl wz" aria-hidden="true"><span>{wechsel(WECHSEL_WOERTER, 2600)}</span></span><span class="zl" aria-hidden="true"><span>aus deinem Umkreis.</span></span><span class="zl" aria-hidden="true"><span class="em w glut">Live in unter 2 Wochen.</span></span><span class="sr">Mehr Monteure und Aufträge aus deinem Umkreis. Live in unter 2 Wochen.</span></h1>
     <p class="lead rv" data-d="2">Wir bringen dir Monteure und Aufträge für Bad und Wärmepumpe aus deinem Umkreis und bauen die Website dazu.</p>
-    <div class="hero-cta rv" data-d="3"><a class="btn btn-ink btn-lg" href="#kontakt">{ic('calendar','ic')}Erstgespräch vereinbaren</a><a class="btn btn-white btn-lg" href="#fallstudien">{ic('play','ic')}Fallstudien ansehen</a></div>
+    <div class="hero-cta rv" data-d="3"><a class="btn btn-white btn-lg" href="#kontakt">{ic('calendar','ic')}Erstgespräch vereinbaren</a><a class="btn btn-glas btn-lg" href="#fallstudien">{ic('play','ic')}Fallstudien ansehen</a></div>
     <div class="rv" data-d="4">{trust()}</div>
   </div>
-  <div class="wrap weit buehne-wrap"><div class="buehne feed still"><div class="raster" aria-hidden="true"></div>
-    <div class="feed-innen still">
-      {phone(bildschirm_oben('/assets/funnels/fischer-leadgen-full.jpg'), 'Aufträge', '#F5762B', 'p2')}
-      {reel_phone('kunden-szenen', 'Gedreht bei unseren Kunden', 'p3', 'kunden-szenen-poster.jpg')}
-      {phone(bildschirm_oben('/assets/funnels/irlbacher-jobs-full.jpg'), 'Monteure', '#1E90E8', 'p4')}
-    </div>
-  </div></div>
+  <p class="film-quelle">Im Film: Entenmann Haustechnik · FISCHER Bad Heizung Solar</p>
 </section>'''
     zeilen = VERGLEICH + [('web', IK['globe'], 'Seite von früher', 'Wer dich googelt, findet eine Seite von früher.', 'Eine Seite je Leistung, dazu die Jobs-Seite.')]
     # Aufbau Firma → Leistungen → Ergebnisse (Noah, 14.11.2026: „die startseite soll uns als firma zeigen, die leistungen, die ergebnisse“); Wege-Plan und Fünf-Schritte-Block gehören auf die Unterseiten

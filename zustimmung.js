@@ -102,7 +102,7 @@ function fussLink() {
 if (!danke) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fussLink); else fussLink(); }
 
 var wahl = lies();
-if (danke) { aufnahmeLaden(); if (wahl === 'accepted') laden(); }
+if (danke) { aufnahmeLaden(); }   // Danke-Seiten: nie GA4/Hotjar (Adresse enthält Name/Termin), nur eigene Zählung
 else if (wahl === 'accepted') laden();
 else if (!wahl) {
   var zeigen = function () { setTimeout(hinweis, 900); };

@@ -1524,7 +1524,7 @@ KARRIERE_BSP = [('irlbacher', 'Irlbacher GmbH', 'Im Film spricht der Chef selbst
 def karriere_beispiele():
     karten = [(f'{name.split()[0]} · Jobs', f'/assets/karriere-beispiele/{s}-desk-800.jpg', f'/assets/karriere-beispiele/{s}-mobil.jpg', f'Karriereseite {name}', name, satz, url, 'Seite ansehen') for s, name, satz, url in KARRIERE_BSP]
     return ('<section class="sec" id="karriereseite"><div class="wrap">'
-            '<div class="sec-kopf"><div><p class="kick k rv">Zur Kampagne</p><h2 class="d rv">Die Karriereseite <span class="em k">bauen wir dazu.</span></h2></div>'
+            '<div class="sec-kopf"><div><p class="kick k rv">Karriereseite</p><h2 class="d rv">Wo sich dein nächster Monteur <span class="em k">bewirbt.</span></h2></div>'
             '<p class="lead rv">Sie steht auf deiner eigenen Website. Ein Monteur bewirbt sich dort in 60 Sekunden, ohne Lebenslauf.</p></div>'
             f'{bsp_karten(karten)}</div></section>')
 
@@ -1536,7 +1536,7 @@ def website_google():
               ('Website Irlbacher', '/assets/webdesign/irlbacher-leistungen-800.jpg', '', 'Leistungsübersicht der Irlbacher GmbH', 'Dein Google-Profil', 'Mit Leistungen und Fotos, damit dich die Karte zeigt.', u('/webdesign/') + '#irlbacher', 'Website ansehen'),
               ('Website Erwin Schmidt', '/assets/webdesign/erwin-schmidt-start-kopf-800.jpg', '', 'Startseite von Erwin Schmidt &amp; Sohn', 'Auch bei ChatGPT', 'Fragt jemand ChatGPT nach einem Heizungsbauer in deinem Ort, soll dein Name fallen.', u('/webdesign/') + '#erwin-schmidt', 'Website ansehen')]
     return ('<section class="sec" id="website"><div class="wrap">'
-            '<div class="sec-kopf"><div><p class="kick w rv">Gefunden werden</p><h2 class="d rv">Die Website <span class="em w">bauen wir dazu.</span></h2></div>'
+            '<div class="sec-kopf"><div><p class="kick w rv">Website</p><h2 class="d rv">Wo dein nächster Kunde <span class="em w">landet.</span></h2></div>'
             f'<p class="lead rv">Dein nächster Kunde tippt „Badsanierung“ und seinen Ort bei Google ein und ruft den an, der oben steht.{SEITE1_SATZ}</p></div>'
             f'{bsp_karten(karten, "w")}</div></section>')
 

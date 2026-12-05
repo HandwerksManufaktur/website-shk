@@ -2460,3 +2460,8 @@ main.takt>section.stimmen:not(.hero):not(.uhero):not(.band):not(:last-of-type){p
 .vorteil.mit-bild.bsp .v-bild.duo .v-phone{width:22%;margin:0 5% -18px 0;border:2px solid #fff;box-shadow:0 14px 34px rgba(11,20,36,.35)}
 .vorteil.mit-bild.bsp h3{margin-top:30px}
 @media(max-width:600px){.vorteil.mit-bild.bsp .v-bild.duo{padding-top:0}.vorteil.mit-bild.bsp .v-bild.duo .browser,.vorteil.mit-bild.bsp .v-bild.duo.solo .browser{width:100%}}
+/* Karriere im Menü (05.12.2026): fünf Punkte brauchen bei mittlerer Breite engere Knöpfe, damit Luft zum Logo bleibt; Logo-Raster 3 × 3 am Handy breiter */
+.nav-logo{flex-shrink:0}
+@media (max-width:1000px){.burger{display:flex}.nav-links{display:none}}
+@media (min-width:1001px) and (max-width:1180px){.nav-links a{padding:12px 10px;gap:6px}.nav-links{gap:0}.nav-links a:not(.nav-cta) svg{display:none}}
+@media (max-width:640px){.v-logos{width:100%;gap:8px}}

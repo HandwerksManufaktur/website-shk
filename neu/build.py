@@ -860,9 +860,20 @@ def seite_start_neu(pfad='/start-neu/', versteckt=True):
   </div>
   <p class="film-quelle">Im Film: Entenmann Haustechnik · FISCHER Bad Heizung Solar</p>
 </section>'''
+    # Handy-Bühne aus dem alten Hero (Bad-Funnel Fischer · Kunden-Szenen · Monteur-Funnel Irlbacher) als eigener Abschnitt unter dem Film
+    # (Noah, 05.12.2026: „der absatz mit funnel etc. den wir da davor drin hatten, hätte schon drin bleiben können auch!“)
+    buehne = f'''<section class="funnel-buehne" aria-label="Funnels und Kunden-Szenen">
+  <div class="wrap weit buehne-wrap"><div class="buehne feed still"><div class="raster" aria-hidden="true"></div>
+    <div class="feed-innen still">
+      {phone(bildschirm_oben('/assets/funnels/fischer-leadgen-full.jpg'), 'Aufträge', '#F5762B', 'p2')}
+      {reel_phone('kunden-szenen', 'Gedreht bei unseren Kunden', 'p3', 'kunden-szenen-poster.jpg')}
+      {phone(bildschirm_oben('/assets/funnels/irlbacher-jobs-full.jpg'), 'Monteure', '#1E90E8', 'p4')}
+    </div>
+  </div></div>
+</section>'''
     zeilen = VERGLEICH + [('web', IK['globe'], 'Seite von früher', 'Wer dich googelt, findet eine Seite von früher.', 'Eine Seite je Leistung, dazu die Jobs-Seite.')]
     # Aufbau Firma → Leistungen → Ergebnisse (Noah, 14.11.2026: „die startseite soll uns als firma zeigen, die leistungen, die ergebnisse“); Wege-Plan und Fünf-Schritte-Block gehören auf die Unterseiten
-    body = (hero + logo_band() + hebel_drei()
+    body = (hero + buehne + logo_band() + hebel_drei()
             + vergleich_tafel(zeilen, kick='Vorher und nachher', lead='Sechs Situationen aus Gesprächen mit SHK-Inhabern.')
             + fallstudien_teaser()
             + stimmen(h2='Wir lassen unsere <span class="em k">Kunden sprechen.</span>', kick='Die Zusammenarbeit') + ueber_offen()

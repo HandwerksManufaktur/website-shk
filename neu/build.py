@@ -806,7 +806,7 @@ def galerie(oben_buendig=True):
 
 # ── Seiten ────────────────────────────────────────────────────────────────
 def seite_start():
-    h = kopf('Recruiting- und Marketing-Agentur für SHK-Betriebe',   # Inhaber suchen „Agentur“ (Suchbegriff-Recherche 07.11.2026)
+    h = kopf('Branchenpartner für SHK-Betriebe: Recruiting & Marketing',   # 05.12.2026 Noah: Branchenpartner statt Agentur (JM Vision, David-Call); Suchwörter Recruiting/Marketing bleiben im Titel
          'Monteure und Bad-Anfragen, die nur du bekommst: Anzeigen mit deinen Leuten im eigenen Umkreis, Filterfragen vor jeder Bewerbung. 150+ Betriebe, 5,0 auf Google.', '/', schema_extra=faq_schema(FAQ_START))
     hero = f'''<section class="hero" id="start">
   <div class="wrap">
@@ -846,7 +846,7 @@ WECHSEL_WOERTER = ['Monteure', 'Bad-Aufträge', 'Anlagenmechaniker', 'Heizungs-A
 
 def seite_start_neu(pfad='/start-neu/', versteckt=True):
     """Entwurf der Startseite mit rotem Faden über Monteure, Aufträge und Website (Noah, 14.11.2026). Versteckt unter /start-neu/, noindex; die Live-Startseite bleibt, bis Noah abnimmt."""
-    h = kopf('Recruiting- und Marketing-Agentur für SHK-Betriebe', 'Branchenpartner für SHK-Betriebe: Monteure, Aufträge für Bad und Wärmepumpe und die Website. 150+ Betriebe, 8 Jahre Erfahrung, 5,0 auf Google.', pfad, dunkel=True, schema_extra=faq_schema(FAQ_START), noindex=versteckt)
+    h = kopf('Branchenpartner für SHK-Betriebe: Recruiting & Marketing', 'Branchenpartner für SHK-Betriebe: Monteure, Aufträge für Bad und Wärmepumpe und die Website. 150+ Betriebe, 8 Jahre Erfahrung, 5,0 auf Google.', pfad, dunkel=True, schema_extra=faq_schema(FAQ_START), noindex=versteckt)
     # Hero-Handys (Noah, 15.11.2026): links Bad-Funnel Fischer, Mitte Video, rechts Monteur-Funnel Irlbacher. Beide mit ganzem Logo unter der Kamera-Aussparung; „Du verdienst mehr“ und die abgeschnittene Entenmann-Website sind raus.
     # Hero = Vorschlag 2 „Vollbild-Film aus Fischer und Entenmann“ (Noah, 05.12.2026: „ja es wird slide nummer 2, passt“). Handy-Bühne raus.
     hero = f'''<section class="hero film-hero" id="start">

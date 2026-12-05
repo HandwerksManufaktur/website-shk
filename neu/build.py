@@ -971,12 +971,14 @@ def v_logos():
     return '<div class="v-logos">' + ''.join(f'<span><img src="/assets/logos-box/{n}.png" alt="" loading="lazy"></span>' for n in namen) + '</div>'
 
 def v_kurve():
-    """Kosten je Anfrage sinken, während nachgeregelt wird — Illustration ohne Zahlen."""
-    return ('<svg class="vb v-kurve" viewBox="0 0 300 150" aria-hidden="true"><text x="14" y="22">Kosten je Anfrage</text>'
+    """Planbar mehr Anfragen und Bewerbungen: Kurve geht nach oben (Noah, 05.12.2026: „nicht dashboard nach unten mit kosten pro anfrage, sondern planbar mehr - muss nach oben gehen“). Illustration ohne Zahlen."""
+    pkt = ((20, 112), (70, 100), (120, 90), (170, 70), (220, 56), (280, 34))
+    linie = ' '.join(f'{x},{y}' for x, y in pkt)
+    return ('<svg class="vb v-kurve" viewBox="0 0 300 150" aria-hidden="true"><text x="14" y="22">Anfragen und Bewerbungen</text>'
             '<line class="achse" x1="14" y1="128" x2="288" y2="128"/>'
-            '<path class="flaeche" d="M20 44 L70 58 L120 66 L170 88 L220 98 L280 108 L280 128 L20 128 Z"/>'
-            '<polyline class="linie" points="20,44 70,58 120,66 170,88 220,98 280,108"/>'
-            + ''.join(f'<circle class="punkt" cx="{x}" cy="{y}" r="4.5"/>' for x, y in ((20, 44), (70, 58), (120, 66), (170, 88), (220, 98), (280, 108)))
+            f'<path class="flaeche" d="M20 112 ' + ' '.join(f'L{x} {y}' for x, y in pkt[1:]) + ' L280 128 L20 128 Z"/>'
+            f'<polyline class="linie" points="{linie}"/>'
+            + ''.join(f'<circle class="punkt" cx="{x}" cy="{y}" r="4.5"/>' for x, y in pkt)
             + '<text x="20" y="145">Start</text><text x="280" y="145" text-anchor="end">Woche 6</text></svg>')
 
 def v_kachelwand():
@@ -995,7 +997,7 @@ def seite_ueber():
     # Wachstumspartner-Framing nach JM Vision (Branchenpartner, planbar, messbar), nie „bleiben dran, solange dein Betrieb wächst“ (Noah, 05.12.2026)
     body += f'''<section class="sec" id="wie"><div class="wrap">
   <div class="sec-kopf"><div><p class="kick k rv">Wie wir arbeiten</p><h2 class="d rv">Dein Partner <span class="em k">fürs Wachstum.</span></h2></div><p class="lead rv">Als Branchenpartner für SHK-Betriebe gewinnen wir für dich planbar Aufträge und Monteure, und du siehst jede Zahl dahinter.</p></div>
-  {vorteile_bild([('', v_logos(), 'Spezialisiert auf SHK', 'Wir wissen, was einen Monteur zum Wechseln bringt und was ein Kunde vor dem Badumbau wissen will.'), ('', v_kachelwand(), 'Shooting bei dir im Betrieb', 'Wir fotografieren dein Team im Lager, im Heizungskeller und auf der Baustelle. Diese Bilder laufen in deinen Anzeigen.'), ('', v_kurve(), 'Messbare Ergebnisse', 'Wir sehen, was jede Anfrage und jede Bewerbung kostet. Läuft etwas nicht, regeln wir nach.')])}
+  {vorteile_bild([('', v_logos(), 'Spezialisiert auf SHK', 'Wir wissen, was einen Monteur zum Wechseln bringt und was ein Kunde vor dem Badumbau wissen will.'), ('', v_kachelwand(), 'Persönlich und authentisch', 'Deine Anzeigen zeigen dein Team und deine Arbeit. Darauf melden sich Kunden und Monteure, weil sie sehen, mit wem sie es zu tun haben.'), ('', v_kurve(), 'Planbar mehr Anfragen', 'Wir sehen, was jede Anfrage und jede Bewerbung kostet. Läuft etwas nicht, regeln wir nach.')])}
 </div></section>'''
     body += stimmen(h2='Wir lassen unsere <span class="em k">Kunden sprechen.</span>', kick='Die Zusammenarbeit')
     h = h.replace('<main>', '<main class="takt">', 1)   # einheitliche Abstände wie auf den anderen Seiten (Noah, 15.11.2026)

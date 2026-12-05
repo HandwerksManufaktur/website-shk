@@ -2451,3 +2451,12 @@ main.takt>section.stimmen:not(.hero):not(.uhero):not(.band):not(:last-of-type){p
 .vorteil.mit-bild .v-bild.duo.solo .browser{justify-self:center;margin-left:0;width:84%}
 @media(max-width:760px){.vorteile.bsp-reihe{align-items:stretch}}
 @media(max-width:600px){.vorteil.mit-bild .v-bild.duo{height:auto;padding-top:22px}.vorteil.mit-bild .v-bild.duo .browser{width:84%}.vorteil.mit-bild .v-bild.duo.solo .browser{width:88%}}
+/* Noah, 05.12.2026: „wieso ein rahmen drum? die website ist doch schon der rahmen“ → Beispiel-Karten ohne dunkle Fläche und ohne Browser-Leiste: Die Website füllt den Kartenkopf, das Handy steht davor */
+.vorteil.mit-bild.bsp .v-bild.duo{background:none;padding:0;height:auto;aspect-ratio:16/10;border-bottom:0;overflow:visible}
+.vorteil.mit-bild.bsp .v-bild.duo .browser,.vorteil.mit-bild.bsp .v-bild.duo.solo .browser{width:100%;height:100%;margin:0;border:0;border-radius:0;box-shadow:none;background:none;aspect-ratio:auto;justify-self:stretch}
+.vorteil.mit-bild.bsp .v-bild.duo .b-leiste{display:none}
+.vorteil.mit-bild.bsp .v-bild.duo .scroller{background:none}
+.vorteil.mit-bild.bsp .v-bild.duo .scroller img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.vorteil.mit-bild.bsp .v-bild.duo .v-phone{width:22%;margin:0 5% -18px 0;border:2px solid #fff;box-shadow:0 14px 34px rgba(11,20,36,.35)}
+.vorteil.mit-bild.bsp h3{margin-top:30px}
+@media(max-width:600px){.vorteil.mit-bild.bsp .v-bild.duo{padding-top:0}.vorteil.mit-bild.bsp .v-bild.duo .browser,.vorteil.mit-bild.bsp .v-bild.duo.solo .browser{width:100%}}

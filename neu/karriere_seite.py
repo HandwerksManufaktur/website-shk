@@ -83,7 +83,7 @@ def seite_karriere(kopf, fuss, faq, ic, u, domain):
     def grund(i, k, t, x):
         extra = ''
         if k == 'rocket':
-            stufen = ['Opener', 'Setter', 'Closer', 'Teamleiter']
+            stufen = ['Opener', 'Setter', 'Closer', 'Team&shy;leiter']
             extra = '<ol class="kr-leiter" aria-label="Dein Weg">' + ''.join(f'<li style="--h:{40 + j * 20}%"><span>{st}</span></li>' for j, st in enumerate(stufen)) + '</ol>'
         if k == 'globe':
             extra = '<p class="kr-gross">100 %<small>remote</small></p>'
@@ -225,6 +225,7 @@ STIL = """
 .kr-form small{font-weight:400;color:var(--sub);font-size:13.5px}
 .kr-form input,.kr-form select,.kr-form textarea{font:inherit;font-weight:400;font-size:16px;padding:13px 15px;border:1.5px solid var(--line2);border-radius:14px;background:#fff;color:var(--ink);width:100%;box-sizing:border-box;transition:border-color .25s}
 .kr-form input:focus,.kr-form select:focus,.kr-form textarea:focus{outline:none;border-color:var(--kalt)}
+.kr-form select{-webkit-appearance:none;appearance:none;min-height:50px;padding-right:44px;background:#fff url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%230B1424%27 stroke-width=%272.2%27 stroke-linecap=%27round%27%3E%3Cpath d=%27m6 9 6 6 6-6%27/%3E%3C/svg%3E") no-repeat right 14px center/18px}
 .kr-zwei{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .kr-form button{justify-self:start}
 .kr-honig{position:absolute;left:-9999px;opacity:0}
@@ -273,5 +274,5 @@ STIL = """
 .kr-form-kopf{margin:0;font-size:13.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--kalt-deep)}
 @media (max-width:1000px){.kr-stellen,.kr-gruende{grid-template-columns:1fr 1fr}}
 @media (max-width:900px){.kr-hero-grid,.kr-duo,.kr-bew-grid{grid-template-columns:1fr}.kr-duo:not(.kr-duo-um) .kr-duo-bild{order:2}}
-@media (max-width:640px){.kr-stellen,.kr-gruende,.kr-zwei{grid-template-columns:1fr}.kr-zahlen{gap:8px}.kr-zahlen div{padding:14px 10px}.kr-zahlen{grid-template-columns:repeat(3,minmax(0,1fr))}.kr-zahlen span{font-size:13px;white-space:normal}.kr-struktur li,.kr-liste li{grid-template-columns:1fr;gap:2px}.kr-liste-zwei{grid-template-columns:1fr}.kr-hero-bild{aspect-ratio:4/3!important;min-height:0}.kr-liste-zwei li{grid-template-columns:28px minmax(0,1fr)}.kr-duo-bild.kr-duo-breit{min-height:0;aspect-ratio:16/9}.kr-liste-zwei li:nth-last-child(2){border-bottom:0}.kr-duo-bild.kr-duo-hoch{min-height:0;aspect-ratio:4/3}.kr-hero h1{font-size:clamp(40px,11vw,54px)}}
+@media (max-width:640px){.kr-stellen,.kr-gruende,.kr-zwei{grid-template-columns:1fr}.kr-zahlen{gap:8px}.kr-zahlen div{padding:14px 10px}.kr-zahlen{grid-template-columns:repeat(3,minmax(0,1fr))}.kr-zahlen span{font-size:13px;white-space:normal}.kr-struktur li,.kr-liste li{grid-template-columns:1fr;gap:2px}.kr-liste-zwei{grid-template-columns:1fr}.kr-hero-bild{aspect-ratio:4/3!important;min-height:0}.kr-liste-zwei li{grid-template-columns:28px minmax(0,1fr)}.kr-duo-bild.kr-duo-breit{min-height:0;aspect-ratio:16/9}.kr-liste-zwei li:nth-last-child(2){border-bottom:0}.kr-duo-bild.kr-duo-hoch{min-height:0;aspect-ratio:4/3}.kr-hero h1{font-size:clamp(40px,11vw,54px)}.kr-form button{justify-self:stretch}.kr-leiter span{hyphens:manual;text-align:center;line-height:1.15}}
 """

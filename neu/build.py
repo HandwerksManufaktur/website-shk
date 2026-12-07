@@ -54,6 +54,9 @@ def css_js_version():
     return h
 V = css_js_version()
 
+# Google-Bewertungszahl aus EINER Quelle (Noah, 07.12.2026: „Das muss immer aktuell sein“), live nachgezogen von system/scripts/shk_bewertungszahl.py
+BEWERTUNGEN = json.loads((REPO.parent / 'praesentationen/shk/assets/reviews/reviews.json').read_text(encoding='utf-8'))['zahl']
+
 LOGOS = []
 for f in sorted((REPO/'Logos SHK').glob('Logo *.png')):
     if 'Handwerksmanufaktur' in f.name: continue
@@ -259,13 +262,15 @@ def logo_band():
     """Kundenlogos laufen durch (Noah, 27.09.2026: „die Kundenlogos sollen schon trotzdem weiter durchlaufen")."""
     wand = [l for l in LOGOS if 'Ressle' not in l[1] and 'Kirchner' not in l[1]]   # beide kein SHK (Noah, 27.09.2026: „lass auch kirchner … oben bei den logos raus")
     k = next(i for i, l in enumerate(wand) if 'Kramer' in l[1]); s = next(i for i, l in enumerate(wand) if 'Suessmeier' in l[1])
-    wand.append(wand.pop(k))   # Kramer ganz ans Ende der zweiten Reihe und kleiner (Noah, 27.09.2026: „noch weiter eher rechts … dass es eher direkt verschwindet und bisschen kleiner")
+    kramer = wand.pop(k)   # Noah, 07.12.2026: „ganz am Anfang … minimalst mit drin, aber so, dass der gleich rausgeht“ → erstes Logo der Reihe 1, klein, nach dem ersten Durchlauf unsichtbar (main.js)
+    arturi = wand.pop(next(i for i, l in enumerate(wand) if 'Arturi' in l[1]))   # Noah, 07.12.2026: „Arturi SHK da auch mit rein“ → vorne in Reihe 2
     def reihe(liste, rueck=''):
-        kl = lambda name, r: ' class="klein"' if 'Kramer' in name else (' class=wide' if r >= 3.6 else '')
+        kl = lambda name, r, leer=False: (' class="klein kramer-leer"' if leer else ' class="klein kramer"') if 'Kramer' in name else (' class=wide' if r >= 3.6 else '')
         imgs = ''.join(f'<img src="{src}" alt="{html.escape(name)}"{kl(name, r)}>' for src, name, r in liste)
-        leer = ''.join(f'<img src="{src}" alt=""{kl(name, r)} aria-hidden="true">' for src, name, r in liste)
+        leer = ''.join(f'<img src="{src}" alt=""{kl(name, r, True)} aria-hidden="true">' for src, name, r in liste)
         return f'<div class="marq{rueck}">{imgs}{leer}</div>'
     halb = (len(wand) + 1) // 2
+    wand = [kramer] + wand[:halb] + [arturi] + wand[halb:]; halb += 1
     return f'''<section class="band hell" aria-label="Betriebe, mit denen wir arbeiten">
   <div class="wrap"><div class="band-innen rv">
     <p class="band-t">Über <b>150 Betriebe</b> setzen auf uns.</p>
@@ -644,9 +649,9 @@ def reels():
 
 STIMMEN = [
     ('Franz Gallenberger', 'Sanitär · Heizung · Klimatechnik', '„(…) Vom ersten Kontakt bis zur Umsetzung hat wirklich alles wunderbar funktioniert. (…) Das Ergebnis hat unsere Erwartungen (…) sogar übertroffen. (…)“'),
-    ('Benjamin Senftleben', 'Senftleben Haustechnik, Ehingen', '„Noah hat unsere Homepage erstellt und betreut diese. Wir sind sehr zufrieden! Auch der Kontakt mit Noah ist immer freundlich. (…)“'),
-    ('Lanzinger GmbH', 'Sanitär · Heizung · Klimatechnik', '„Reibungsloser Ablauf bis zur Fertigstellung der Homepage. Alle gewünschten Details wurden super umgesetzt. (…)“'),
-    ('Andrea Süßmeier', 'Süßmeier Heizungstechnik · SHK', '„Zusammenarbeit mit Hr. Seelau (…) ist nur zu empfehlen! (…) Neue Website durch seine professionelle Beratung sehr gut gelungen.“'),
+    ('Benjamin Senftleben', 'Senftleben Haustechnik, Ehingen', '„(…) Wir sind sehr zufrieden! Auch der Kontakt mit Noah ist immer freundlich. (…)“'),
+    ('Lanzinger GmbH', 'Sanitär · Heizung · Klimatechnik', '„(…) Alle gewünschten Details wurden super umgesetzt. Vielen Dank für die einwandfreie Zusammenarbeit, gerne wieder.“'),
+    ('Andrea Süßmeier', 'Süßmeier Heizungstechnik · SHK', '„Zusammenarbeit mit Hr. Seelau der HandwerksManufaktur ist nur zu empfehlen! Immer angenehm mit ihm zu schreiben oder zu telefonieren. (…)“'),
     ('Hannes Schmidt GmbH', 'Sanitär-Heizung-Klima', '„(…) verlief die Umsetzung reibungslos und zu unserer vollen Zufriedenheit. (…) Wir können die Zusammenarbeit definitiv weiterempfehlen.“'),
 ]
 STIMMEN_LOGO = {'Franz Gallenberger': 'gallenberger', 'Benjamin Senftleben': 'senftleben', 'Lanzinger GmbH': 'lanzinger', 'Andrea Süßmeier': 'suessmeier', 'Hannes Schmidt GmbH': 'hannes-schmidt', 'Alisa Kirchner': 'kirchner', 'Isabella Rauch': 'ressle'}
@@ -658,7 +663,7 @@ def stimmen(liste=None, h2='Wir könnten viel erzählen. <span class="em k">Betr
     still = lambda k: k.replace('<figure class="stimme">', '<figure class="stimme" aria-hidden="true">')
     return f'''<section class="stimmen" id="stimmen">
   <div class="wrap">
-    <div class="sec-kopf mitte"><p class="kick rv">{kick}</p><h2 class="d rv">{h2}</h2><p class="rv"><span class="google">{GOOGLE_G}<span>5,0 <span class="stern" aria-hidden="true">{ic("star","voll")*5}</span></span><span style="font-weight:500;color:var(--sub)">57 Google-Bewertungen</span></span></p></div>
+    <div class="sec-kopf mitte"><p class="kick rv">{kick}</p><h2 class="d rv">{h2}</h2><p class="rv"><span class="google">{GOOGLE_G}<span>5,0 <span class="stern" aria-hidden="true">{ic("star","voll")*5}</span></span><span style="font-weight:500;color:var(--sub)">{BEWERTUNGEN} Google-Bewertungen</span></span></p></div>
   </div>
   <div class="stimmen-marq rv"><div class="spur">{reihe1}{still(reihe1)}</div></div>
 </section>'''
@@ -674,9 +679,9 @@ def ueber_offen(kurz=True):
       <h2 class="d">Du beherrschst dein Handwerk. <span class="em w">Wir unseres.</span></h2>
       <p>Servus, ich bin Noah, Inhaber der HandwerksManufaktur. Dass wir nur fürs Handwerk arbeiten, kommt nicht von ungefähr.</p>
       <p>Meine drei Brüder haben alle im Handwerk gelernt. Zwei davon sind Meister. Zusätzlich haben wir in der Familie mehrere Handwerksbetriebe. Dadurch habe ich schon von klein auf täglich mitgekriegt, wie es im Handwerk wirklich zugeht.</p>
-      <p>Über 150 Firmen vertrauen uns, und wir wissen mittlerweile ganz genau, was ein Handwerksbetrieb online braucht, damit Kunden und Bewerber bei ihm landen.</p>
+      <p>Über 150 Handwerksbetriebe vertrauen uns. Dadurch wissen wir mittlerweile ganz genau, was ein Handwerksbetrieb online braucht, damit Kunden und Bewerber bei ihm landen.</p>
       <div class="gruender"><img class="rund-bart" src="/assets/fotos/noah-gruender-rund-bart.jpg" alt="Porträt Noah Seelau, Inhaber der HandwerksManufaktur" width="480" height="480" loading="lazy"><span><b>Noah Seelau</b><small>Inhaber der HandwerksManufaktur</small></span></div>
-      <div class="stats hell"><div class="stat"><b>5,0<span class="stern">{ic("star","voll")}</span></b><small>Google-Bewertung aus 57 Bewertungen</small></div><div class="stat"><b>150<span>+</span></b><small>Handwerks&shy;betriebe betreut</small></div><div class="stat"><b>8<span>+</span></b><small>Jahre Erfahrung</small></div></div>
+      <div class="stats hell"><div class="stat"><b>5,0<span class="stern">{ic("star","voll")}</span></b><small>Sterne aus {BEWERTUNGEN} Bewertungen</small></div><div class="stat"><b>150<span>+</span></b><small>Handwerks&shy;betriebe betreut</small></div><div class="stat"><b>8<span>+</span></b><small>Jahre Erfahrung</small></div></div>
       {'' if not kurz else f'<p style="margin-top:10px"><a class="btn btn-ink" href="{u("/ueber-uns/")}">Mehr über uns <span aria-hidden="true">→</span></a></p>'}
     </div>
   </div></div>
@@ -835,7 +840,7 @@ def hebel_drei():
     """Drei Einstiege statt zwei: Monteure · Aufträge · Website, jede Karte führt auf ihre Unterseite (Noah, 14.11.2026: Startseite muss Website, Leadgen und Recruiting abdecken, roter Faden)."""
     k = [('', '/monteure/', 'users', 'Leistung 1 · Monteure', 'Gute Monteure.', ['Bewerbung in 60 Sekunden', 'Vorab gefiltert nach Gewerk', 'Fotos aus deinem Betrieb'], 'Monteure finden', '/assets/fotos/klass-hebel-monteure.jpg', 'Monteur von Heizung Sanitär Klaß am Firmenwagen', 1920, 1277, '62% 40%'),
          (' w', '/auftraege/', 'bath', 'Leistung 2 · Aufträge', 'Lukrative Aufträge.', ['Für Bad und Wärmepumpe', 'Jede Anfrage gehört dir allein', 'Vorab gefiltert nach Eigentum'], 'Aufträge gewinnen', '/assets/fotos/fischer-team-wagen.jpg', 'Das Team der Fischer GmbH vor den Firmenwagen, vorne zwei mit verschränkten Armen', 1600, 1062, '56% 42%'),
-         (' web', '/webdesign/', 'globe', 'Leistung 3 · Website', 'Starke Website.', ['Eine Seite je Leistung mit deinem Ort', 'Für Google optimiert', 'Jobs-Seite inklusive'], 'Websites ansehen', '/assets/webdesign/entenmann-start-desk.jpg', 'Startseite von Entenmann Haustechnik', 1200, 3200, '50% 0%')]   # Fischer-Teamfoto statt Klaß-Planung, Entenmann statt Irlbacher (bei Irlbacher lag das Menü über dem Logo), Noah 15.11.2026
+         (' web', '/webdesign/', 'globe', 'Leistung 3 · Website', 'Starke Website.', ['Eine Seite je Leistung mit deinem Ort', 'Für Google und ChatGPT optimiert', 'Jobs-Seite inklusive'], 'Websites ansehen', '/assets/webdesign/entenmann-start-desk.jpg', 'Startseite von Entenmann Haustechnik', 1200, 3200, '50% 0%')]   # Fischer-Teamfoto statt Klaß-Planung, Entenmann statt Irlbacher (bei Irlbacher lag das Menü über dem Logo), Noah 15.11.2026
     karten = ''.join(f'<a class="hebel-karte{kl} rv" data-d="{i}" href="{u(href)}"><div class="txt"><span class="chip">{ic(icn)}{chip}</span><h3>{h3}</h3><ul>' + ''.join(f'<li>{ic("checkmark")}{x}</li>' for x in pts) + f'</ul><span class="btn btn-white">{btn} <span aria-hidden="true">→</span></span></div><div class="bild"><img src="{img}" alt="{alt}" loading="lazy" width="{w}" height="{h}" style="object-position:{pos}"></div></a>' for i, (kl, href, icn, chip, h3, pts, btn, img, alt, w, h, pos) in enumerate(k))
     return f'''<section class="hebel" id="hebel">
   <div class="wrap">
@@ -862,7 +867,6 @@ def seite_start_neu(pfad='/start-neu/', versteckt=True):
     <div class="hero-cta rv" data-d="3"><a class="btn btn-white btn-lg" href="#kontakt">{ic('calendar','ic')}Erstgespräch vereinbaren</a><a class="btn btn-glas btn-lg" href="#fallstudien">{ic('play','ic')}Fallstudien ansehen</a></div>
     <div class="rv" data-d="4">{trust()}</div>
   </div>
-  <p class="film-quelle">Im Film: Entenmann Haustechnik · FISCHER Bad Heizung Solar</p>
 </section>'''
     # Handy-Bühne aus dem alten Hero (Bad-Funnel Fischer · Kunden-Szenen · Monteur-Funnel Irlbacher) als eigener Abschnitt unter dem Film
     # (Noah, 05.12.2026: „der absatz mit funnel etc. den wir da davor drin hatten, hätte schon drin bleiben können auch!“)
@@ -963,7 +967,7 @@ def ueber_werdegang():
     <p class="kick rv">Der Inhaber</p>
     <h2 class="d rv">Wer hinter der <span class="em w">HandwerksManufaktur steht.</span></h2>
     <p class="lead rv">Servus, ich bin Noah, Inhaber der HandwerksManufaktur. Dass wir nur fürs Handwerk arbeiten, kommt nicht von ungefähr.</p>
-    <p class="rv werdegang-satz">Meine drei Brüder haben alle im Handwerk gelernt. Zwei davon sind Meister. Zusätzlich haben wir in der Familie mehrere Handwerksbetriebe. Dadurch habe ich schon von klein auf täglich mitgekriegt, wie es im Handwerk wirklich zugeht.</p><p class="rv werdegang-satz">Über 150 Firmen vertrauen uns, und wir wissen mittlerweile ganz genau, was ein Handwerksbetrieb online braucht, damit Kunden und Bewerber bei ihm landen.</p>
+    <p class="rv werdegang-satz">Meine drei Brüder haben alle im Handwerk gelernt. Zwei davon sind Meister. Zusätzlich haben wir in der Familie mehrere Handwerksbetriebe. Dadurch habe ich schon von klein auf täglich mitgekriegt, wie es im Handwerk wirklich zugeht.</p><p class="rv werdegang-satz">Über 150 Handwerksbetriebe vertrauen uns. Dadurch wissen wir mittlerweile ganz genau, was ein Handwerksbetrieb online braucht, damit Kunden und Bewerber bei ihm landen.</p>
     <p class="rv werdegang-name"><b>Noah Seelau</b><small>Inhaber der HandwerksManufaktur</small></p>
   </div>
 </div></div></section>'''
@@ -1384,11 +1388,11 @@ def seite_region(r):
 # HWM-Leistungsseite (firma/website/websites, /website-shk). Bewertungen wörtlich, Kürzungen mit (…).
 # 🔴 Vor dem Sichtbarmachen: „Seite ansehen“-Links auf die Kundendomains stellen (heute Vorschau-Adressen) und VERSTECKT leeren.
 STIMMEN_WEB = [
-    ('Lanzinger GmbH', 'Sanitär · Heizung · Klimatechnik', '„Reibungsloser Ablauf bis zur Fertigstellung der Homepage. Alle gewünschten Details wurden super umgesetzt. (…)“'),
-    ('Benjamin Senftleben', 'Senftleben Haustechnik, Ehingen', '„Noah hat unsere Homepage erstellt und betreut diese. Wir sind sehr zufrieden! Auch der Kontakt mit Noah ist immer freundlich. (…)“'),
+    ('Lanzinger GmbH', 'Sanitär · Heizung · Klimatechnik', '„(…) Alle gewünschten Details wurden super umgesetzt. Vielen Dank für die einwandfreie Zusammenarbeit, gerne wieder.“'),
+    ('Benjamin Senftleben', 'Senftleben Haustechnik, Ehingen', '„(…) Wir sind sehr zufrieden! Auch der Kontakt mit Noah ist immer freundlich. (…)“'),
     ('Franz Gallenberger', 'Sanitär · Heizung · Klimatechnik', '„(…) Vom ersten Kontakt bis zur Umsetzung hat wirklich alles wunderbar funktioniert. (…) Das Ergebnis hat unsere Erwartungen (…) sogar übertroffen. (…)“'),
     ('Hannes Schmidt GmbH', 'Sanitär-Heizung-Klima', '„(…) verlief die Umsetzung reibungslos und zu unserer vollen Zufriedenheit. (…) Wir können die Zusammenarbeit definitiv weiterempfehlen.“'),
-    ('Andrea Süßmeier', 'Süßmeier Heizungstechnik · SHK', '„Zusammenarbeit mit Hr. Seelau (…) ist nur zu empfehlen! (…) Neue Website durch seine professionelle Beratung sehr gut gelungen.“'),
+    ('Andrea Süßmeier', 'Süßmeier Heizungstechnik · SHK', '„Zusammenarbeit mit Hr. Seelau der HandwerksManufaktur ist nur zu empfehlen! Immer angenehm mit ihm zu schreiben oder zu telefonieren. (…)“'),
 ]
 FAQ_WEB = [
     ('Was kostet eine Website bei euch?', 'Einmalig, mit Karriereseite und Anfrage-Strecke. Die genaue Zahl steht nach dem Erstgespräch im Angebot, mit allen Posten im Klartext.'),

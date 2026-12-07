@@ -599,3 +599,6 @@
   a.addEventListener('mouseenter', auf); a.addEventListener('focus', auf);
   a.addEventListener('mouseleave', zu); a.addEventListener('blur', zu);
 })();
+
+// Noah, 07.12.2026: Kramer nur im ersten Durchlauf der Logoleiste
+(function(){var r=document.querySelector(".marq:not(.rueck)");if(r)r.addEventListener("animationiteration",function(){r.classList.add("ohne-kramer")},{once:true})})();

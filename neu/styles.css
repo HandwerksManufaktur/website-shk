@@ -2465,3 +2465,6 @@ main.takt>section.stimmen:not(.hero):not(.uhero):not(.band):not(:last-of-type){p
 @media (max-width:1000px){.burger{display:flex}.nav-links{display:none}}
 @media (min-width:1001px) and (max-width:1180px){.nav-links a{padding:12px 10px;gap:6px}.nav-links{gap:0}.nav-links a:not(.nav-cta) svg{display:none}}
 @media (max-width:640px){.v-logos{width:100%;gap:8px}}
+
+/* Noah, 07.12.2026: Handy-Hero (Knöpfe kleiner, Inhalt nach unten, Film sichtbarer), Bewertungen sofort sichtbar, Kramer nur am Anfang, Statistik zweizeilig */
+@media (max-width:700px){.stats.hell .stat{padding-left:6px;padding-right:6px}.film-hero{justify-content:flex-end;padding-bottom:44px}.film-hero .hero-cta{gap:10px}.film-hero .hero-cta .btn-lg{padding:11px 16px;min-height:46px;font-size:15px}.film-hero .hero-cta .btn-lg .ik{width:17px;height:17px}}.stimmen-marq.rv,.stimmen-marq.rv:not(.an){opacity:1;transform:none;transition:none}.stimmen .sec-kopf .google>span:last-child{white-space:nowrap}.band.hell .marq img.kramer{height:20px}.marq img.kramer-leer,.marq.ohne-kramer img.kramer{visibility:hidden}

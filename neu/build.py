@@ -916,7 +916,7 @@ def uhero(kick, h1, lead, cta_text, cta_href, cta_klasse, phones, warm=False, ct
 
 def seite_monteure():
     fr = [FAQ_ALLE[0], FAQ_ALLE[7], FAQ_ALLE[3], FAQ_ALLE[2], FAQ_ALLE[1]]
-    h = kopf('Recruiting-Agentur für SHK-Betriebe: Monteure über Social Media', 'Anlagenmechaniker und Kundendiensttechniker über Anzeigen im Umkreis: Bewerbung in 60 Sekunden, vorqualifiziert. Fallstudie: 25 Bewerbungen in 4 Wochen.', '/monteure/', dunkel=True, schema_extra='')
+    h = kopf('Mitarbeiter einstellen: Monteure für SHK-Betriebe', 'Anlagenmechaniker und Kundendiensttechniker über Anzeigen im Umkreis: Bewerbung in 60 Sekunden, vorqualifiziert. Fallstudie: 25 Bewerbungen in 4 Wochen.', '/monteure/', dunkel=True, schema_extra='')
     body = uhero('Für SHK-Betriebe, die einen Monteur suchen', 'Monteure, die anfangen wollen. <span class="em k">Aus deinem Umkreis.</span>', 'Die guten Monteure suchen nicht, sie sind in Arbeit. Sie wechseln, wenn das richtige Angebot vor ihnen liegt. Wir bringen deins dorthin, wo sie jeden Abend sind: in ihren Feed. Du führst nur noch die Gespräche.', 'Monteure besprechen', CAL_REC, 'btn-kalt',
         phone(bildschirm_oben('/assets/funnels/irlbacher-jobs-full.jpg'), 'Recruiting · Irlbacher GmbH', '#1E90E8', 'links', '2s') + phone(bildschirm_oben('/assets/funnels/senftleben-jobs-full.jpg'), 'Recruiting · Senftleben Haustechnik', '#1E90E8', 'mitte', '1s') + phone(bildschirm_oben('/assets/funnels/erwin-schmidt-jobs-full.jpg'), 'Recruiting · Erwin Schmidt &amp; Sohn', '#1E90E8', 'rechts', '0s'))
     body += f'''<section class="sec" id="vorteile"><div class="wrap">
@@ -932,7 +932,7 @@ def seite_monteure():
 
 def seite_auftraege():
     fr = [FAQ_ALLE[0], FAQ_ALLE[5], FAQ_ALLE[1], FAQ_ALLE[4], FAQ_ALLE[2]]
-    h = kopf('Anfragen für Bad und Wärmepumpe: Marketing für SHK-Betriebe', 'Bad- und Wärmepumpen-Anfragen aus deinem Umkreis, nur für deinen Betrieb, vorqualifiziert nach Objekt und Eigentum. Fallstudie: 21 Anfragen in 2 Monaten.', '/auftraege/', dunkel=True, schema_extra='')
+    h = kopf('Aufträge gewinnen: Bad- und Wärmepumpen-Anfragen für SHK', 'Bad- und Wärmepumpen-Anfragen aus deinem Umkreis, nur für deinen Betrieb, vorqualifiziert nach Objekt und Eigentum. Fallstudie: 21 Anfragen in 2 Monaten.', '/auftraege/', dunkel=True, schema_extra='')
     body = uhero('Für SHK-Betriebe, die Bäder und Wärmepumpen bauen', 'Bad-Aufträge, die nur du bekommst. <span class="em w">Aus deinem Umkreis.</span>', 'Anzeigen auf deinen Namen, nur in deinem Einzugsgebiet, Filterfragen vor jeder Anfrage. Jede Anfrage gehört dir allein, nicht vier Wettbewerbern gleichzeitig. Du fährst nur noch zum Termin.', 'Potenzial durchrechnen', '#rechner-auf', 'btn-warm',
         phone(bildschirm_oben('/assets/funnels/fischer-leadgen-full.jpg'), 'Aufträge · Fischer GmbH', '#F5762B', 'links', '2s') + phone(bildschirm_oben('/assets/funnels/sussmann-leadgen-hero.jpg'), 'Aufträge · Sussmann GmbH', '#F5762B', 'mitte', '1s') + phone(bildschirm_oben('/assets/funnels/senftleben-leadgen-full.jpg'), 'Aufträge · Senftleben Haustechnik', '#F5762B', 'rechts', '0s'), warm=True)
     body += f'''<section class="sec" id="vorteile"><div class="wrap">
@@ -1556,7 +1556,7 @@ FAQ_LEAD5 = [FAQ_LEAD[i] for i in (0, 1, 2, 3, 5)]
 FAQ_WEB5 = FAQ_WEB[:5]
 
 def seite_entwurf_monteure(pfad='/start-neu/monteure/', versteckt=True):
-    h = kopf('Recruiting-Agentur für SHK-Betriebe: Monteure über Social Media', 'Anlagenmechaniker und Kundendiensttechniker über Anzeigen im Umkreis: Bewerbung in 60 Sekunden, vorqualifiziert. Fallstudie: 25 Bewerbungen in 4 Wochen.', pfad, dunkel=True, schema_extra=faq_schema(FAQ_REC5), noindex=versteckt)
+    h = kopf('Mitarbeiter einstellen: Monteure für SHK-Betriebe', 'Anlagenmechaniker und Kundendiensttechniker über Anzeigen im Umkreis: Bewerbung in 60 Sekunden, vorqualifiziert. Fallstudie: 25 Bewerbungen in 4 Wochen.', pfad, dunkel=True, schema_extra=faq_schema(FAQ_REC5), noindex=versteckt)
     body = uhero('Monteure für SHK-Betriebe', f'Wir finden deinen<br>{wechsel_alt(["Anlagenmechaniker", "Monteur", "Heizungsbauer"])}<br>aus der Umgebung.<span class="sr">Wir finden deinen Anlagenmechaniker, Monteur oder Heizungsbauer aus der Umgebung.</span>', 'Wir bringen dein Angebot zu den Monteuren im Umkreis, die gerade in Arbeit sind, und du führst nur noch die Gespräche.', 'Monteure besprechen', CAL_REC, 'btn-kalt',
         # Mitte Irlbacher (Monteur-Stelle); Senftleben nur mit dem Abschnitt „So läuft deine Bewerbung“, nie mit dem Hero der Buchhaltungs-Stelle (Noah, 15.11.2026)
         phone(hero_bild('/assets/funnels/senftleben-jobs-bewerbung.jpg'), 'Bewerbung', '#1E90E8', 'links', '2s') + phone(hero_bild('/assets/funnels/irlbacher-jobs-full.jpg'), 'Monteure', '#1E90E8', 'mitte', '1s') + phone(hero_bild('/assets/funnels/erwin-schmidt-jobs-full.jpg'), 'Anlagenmechaniker', '#1E90E8', 'rechts', '0s'))
@@ -1578,7 +1578,7 @@ def seite_entwurf_monteure(pfad='/start-neu/monteure/', versteckt=True):
     return h + body + fuss()
 
 def seite_entwurf_auftraege(pfad='/start-neu/auftraege/', versteckt=True):
-    h = kopf('Anfragen für Bad und Wärmepumpe: Marketing für SHK-Betriebe', 'Bad- und Wärmepumpen-Anfragen aus deinem Umkreis, nur für deinen Betrieb, vorqualifiziert nach Objekt und Eigentum. Fallstudie: 21 Anfragen in 2 Monaten.', pfad, dunkel=True, schema_extra=faq_schema(FAQ_LEAD5), noindex=versteckt)
+    h = kopf('Aufträge gewinnen: Bad- und Wärmepumpen-Anfragen für SHK', 'Bad- und Wärmepumpen-Anfragen aus deinem Umkreis, nur für deinen Betrieb, vorqualifiziert nach Objekt und Eigentum. Fallstudie: 21 Anfragen in 2 Monaten.', pfad, dunkel=True, schema_extra=faq_schema(FAQ_LEAD5), noindex=versteckt)
     body = uhero('Aufträge für SHK-Betriebe', f'Mehr<br>{wechsel_alt(["Badsanierungen", "Wärmepumpen", "Badumbauten"])}<br>aus deinem Umkreis.<span class="sr">Mehr Badsanierungen, Wärmepumpen und Badumbauten aus deinem Umkreis.</span>', 'Wir schalten Anzeigen auf deinen Namen in deinem Einzugsgebiet, jede Anfrage gehört dir allein und du fährst nur noch zum Termin.', 'Aufträge besprechen', CAL_LEAD, 'btn-warm',
         phone(hero_bild('/assets/funnels/fischer-leadgen-full.jpg'), 'Barrierearmes Bad', '#F5762B', 'links', '2s') + phone(hero_bild('/assets/funnels/sussmann-leadgen-hero.jpg'), 'Badsanierung', '#F5762B', 'mitte', '1s') + phone(hero_bild('/assets/funnels/senftleben-leadgen-full.jpg'), 'Badsanierung', '#F5762B', 'rechts', '0s'), warm=True)
     body = body.replace('class="uhero', 'class="uhero kurz', 1)

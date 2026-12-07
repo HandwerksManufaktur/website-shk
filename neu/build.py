@@ -110,7 +110,7 @@ def kopf(titel, beschreibung, pfad, dunkel=False, schema_extra=None, og=None, no
         "knowsAbout": ["Mitarbeitergewinnung im SHK-Handwerk", "Social Recruiting für Anlagenmechaniker SHK", "Leadgenerierung Badsanierung", "Leadgenerierung Wärmepumpe", "Marketing für Handwerksbetriebe"],
         "sameAs": ["https://gewerke.handwerksmanufaktur.digital/", "https://www.instagram.com/handwerks.manufaktur/", "https://www.facebook.com/profile.php?id=61586469383281", "https://g.page/r/CTjThCpQd1pqEAE"],   # Google-Profil + Facebook (07.11.2026, GEO: Entität für KI-Suchen)
     }
-    graph = [org, {"@type": "WebPage", "url": canon, "name": titel, "description": beschreibung, "inLanguage": "de-DE", "isPartOf": {"@type": "WebSite", "url": f"{DOMAIN}/", "name": "HandwerksManufaktur SHK"}}]
+    graph = [org, {"@type": "WebPage", "url": canon, "name": titel, "description": beschreibung, "inLanguage": "de-DE", "isPartOf": {"@type": "WebSite", "url": f"{DOMAIN}/", "name": "HandwerksManufaktur"}}]
     if schema_extra: graph += schema_extra
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
     links = ''.join(f'<li><a href="{p if p.startswith("http") else u(p)}">{ic}{n}</a></li>' for p, ic, n in NAV)
@@ -128,7 +128,7 @@ def kopf(titel, beschreibung, pfad, dunkel=False, schema_extra=None, og=None, no
 <meta name="description" content="{html.escape(beschreibung)}">
 <link rel="canonical" href="{canon}">
 <meta name="robots" content="{robots}">
-<meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="HandwerksManufaktur SHK">
+<meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="HandwerksManufaktur">
 <meta property="og:url" content="{canon}"><meta property="og:title" content="{html.escape(titel)}"><meta property="og:description" content="{html.escape(beschreibung)}">
 <meta property="og:image" content="{DOMAIN}{og or '/og-shk-0512.jpg'}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="{'#0B1424' if dunkel else '#F3F6FA'}">
@@ -1029,7 +1029,7 @@ def seite_recht(pfad):
     titel, beschr = RECHT[pfad]
     text = (HIER / 'recht' / (pfad.strip('/') + '.html')).read_text(encoding='utf-8')
     text = re.sub(r'<!--.*?-->', '', text, flags=re.S)
-    return kopf(f'{titel} · HandwerksManufaktur SHK', beschr, pfad) + f'<section class="recht-seite"><div class="wrap"><article class="recht-text">{text}</article></div></section>' + fuss()
+    return kopf(f'{titel} · HandwerksManufaktur', beschr, pfad) + f'<section class="recht-seite"><div class="wrap"><article class="recht-text">{text}</article></div></section>' + fuss()
 
 # ── Wissen / Ratgeber (Noah, 29.09.2026: „healthflow-group.de/wissen … so eine Art Blog-Beiträge … die häufigsten Fragen …
 #    10, 20 Seiten … cleane Statistiken … FAQ … bei KI weit oben … verlinken unten im Footer, nicht oben").

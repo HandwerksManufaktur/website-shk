@@ -828,7 +828,7 @@ def seite_start():
     hero = f'''<section class="hero" id="start">
   <div class="wrap">
     <p class="kick rv">Spezialisiert auf SHK-Betriebe</p>
-    <h1 class="h-xl hero-h1 zwei"><span class="zl" aria-hidden="true"><span>Mehr</span></span><span class="zl wz" aria-hidden="true"><span><span class="wechsel fest" data-takt="2600"><span class="an">Monteure</span><span>Bad-Aufträge</span><span>Heizungs-Aufträge</span><i class="wechsel-lauf"></i></span></span></span><span class="zl" aria-hidden="true"><span>aus deinem Umkreis.</span></span><span class="zl" aria-hidden="true"><span class="em w glut">Garantiert.</span></span><span class="sr">Mehr Monteure und Aufträge aus deinem Umkreis. Garantiert.</span></h1>
+    <h1 class="h-xl hero-h1 zwei"><span class="zl" aria-hidden="true"><span>Mehr</span></span><span class="zl wz" aria-hidden="true"><span><span class="wechsel fest" data-takt="2600"><span class="an">Monteure</span><span>Bad-Aufträge</span><span>Heizungs-Aufträge</span><i class="wechsel-lauf"></i></span></span></span><span class="zl" aria-hidden="true"><span>aus deinem Umkreis.</span></span><span class="zl" aria-hidden="true"><span class="em w glut">Mit Garantie.</span></span><span class="sr">Mehr Monteure und Aufträge aus deinem Umkreis. Mit Garantie.</span></h1>
     <p class="lead rv" data-d="2">Anzeigen mit deinen Leuten, nur in deinem Einzugsgebiet, Filterfragen vor jeder Bewerbung und Anfrage. Du führst nur noch die Gespräche, den Rest machen wir.</p>
     <div class="hero-cta rv" data-d="3"><a class="btn btn-ink btn-lg" href="{u('/potenzialanalyse/')}">{ic('target','ic')}Potenzialanalyse für meinen Umkreis</a><a class="btn btn-white btn-lg" href="#fallstudien">{ic('play','ic')}Fallstudien ansehen</a></div>
     <div class="rv" data-d="4">{trust()}</div>
@@ -871,7 +871,7 @@ def seite_start_neu(pfad='/start-neu/', versteckt=True):
   <video class="film" autoplay muted loop playsinline preload="metadata" poster="/assets/hero/film-poster-c4b2a637.jpg" aria-hidden="true"><source src="/assets/hero/film-bd5675e7.mp4" type="video/mp4"></video><div class="film-schleier" aria-hidden="true"></div>
   <div class="wrap">
     <p class="kick gross rv">Branchenpartner für SHK-Betriebe im DACH-Raum</p>
-    <h1 class="h-xl hero-h1 zwei"><span class="zl wz" aria-hidden="true"><span>Mehr {wechsel_alt(WECHSEL_WOERTER)}</span></span><span class="zl" aria-hidden="true"><span>aus deinem Umkreis.</span></span><span class="zl" aria-hidden="true"><span class="em w glut">Garantiert.</span></span><span class="sr">Mehr Monteure und Aufträge aus deinem Umkreis. Garantiert.</span></h1>
+    <h1 class="h-xl hero-h1 zwei"><span class="zl wz" aria-hidden="true"><span>Mehr {wechsel_alt(WECHSEL_WOERTER)}</span></span><span class="zl" aria-hidden="true"><span>aus deinem Umkreis.</span></span><span class="zl" aria-hidden="true"><span class="em w glut">Mit Garantie.</span></span><span class="sr">Mehr Monteure und Aufträge aus deinem Umkreis. Mit Garantie.</span></h1>
     <p class="lead rv" data-d="2">Wir sorgen dafür, dass dein Betrieb unabhängig von Mundpropaganda planbar neue Mitarbeiter und Aufträge gewinnt.</p>
     <div class="hero-cta rv" data-d="3"><a class="btn btn-white btn-lg" href="#kontakt">{ic('calendar','ic')}Erstgespräch vereinbaren</a><a class="btn btn-glas btn-lg" href="#fallstudien">{ic('play','ic')}Fallstudien ansehen</a></div>
     <div class="rv" data-d="4">{trust()}</div>

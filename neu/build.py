@@ -543,7 +543,7 @@ def fallstudien_teaser():
       {senftleben_recruiting_karte(1)}
       {stimpfle_karte(2)}
       {sussmann_karte(3)}
-      {fall_karte(SEN_LOGO, 'Senftleben Haustechnik', 'Ehingen (Donau) · Badsanierung in 3. Generation', 'Aufträge', 'w', '/assets/fotos/senftleben-benjamin-buero-team.jpg', '/assets/testimonial/senftleben-testimonial.mp4', '1:59', '21 Bad-Anfragen in 2&nbsp;Monaten, 10+ Vor-Ort-Termine.', [('21', 'Bad-Anfragen'), ('10<span class="plus">+</span>', 'Vor-Ort-Termine'), ('125.000', 'Aufrufe im Umkreis')], 'Benjamin Senftleben, Inhaber · Zahlen aus den ersten 2 Monaten', 4, pos='50% 30%')}
+      {fall_karte(SEN_LOGO, 'Senftleben Haustechnik', 'Ehingen (Donau) · Badsanierung in 3. Generation', 'Aufträge', 'w', '/assets/fotos/senftleben-benjamin-buero-team.jpg', '/assets/testimonial/senftleben-testimonial.mp4', '1:59', '21 Bad-Anfragen in 2&nbsp;Monaten, fünfstelliges Auftragsvolumen abgeschlossen.', [('21', 'Bad-Anfragen'), ('10<span class="plus">+</span>', 'Vor-Ort-Termine'), ('125.000', 'Aufrufe im Umkreis')], 'Benjamin Senftleben, Inhaber · Zahlen aus den ersten 2 Monaten', 4, pos='50% 30%')}
       {fischer_karte(5)}
     </div>
   </div>
@@ -720,6 +720,7 @@ def statement(text_html, mitte=False, von='', cta='', kick='', kopf=''):
 
 FAQ_ALLE = [
     ('Ich habe schon eine Agentur bezahlt, und es kam nichts.', 'Das hören wir oft. Meist liefen dort Stockfotos und derselbe Text wie bei allen anderen, und niemand erkennt darin einen Betrieb aus seinem Ort. Wir sind auf SHK-Betriebe spezialisiert und bauen jede Kampagne einzeln: Wir drehen bei dir im Betrieb, mit deinen Leuten vor der Kamera, filtern vor der Bewerbung und zeigen die Anzeigen nur in deinem Umkreis.'),
+    ('Was heißt garantiert?', 'Im Erstgespräch legen wir für deinen Umkreis eine Zahl fest: so viele qualifizierte Anfragen oder Bewerbungen kommen in den ersten drei Monaten. Die Zahl steht im Angebot. Erreichen wir sie nicht, kannst du aussteigen.'),
     ('Wie schnell kommen die ersten Bewerbungen und Anfragen?', 'Bewerbungen oft in den ersten 24 Stunden nach dem Start. Bäder brauchen länger, ein Bad wird geplant: Sussmann hatte den ersten Auftrag über 12.000 € nach gut 2 Wochen, Senftleben 21 Anfragen in 2 Monaten.'),
     ('Ich habe keine Zeit für Social Media.', 'Dein Aufwand: ein Gespräch von 30 Minuten zum Start, ein Fototermin bei dir im Betrieb, danach die Bewerbungsgespräche. Kampagne, Anzeigen und Nachregeln machen wir.'),
     ('Wir haben keine 4-Tage-Woche und keinen Firmenwagen.', 'Brauchst du auch nicht. Pünktliches Geld, ein fester Umkreis, ein Chef, der mit anpackt: Das ist für viele Monteure schon der Grund. Das zeigen wir mit deinen Leuten vor der Kamera.'),
@@ -728,7 +729,7 @@ FAQ_ALLE = [
     ('Wie lange arbeiten wir zusammen?', 'Aus Erfahrung mindestens drei Monate. So lange braucht eine Kampagne, bis sie eingespielt ist und du die Ergebnisse siehst. Die ersten Bewerbungen und Anfragen kommen oft schon in den ersten Tagen. Nach den drei Monaten entscheidest du jeden Monat neu.'),
     ('Woher wisst ihr, welcher Monteur zu mir passt?', 'Vor der Bewerbung stehen Filterfragen: Gewerk, Erfahrung, Führerschein, Entfernung. Wer nicht passt, hört vorher auf. Du entscheidest, wen du zurückrufst.'),
 ]
-FAQ_START = [FAQ_ALLE[i] for i in (0, 1, 2, 3, 4, 6)]
+FAQ_START = [FAQ_ALLE[i] for i in (0, 1, 2, 3, 4, 5, 7)]   # 1 = „Was heißt garantiert?“ (Noah 09.12.2026)
 def faq(fragen=FAQ_START, h2='Bevor du <span class="em k">fragst.</span>', satz='Die Einwände aus fast jedem Erstgespräch, kurz beantwortet. Alles andere klären wir in der Potenzialanalyse.'):
     items = ''.join(f'<details class="faq-item"{" open" if i == 0 else ""}><summary>{q}<i aria-hidden="true">+</i></summary><div class="a"><p>{a}</p></div></details>' for i, (q, a) in enumerate(fragen))
     return f'''<section class="faq" id="faq">
@@ -819,7 +820,7 @@ def seite_start():
     hero = f'''<section class="hero" id="start">
   <div class="wrap">
     <p class="kick rv">Spezialisiert auf SHK-Betriebe</p>
-    <h1 class="h-xl hero-h1 zwei"><span class="zl" aria-hidden="true"><span>Mehr</span></span><span class="zl wz" aria-hidden="true"><span><span class="wechsel fest" data-takt="2600"><span class="an">Monteure</span><span>Bad-Aufträge</span><span>Heizungs-Aufträge</span><i class="wechsel-lauf"></i></span></span></span><span class="zl" aria-hidden="true"><span>aus deinem Umkreis.</span></span><span class="zl" aria-hidden="true"><span class="em w glut">Live in unter 2 Wochen.</span></span><span class="sr">Mehr Monteure und Aufträge aus deinem Umkreis. Live in unter 2 Wochen.</span></h1>
+    <h1 class="h-xl hero-h1 zwei"><span class="zl" aria-hidden="true"><span>Mehr</span></span><span class="zl wz" aria-hidden="true"><span><span class="wechsel fest" data-takt="2600"><span class="an">Monteure</span><span>Bad-Aufträge</span><span>Heizungs-Aufträge</span><i class="wechsel-lauf"></i></span></span></span><span class="zl" aria-hidden="true"><span>aus deinem Umkreis.</span></span><span class="zl" aria-hidden="true"><span class="em w glut">Garantiert.</span></span><span class="sr">Mehr Monteure und Aufträge aus deinem Umkreis. Garantiert.</span></h1>
     <p class="lead rv" data-d="2">Anzeigen mit deinen Leuten, nur in deinem Einzugsgebiet, Filterfragen vor jeder Bewerbung und Anfrage. Du führst nur noch die Gespräche, den Rest machen wir.</p>
     <div class="hero-cta rv" data-d="3"><a class="btn btn-ink btn-lg" href="{u('/potenzialanalyse/')}">{ic('target','ic')}Potenzialanalyse für meinen Umkreis</a><a class="btn btn-white btn-lg" href="#fallstudien">{ic('play','ic')}Fallstudien ansehen</a></div>
     <div class="rv" data-d="4">{trust()}</div>
@@ -854,7 +855,7 @@ WECHSEL_WOERTER = ['Monteure', 'Bad-Aufträge', 'Anlagenmechaniker', 'Heizungs-A
 
 def seite_start_neu(pfad='/start-neu/', versteckt=True):
     """Entwurf der Startseite mit rotem Faden über Monteure, Aufträge und Website (Noah, 14.11.2026). Versteckt unter /start-neu/, noindex; die Live-Startseite bleibt, bis Noah abnimmt."""
-    h = kopf('Mehr Aufträge & Mitarbeiter für SHK-Betriebe | HandwerksManufaktur', 'Wir bringen deinem SHK-Betrieb planbar Aufträge und Mitarbeiter aus deinem Umkreis, vorab individuell qualifiziert und live in unter 2 Wochen.', pfad, dunkel=True, schema_extra=faq_schema(FAQ_START), noindex=versteckt)
+    h = kopf('Mehr Aufträge & Mitarbeiter für SHK-Betriebe | HandwerksManufaktur', 'Wir bringen deinem SHK-Betrieb planbar Aufträge und Mitarbeiter aus deinem Umkreis, vorab individuell qualifiziert. Wir garantieren Ergebnisse.', pfad, dunkel=True, schema_extra=faq_schema(FAQ_START), noindex=versteckt)
     # Hero-Handys (Noah, 15.11.2026): links Bad-Funnel Fischer, Mitte Video, rechts Monteur-Funnel Irlbacher. Beide mit ganzem Logo unter der Kamera-Aussparung; „Du verdienst mehr“ und die abgeschnittene Entenmann-Website sind raus.
     # 4. Einstellung: Fischer-Team steht schon im Bus und lächelt raus, nicht das Reinspringen (Noah, 05.12.2026)
     # Hero = Vorschlag 2 „Vollbild-Film aus Fischer und Entenmann“ (Noah, 05.12.2026: „ja es wird slide nummer 2, passt“). Handy-Bühne raus.
@@ -862,7 +863,7 @@ def seite_start_neu(pfad='/start-neu/', versteckt=True):
   <video class="film" autoplay muted loop playsinline preload="metadata" poster="/assets/hero/film-poster-c4b2a637.jpg" aria-hidden="true"><source src="/assets/hero/film-bd5675e7.mp4" type="video/mp4"></video><div class="film-schleier" aria-hidden="true"></div>
   <div class="wrap">
     <p class="kick gross rv">Branchenpartner für SHK-Betriebe im DACH-Raum</p>
-    <h1 class="h-xl hero-h1 zwei"><span class="zl wz" aria-hidden="true"><span>Mehr {wechsel_alt(WECHSEL_WOERTER)}</span></span><span class="zl" aria-hidden="true"><span>aus deinem Umkreis.</span></span><span class="zl" aria-hidden="true"><span class="em w glut">Live in unter 2 Wochen.</span></span><span class="sr">Mehr Monteure und Aufträge aus deinem Umkreis. Live in unter 2 Wochen.</span></h1>
+    <h1 class="h-xl hero-h1 zwei"><span class="zl wz" aria-hidden="true"><span>Mehr {wechsel_alt(WECHSEL_WOERTER)}</span></span><span class="zl" aria-hidden="true"><span>aus deinem Umkreis.</span></span><span class="zl" aria-hidden="true"><span class="em w glut">Garantiert.</span></span><span class="sr">Mehr Monteure und Aufträge aus deinem Umkreis. Garantiert.</span></h1>
     <p class="lead rv" data-d="2">Wir sorgen dafür, dass dein Betrieb unabhängig von Mundpropaganda planbar neue Mitarbeiter und Aufträge gewinnt.</p>
     <div class="hero-cta rv" data-d="3"><a class="btn btn-white btn-lg" href="#kontakt">{ic('calendar','ic')}Erstgespräch vereinbaren</a><a class="btn btn-glas btn-lg" href="#fallstudien">{ic('play','ic')}Fallstudien ansehen</a></div>
     <div class="rv" data-d="4">{trust()}</div>

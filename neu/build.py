@@ -720,7 +720,6 @@ def statement(text_html, mitte=False, von='', cta='', kick='', kopf=''):
 
 FAQ_ALLE = [
     ('Ich habe schon eine Agentur bezahlt, und es kam nichts.', 'Das hören wir oft. Meist liefen dort Stockfotos und derselbe Text wie bei allen anderen, und niemand erkennt darin einen Betrieb aus seinem Ort. Wir sind auf SHK-Betriebe spezialisiert und bauen jede Kampagne einzeln: Wir drehen bei dir im Betrieb, mit deinen Leuten vor der Kamera, filtern vor der Bewerbung und zeigen die Anzeigen nur in deinem Umkreis.'),
-    ('Was heißt garantiert?', 'Im Erstgespräch legen wir für deinen Umkreis eine Zahl fest: so viele qualifizierte Anfragen oder Bewerbungen kommen in den ersten drei Monaten. Die Zahl steht im Angebot. Erreichen wir sie nicht, kannst du aussteigen.'),
     ('Wie schnell kommen die ersten Bewerbungen und Anfragen?', 'Bewerbungen oft in den ersten 24 Stunden nach dem Start. Bäder brauchen länger, ein Bad wird geplant: Sussmann hatte den ersten Auftrag über 12.000 € nach gut 2 Wochen, Senftleben 21 Anfragen in 2 Monaten.'),
     ('Ich habe keine Zeit für Social Media.', 'Dein Aufwand: ein Gespräch von 30 Minuten zum Start, ein Fototermin bei dir im Betrieb, danach die Bewerbungsgespräche. Kampagne, Anzeigen und Nachregeln machen wir.'),
     ('Wir haben keine 4-Tage-Woche und keinen Firmenwagen.', 'Brauchst du auch nicht. Pünktliches Geld, ein fester Umkreis, ein Chef, der mit anpackt: Das ist für viele Monteure schon der Grund. Das zeigen wir mit deinen Leuten vor der Kamera.'),
@@ -729,8 +728,16 @@ FAQ_ALLE = [
     ('Wie lange arbeiten wir zusammen?', 'Aus Erfahrung mindestens drei Monate. So lange braucht eine Kampagne, bis sie eingespielt ist und du die Ergebnisse siehst. Die ersten Bewerbungen und Anfragen kommen oft schon in den ersten Tagen. Nach den drei Monaten entscheidest du jeden Monat neu.'),
     ('Woher wisst ihr, welcher Monteur zu mir passt?', 'Vor der Bewerbung stehen Filterfragen: Gewerk, Erfahrung, Führerschein, Entfernung. Wer nicht passt, hört vorher auf. Du entscheidest, wen du zurückrufst.'),
 ]
-FAQ_START = [FAQ_ALLE[i] for i in (0, 1, 2, 3, 4, 5, 7)]   # 1 = „Was heißt garantiert?“ (Noah 09.12.2026)
+FAQ_START = [FAQ_ALLE[i] for i in (0, 1, 2, 3, 4)]
+# Noah, 09.12.2026: „NICHTS ÜBER VERTRAGSLAUFZEITEN ODER PRICING GENERELL IN FAQ“ — diese Fragen erscheinen auf keiner Seite, egal welche Liste sie nennt
+FAQ_NIE = {'Wie lange arbeiten wir zusammen?', 'Was kostet eine Website bei euch?', 'Was heißt garantiert?'}
+FAQ_NIE_WORT = re.compile(r'Laufzeit|Vertrag|kündig|Mindest|jeden Monat neu|aussteigen|Was kostet|Preis', re.I)
+def faq_erlaubt(fragen):
+    return [f for f in fragen if f[0] not in FAQ_NIE]
 def faq(fragen=FAQ_START, h2='Bevor du <span class="em k">fragst.</span>', satz='Die Einwände aus fast jedem Erstgespräch, kurz beantwortet. Alles andere klären wir in der Potenzialanalyse.'):
+    fragen = faq_erlaubt(fragen)
+    for q, _ in fragen:   # Seiten-FAQ (nicht Ratgeber-Artikel)
+        assert not FAQ_NIE_WORT.search(q), f'FAQ zu Laufzeit/Preis gesperrt: {q}'
     items = ''.join(f'<details class="faq-item"{" open" if i == 0 else ""}><summary>{q}<i aria-hidden="true">+</i></summary><div class="a"><p>{a}</p></div></details>' for i, (q, a) in enumerate(fragen))
     return f'''<section class="faq" id="faq">
   <div class="wrap"><div class="faq-grid">
@@ -742,6 +749,7 @@ def faq(fragen=FAQ_START, h2='Bevor du <span class="em k">fragst.</span>', satz=
 </section>'''
 
 def faq_schema(fragen):
+    fragen = faq_erlaubt(fragen)
     return [{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": html.unescape(q), "acceptedAnswer": {"@type": "Answer", "text": html.unescape(re.sub('<[^>]+>', '', a))}} for q, a in fragen]}]
 
 # Nur SHK-Betriebe plus wenige passende Nachbarn (Noah, 27.09.2026: „tendenziell eher die SHK-Firmen … Alpplast, Küchenhaus

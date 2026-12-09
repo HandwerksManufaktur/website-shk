@@ -551,7 +551,7 @@ def fallstudien_teaser():
 
 # Schalter Sussmann-Kundenfilm (Interview Patrick Wähnl). Noah, 26.11.2026: „nimm nochmal ganz kurz das video von patrick … runter,
 # einfach solang ich dir sage, nimms wieder mit rein“ — True = Film wieder überall drin (Karte, große Fallstudie, Regionsseiten).
-SUSSMANN_FILM = False
+SUSSMANN_FILM = True
 
 def fall_gross(logo, name, rolle, betrieb, poster, video, dauer, zitat, absatz, zahlen, chipk, aria, pos='50% 40%', anker=''):
     if 'sussmann-testimonial' in video and not SUSSMANN_FILM:

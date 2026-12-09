@@ -543,7 +543,7 @@ def fallstudien_teaser():
       {senftleben_recruiting_karte(1)}
       {stimpfle_karte(2)}
       {sussmann_karte(3)}
-      {fall_karte(SEN_LOGO, 'Senftleben Haustechnik', 'Ehingen (Donau) · Badsanierung in 3. Generation', 'Aufträge', 'w', '/assets/fotos/senftleben-benjamin-buero-team.jpg', '/assets/testimonial/senftleben-testimonial.mp4', '1:59', '21 Bad-Anfragen in 2&nbsp;Monaten, fünfstelliges Auftragsvolumen abgeschlossen.', [('21', 'Bad-Anfragen'), ('10<span class="plus">+</span>', 'Vor-Ort-Termine'), ('125.000', 'Aufrufe im Umkreis')], 'Benjamin Senftleben, Inhaber · Zahlen aus den ersten 2 Monaten', 4, pos='50% 30%')}
+      {fall_karte(SEN_LOGO, 'Senftleben Haustechnik', 'Ehingen (Donau) · Badsanierung in 3. Generation', 'Aufträge', 'w', '/assets/fotos/senftleben-benjamin-buero-team.jpg', '/assets/testimonial/senftleben-testimonial.mp4', '1:59', '21 Bad-Anfragen, fünfstelliges Auftragsvolumen abgeschlossen.', [('21', 'Bad-Anfragen'), ('10<span class="plus">+</span>', 'Vor-Ort-Termine'), ('125.000', 'Aufrufe im Umkreis')], 'Benjamin Senftleben, Inhaber · Zahlen aus den ersten 2 Monaten', 4, pos='50% 30%')}
       {fischer_karte(5)}
     </div>
   </div>

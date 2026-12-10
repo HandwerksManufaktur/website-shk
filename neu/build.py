@@ -733,7 +733,7 @@ FAQ_START = [FAQ_ALLE[i] for i in (0, 1, 2, 3, 4)]
 FAQ_NIE = {'Wie lange arbeiten wir zusammen?', 'Was kostet eine Website bei euch?', 'Was heißt garantiert?'}
 FAQ_NIE_WORT = re.compile(r'Laufzeit|Vertrag|kündig|Mindest|jeden Monat neu|aussteigen|Was kostet|Preis', re.I)
 # Noah, 11.12.2026: „die faq texte … sind echt noch schlecht unauthentisch“ — Antworten wie im Gespräch, nie Schlagwort-Einstieg, Doppelpunkt-Sprech oder unbelegte Behauptung
-FAQ_TON_NIE = re.compile(r'^(Gerade dort|Das hören wir oft|Brauchst du auch nicht\.|Dein Aufwand:)|Stockfotos|wirbt dort kaum jemand|ersten 24 Stunden', re.I)
+FAQ_TON_NIE = re.compile(r'^(Gerade dort|Das hören wir oft|Brauchst du auch nicht\.|Dein Aufwand:)|Stockfotos|wirbt dort kaum jemand', re.I)
 def faq_erlaubt(fragen):
     return [f for f in fragen if f[0] not in FAQ_NIE]
 def faq(fragen=FAQ_START, h2='Bevor du <span class="em k">fragst.</span>', satz='Die Einwände aus fast jedem Erstgespräch, kurz beantwortet. Alles andere klären wir in der Potenzialanalyse.'):

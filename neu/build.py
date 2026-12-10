@@ -719,11 +719,11 @@ def statement(text_html, mitte=False, von='', cta='', kick='', kopf=''):
     return f'<section class="statement{" mitte" if mitte else ""}" aria-label="Leitsatz"> <div class="wrap">{f'<span class="kick stm-kick rv">{kick}</span>' if kick else ""}<p>{" ".join(out)}</p>{cite}{knopf}</div></section>'
 
 FAQ_ALLE = [
-    ('Ich habe schon eine Agentur bezahlt, und es kam nichts.', 'Das hören wir oft. Meist liefen dort Stockfotos und derselbe Text wie bei allen anderen, und niemand erkennt darin einen Betrieb aus seinem Ort. Wir sind auf SHK-Betriebe spezialisiert und bauen jede Kampagne einzeln: Wir drehen bei dir im Betrieb, mit deinen Leuten vor der Kamera, filtern vor der Bewerbung und zeigen die Anzeigen nur in deinem Umkreis.'),
-    ('Wie schnell kommen die ersten Bewerbungen und Anfragen?', 'Bewerbungen oft in den ersten 24 Stunden nach dem Start. Bäder brauchen länger, ein Bad wird geplant: Sussmann hatte den ersten Auftrag über 12.000 € nach gut 2 Wochen, Senftleben 21 Anfragen in 2 Monaten.'),
-    ('Ich habe keine Zeit für Social Media.', 'Dein Aufwand: ein Gespräch von 30 Minuten zum Start, ein Fototermin bei dir im Betrieb, danach die Bewerbungsgespräche. Kampagne, Anzeigen und Nachregeln machen wir.'),
-    ('Wir haben keine 4-Tage-Woche und keinen Firmenwagen.', 'Brauchst du auch nicht. Pünktliches Geld, ein fester Umkreis, ein Chef, der mit anpackt: Das ist für viele Monteure schon der Grund. Das zeigen wir mit deinen Leuten vor der Kamera.'),
-    ('Wir sitzen auf dem Land. Lohnt sich das da?', 'Gerade dort. Die Anzeigen laufen nur in deinem Einzugsgebiet, und auf dem Land wirbt dort kaum jemand. Ob dein Umkreis groß genug ist, rechnen wir in der Potenzialanalyse durch.'),
+    ('Ich habe schon eine Agentur bezahlt, und es kam nichts.', 'Den Gedanken können wir voll nachvollziehen, das sagen uns viele Betriebe vor der Zusammenarbeit. Wir sind auf SHK-Betriebe spezialisiert und haben in den letzten Jahren mit über 150 Handwerksbetrieben gearbeitet. Wir drehen bei dir im Betrieb, und die Anzeigen laufen nur in deinem Umkreis. Was dabei rauskommt, siehst du bei den Ergebnissen unserer Kunden.'),
+    ('Wie schnell kommen die ersten Bewerbungen und Anfragen?', 'Das unterscheidet sich je nach Stelle und Einzugsgebiet. Bei Erwin Schmidt &amp; Sohn waren es 25 Bewerbungen in 4 Wochen, bei FISCHER 4 Bad-Anfragen in den ersten 4 Tagen. Bis aus einer Bad-Anfrage ein Auftrag wird, dauert es etwas länger, weil ein Bad geplant wird. Sussmann hatte den ersten Auftrag über 12.000 € nach gut 2 Wochen.'),
+    ('Ich habe keine Zeit für Social Media.', 'Brauchst du auch nicht, das übernehmen wir. Wir schauen, dass dein Zeitaufwand so gering wie möglich bleibt. Von dir brauchen wir ein Gespräch zum Start und einen Dreh bei dir im Betrieb. Danach meldest du dich nur noch bei den Bewerbern und Kunden, die bei dir landen.'),
+    ('Wir haben keine 4-Tage-Woche und keinen Firmenwagen.', 'Das haben viele unserer Kunden auch nicht und stellen trotzdem ein. Im Erstgespräch schauen wir uns an, was bei euch für einen Monteur spricht. Das zeigen wir dann mit deinen Leuten vor der Kamera.'),
+    ('Wir sitzen auf dem Land. Lohnt sich das da?', 'Ja. Die Anzeigen laufen nur in deinem Einzugsgebiet, meistens so 20 bis 30 Kilometer um deinen Betrieb. Viele unserer Kunden sitzen ländlich. Senftleben Haustechnik in Ehingen hat zum Beispiel 21 Bad-Anfragen bekommen. Was in deinem Umkreis drin ist, rechnen wir in der Potenzialanalyse durch.'),
     ('Was, wenn wir die Anfragen nicht abarbeiten können?', 'Dann drosseln wir, auf Wunsch auf ein, zwei Aufträge im Monat. Du bekommst Anfragen in dem Tempo, das dein Team stemmt.'),
     ('Wie lange arbeiten wir zusammen?', 'Aus Erfahrung mindestens drei Monate. So lange braucht eine Kampagne, bis sie eingespielt ist und du die Ergebnisse siehst. Die ersten Bewerbungen und Anfragen kommen oft schon in den ersten Tagen. Nach den drei Monaten entscheidest du jeden Monat neu.'),
     ('Woher wisst ihr, welcher Monteur zu mir passt?', 'Vor der Bewerbung stehen Filterfragen: Gewerk, Erfahrung, Führerschein, Entfernung. Wer nicht passt, hört vorher auf. Du entscheidest, wen du zurückrufst.'),
@@ -732,12 +732,16 @@ FAQ_START = [FAQ_ALLE[i] for i in (0, 1, 2, 3, 4)]
 # Noah, 09.12.2026: „NICHTS ÜBER VERTRAGSLAUFZEITEN ODER PRICING GENERELL IN FAQ“ — diese Fragen erscheinen auf keiner Seite, egal welche Liste sie nennt
 FAQ_NIE = {'Wie lange arbeiten wir zusammen?', 'Was kostet eine Website bei euch?', 'Was heißt garantiert?'}
 FAQ_NIE_WORT = re.compile(r'Laufzeit|Vertrag|kündig|Mindest|jeden Monat neu|aussteigen|Was kostet|Preis', re.I)
+# Noah, 11.12.2026: „die faq texte … sind echt noch schlecht unauthentisch“ — Antworten wie im Gespräch, nie Schlagwort-Einstieg, Doppelpunkt-Sprech oder unbelegte Behauptung
+FAQ_TON_NIE = re.compile(r'^(Gerade dort|Das hören wir oft|Brauchst du auch nicht\.|Dein Aufwand:)|Stockfotos|wirbt dort kaum jemand|ersten 24 Stunden', re.I)
 def faq_erlaubt(fragen):
     return [f for f in fragen if f[0] not in FAQ_NIE]
 def faq(fragen=FAQ_START, h2='Bevor du <span class="em k">fragst.</span>', satz='Die Einwände aus fast jedem Erstgespräch, kurz beantwortet. Alles andere klären wir in der Potenzialanalyse.'):
     fragen = faq_erlaubt(fragen)
     for q, _ in fragen:   # Seiten-FAQ (nicht Ratgeber-Artikel)
         assert not FAQ_NIE_WORT.search(q), f'FAQ zu Laufzeit/Preis gesperrt: {q}'
+    for q, antwort in fragen:
+        assert not FAQ_TON_NIE.search(antwort), f'FAQ-Antwort klingt nicht nach Noah (Regel 11.12.2026): {q}'
     items = ''.join(f'<details class="faq-item"{" open" if i == 0 else ""}><summary>{q}<i aria-hidden="true">+</i></summary><div class="a"><p>{a}</p></div></details>' for i, (q, a) in enumerate(fragen))
     return f'''<section class="faq" id="faq">
   <div class="wrap"><div class="faq-grid">
@@ -1506,12 +1510,12 @@ def seite_webdesign():
 # „Die Unterseiten gehen dann speziell auf die Dinge ein“: Wege-Plan, Vorher/Nachher und Fünf-Schritte-Block von der Startseite,
 # je Leistung verteilt. Kette der kleinen Zeilen: Das Problem → Die Lösung → So läuft es → Die Ergebnisse → … → Dein nächster Schritt.
 FAQ_REC = [FAQ_ALLE[0],
-           ('Wie schnell kommen die ersten Bewerbungen?', 'Oft in den ersten 24 Stunden nach dem Start. Bei Erwin Schmidt &amp; Sohn kamen 25 Bewerbungen in 4 Wochen, die Stelle ist besetzt.'),
+           ('Wie schnell kommen die ersten Bewerbungen?', 'Das unterscheidet sich je nach Stelle und Einzugsgebiet. Bei Erwin Schmidt &amp; Sohn waren es 25 Bewerbungen in 4 Wochen, bei Senftleben Haustechnik 21 Bewerbungen in 18 Tagen. Beide Stellen sind besetzt.'),
            FAQ_ALLE[7], FAQ_ALLE[3], FAQ_ALLE[2], FAQ_ALLE[6]]
-FAQ_LEAD = [('Ich habe schon eine Agentur bezahlt, und es kam nichts.', 'Das hören wir oft. Meist liefen dort Stockfotos und derselbe Text wie bei allen anderen, und niemand erkennt darin einen Betrieb aus seinem Ort. Wir sind auf SHK-Betriebe spezialisiert und bauen jede Kampagne einzeln: Wir drehen bei dir im Betrieb, mit deinen Leuten vor der Kamera, filtern vor der Anfrage und zeigen die Anzeigen nur in deinem Umkreis.'),
-            ('Wie schnell kommen die ersten Anfragen?', 'Bäder brauchen länger, ein Bad wird geplant: Sussmann hatte den ersten Auftrag über 12.000 € nach gut 2 Wochen, Senftleben 21 Anfragen in 2 Monaten.'),
+FAQ_LEAD = [('Ich habe schon eine Agentur bezahlt, und es kam nichts.', 'Den Gedanken können wir voll nachvollziehen, das sagen uns viele Betriebe vor der Zusammenarbeit. Wir sind auf SHK-Betriebe spezialisiert und haben in den letzten Jahren mit über 150 Handwerksbetrieben gearbeitet. Wir drehen bei dir im Betrieb, und die Anzeigen laufen nur in deinem Umkreis. Was dabei rauskommt, siehst du bei den Ergebnissen unserer Kunden.'),
+            ('Wie schnell kommen die ersten Anfragen?', 'Das unterscheidet sich je nach Leistung und Einzugsgebiet. Bei FISCHER waren es 4 Bad-Anfragen in den ersten 4 Tagen. Bis aus einer Bad-Anfrage ein Auftrag wird, dauert es etwas länger, weil ein Bad geplant wird. Sussmann hatte den ersten Auftrag über 12.000 € nach gut 2 Wochen.'),
             FAQ_ALLE[5], FAQ_ALLE[4],
-            ('Ich habe keine Zeit für Social Media.', 'Dein Aufwand: ein Gespräch von 30 Minuten zum Start, ein Fototermin bei dir im Betrieb, danach die Termine vor Ort. Kampagne, Anzeigen und Nachregeln machen wir.'),
+            ('Ich habe keine Zeit für Social Media.', 'Brauchst du auch nicht, das übernehmen wir. Wir schauen, dass dein Zeitaufwand so gering wie möglich bleibt. Von dir brauchen wir ein Gespräch zum Start und einen Dreh bei dir im Betrieb. Danach meldest du dich nur noch bei den Kunden, die bei dir anfragen.'),
             FAQ_ALLE[6]]
 
 def fall_sektion(kick, h2, lead, inhalt):

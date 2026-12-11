@@ -19,6 +19,9 @@ DOMAIN = 'https://handwerksmanufaktur.digital'
 NOINDEX = not LIVE
 
 TEL = '+49 8194 7174990'; TEL_HREF = 'tel:+4981947174990'
+# WhatsApp (Noah, 11.12.2026): Fuß-Link + Chatfenster aus main.js (data-whatsapp öffnet es), Nummer wie auf der Gewerke-Seite
+WA_HREF = 'https://wa.me/491795947911?text=Hallo%20Noah%2C%20'
+WA_IK = '<svg class="ik" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>'
 MAIL = 'info@handwerksmanufaktur.digital'
 INSTA = 'https://www.instagram.com/handwerks.manufaktur/'   # neues Konto seit 27.09.2026 (marketing/instagram/README.md)
 CAL_REC = 'https://calendly.com/noahseelau/recruiting-potenzial'
@@ -182,6 +185,7 @@ def fuss():
       <div><h4>Kontakt</h4><ul>
         <li><a href="{TEL_HREF}">{ic('phone')}{TEL}</a></li>
         <li><a href="mailto:{MAIL}">{ic('mail')}{MAIL}</a></li>
+        <li><a href="{WA_HREF}" target="_blank" rel="noopener" data-whatsapp>{WA_IK}WhatsApp</a></li>
       </ul></div>
     </div>
     <div class="unten"><span><i class="kante" aria-hidden="true"></i>© 2026 HandwerksManufaktur</span><nav class="recht" aria-label="Rechtliches"><a href="{u('/impressum/')}">Impressum</a><a href="{u('/datenschutz/')}">Datenschutz</a></nav></div>

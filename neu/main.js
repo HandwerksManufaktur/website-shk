@@ -602,3 +602,87 @@
 
 // Noah, 07.12.2026: Kramer nur im ersten Durchlauf der Logoleiste
 (function(){var r=document.querySelector(".marq:not(.rueck)");if(r)r.addEventListener("animationiteration",function(){r.classList.add("ohne-kramer")},{once:true})})();
+
+/* ---- WhatsApp (Noah, 11.12.2026: „dass die Leute per WhatsApp kontaktieren können“) — Bauform der Gewerke-Seite:
+   Marke unten rechts nach 55 s, ein Klick öffnet ein kleines Chatfenster mit Textzeile, erst Senden öffnet WhatsApp
+   mit dem Text (Noah, 28.09.2026: „nicht direkt auf WhatsApp komplett weiterleiten“). Links mit data-whatsapp
+   (Fußzeile) öffnen dasselbe Fenster sofort; ohne JavaScript bleiben sie normale WhatsApp-Links. ---- */
+(function(){
+  if (document.querySelector('.wa-marke')) return;
+  var NR = '491795947911', E = 'cubic-bezier(.22,1,.36,1)';
+  var IC = '<svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>';
+  var st = document.createElement('style');
+  st.textContent = '.wa-marke{position:fixed;right:16px;bottom:16px;z-index:990;display:flex;align-items:center;gap:0;padding:4px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px rgba(11,20,36,.08),0 18px 40px -18px rgba(11,20,36,.45);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .35s ' + E + ',transform .35s ' + E + '}'
+    + '.wa-marke.da{opacity:1;transform:none;pointer-events:auto}'
+    + '.wa-marke a{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 8px 0 0;color:#0B1424;text-decoration:none;cursor:pointer}'
+    + '.wa-ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#25D366;color:#fff;flex:none}'
+    + '.wa-ic svg{width:22px;height:22px;fill:currentColor}'
+    + '.wa-marke a>span:not(.wa-ic){display:block;max-width:220px;overflow:hidden;white-space:nowrap;font-size:15px;font-weight:700;transition:max-width .45s ' + E + ',opacity .3s ' + E + '}'
+    + '.wa-zu{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:transparent;font-size:22px;line-height:1;color:#4A5666;cursor:pointer}'
+    + '.wa-zu:hover{background:#F3F6FA}'
+    + '.wa-marke a:active,.wa-zu:active{transform:scale(.97)}'
+    + '.wa-marke.klein{background:transparent;box-shadow:none;padding:0}'
+    + '.wa-marke.klein a{gap:0;padding:0}'
+    + '.wa-marke.klein a>span:not(.wa-ic){max-width:0;opacity:0}'
+    + '.wa-marke.klein .wa-zu{display:none}'
+    + '.wa-marke.klein .wa-ic{width:48px;height:48px;box-shadow:0 8px 20px -8px rgba(11,20,36,.55)}'
+    + '.wa-marke.klein .wa-ic svg{width:26px;height:26px}'
+    + '.wa-chat{position:fixed;right:16px;bottom:16px;z-index:995;width:min(360px,calc(100vw - 24px));display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:#EFE7DC;box-shadow:0 0 0 1px rgba(11,20,36,.1),0 30px 70px -24px rgba(11,20,36,.6);opacity:0;transform:translateY(20px) scale(.97);transform-origin:100% 100%;transition:opacity .25s ' + E + ',transform .4s cubic-bezier(.2,1.2,.4,1)}'
+    + '.wa-chat[hidden]{display:none}'
+    + '.wa-chat.da{opacity:1;transform:none}'
+    + '.wa-kopf{display:flex;align-items:center;gap:10px;padding:12px 8px 12px 14px;background:#075E54;color:#fff}'
+    + '.wa-av{width:40px;height:40px;border-radius:50%;overflow:hidden;background:#fff;flex:none}'
+    + '.wa-av img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}'
+    + '.wa-wer{flex:1;display:grid;gap:1px;min-width:0}'
+    + '.wa-wer b{font-size:15.5px;font-weight:700;letter-spacing:-.01em}'
+    + '.wa-wer small{font-size:13px;color:rgba(255,255,255,.78)}'
+    + '.wa-schliessen{width:44px;height:44px;border-radius:50%;border:0;background:transparent;font-size:24px;line-height:1;color:#fff;cursor:pointer}'
+    + '.wa-schliessen:hover{background:rgba(255,255,255,.12)}'
+    + '.wa-verlauf{display:flex;flex-direction:column;gap:8px;min-height:150px;max-height:min(46vh,320px);overflow-y:auto;padding:16px 14px;background:#EFE7DC radial-gradient(rgba(11,20,36,.05) 1px,transparent 1.5px) 0 0/18px 18px}'
+    + '.wa-blase{max-width:86%;padding:8px 12px 6px;border-radius:14px;font-size:15px;line-height:1.4;color:#0B1424;box-shadow:0 1px 1px rgba(11,20,36,.12);animation:wa-rein .3s ' + E + '}'
+    + '.wa-blase small{display:block;margin-top:3px;font-size:13px;color:#65717F;text-align:right}'
+    + '.wa-blase.ein{align-self:flex-start;background:#fff;border-top-left-radius:4px}'
+    + '.wa-blase.aus{align-self:flex-end;background:#D9FDD3;border-top-right-radius:4px}'
+    + '.wa-form{display:flex;align-items:center;gap:8px;padding:10px;background:#F0F0F0}'
+    + '.wa-form input{flex:1;min-width:0;min-height:46px;padding:0 16px;border-radius:999px;border:0;background:#fff;font:inherit;font-size:16px;color:#0B1424;box-shadow:inset 0 0 0 1px rgba(11,20,36,.08)}'
+    + '.wa-form input:focus-visible{outline:none;box-shadow:inset 0 0 0 2px #25D366}'
+    + '.wa-form input.leer{animation:wa-wackeln .4s}'
+    + '@keyframes wa-wackeln{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}'
+    + '@keyframes wa-rein{from{opacity:0;transform:translateY(6px)}}'
+    + '.wa-senden{width:46px;height:46px;border-radius:50%;border:0;display:grid;place-items:center;background:#25D366;color:#fff;flex:none;cursor:pointer;transition:transform .2s,background .2s}'
+    + '.wa-senden svg{width:21px;height:21px;fill:currentColor;margin-left:2px}'
+    + '.wa-senden:hover{background:#1FB957}'
+    + '.wa-senden:active{transform:scale(.92)}'
+    + '.wa-fuss{margin:0;padding:0 14px 10px;background:#F0F0F0;font-size:13px;color:#4A5666;text-align:center}'
+    + '@media (max-width:560px){.wa-marke,.wa-chat{right:12px;bottom:12px}}'
+    + '@media (prefers-reduced-motion:reduce){.wa-marke,.wa-chat{transition:none}.wa-blase{animation:none}}'
+    + '@media print{.wa-marke,.wa-chat{display:none}}';
+  document.head.appendChild(st);
+  var kiste = document.createElement('div');
+  kiste.innerHTML = '<div class="wa-marke" role="complementary" aria-label="WhatsApp"><a class="wa-auf" href="https://wa.me/' + NR + '?text=Hallo%20Noah%2C%20" target="_blank" rel="noopener" aria-haspopup="dialog"><span class="wa-ic" aria-hidden="true">' + IC + '</span><span>Eine Frage? Schreib uns.</span></a><button type="button" class="wa-zu" aria-label="Schließen">×</button></div>'
+    + '<div class="wa-chat" role="dialog" aria-modal="false" aria-label="WhatsApp-Chat mit der HandwerksManufaktur" hidden><div class="wa-kopf"><span class="wa-av" aria-hidden="true"><img loading="lazy" src="/assets/noah/noah-avatar.webp" alt="" width="40" height="40"></span><span class="wa-wer"><b>HandwerksManufaktur</b><small>Antwortet meist am selben Tag</small></span><button type="button" class="wa-schliessen" aria-label="Chat schließen">×</button></div>'
+    + '<div class="wa-verlauf"><div class="wa-blase ein">Hallo 👋 Wobei können wir dir helfen? Schreib einfach hier.<small>Noah · jetzt</small></div></div>'
+    + '<form class="wa-form" autocomplete="off"><input type="text" name="nachricht" placeholder="Nachricht schreiben …" aria-label="Nachricht an die HandwerksManufaktur" maxlength="500"><button type="submit" class="wa-senden" aria-label="Über WhatsApp senden"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 20.4 21 12 3.4 3.6 3.3 10l12.6 2-12.6 2z"/></svg></button></form><p class="wa-fuss">Öffnet WhatsApp mit deiner Nachricht.</p></div>';
+  var wa = kiste.firstChild, chat = kiste.lastChild;
+  document.body.appendChild(wa); document.body.appendChild(chat);
+  var feld = chat.querySelector('input'), verlauf = chat.querySelector('.wa-verlauf');
+  var zu = false; try { zu = sessionStorage.getItem('hm-wa') === '1'; } catch (e) {}
+  function oeffne() { chat.hidden = false; void chat.offsetWidth; chat.classList.add('da'); wa.classList.remove('da'); setTimeout(function () { feld.focus({ preventScroll: true }); }, 250); }
+  function schliesse() { chat.classList.remove('da'); setTimeout(function () { chat.hidden = true; }, 300); if (wa.isConnected) wa.classList.add('da', 'klein'); }
+  wa.querySelector('.wa-auf').addEventListener('click', function (e) { e.preventDefault(); oeffne(); });
+  chat.querySelector('.wa-schliessen').addEventListener('click', schliesse);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && chat.classList.contains('da')) schliesse(); });
+  document.addEventListener('click', function (e) { var t = e.target.closest && e.target.closest('[data-whatsapp]'); if (t) { e.preventDefault(); oeffne(); } });
+  chat.querySelector('.wa-form').addEventListener('submit', function (e) {
+    e.preventDefault(); var text = feld.value.trim();
+    if (!text) { feld.focus(); feld.classList.add('leer'); setTimeout(function () { feld.classList.remove('leer'); }, 600); return; }
+    var b = document.createElement('div'); b.className = 'wa-blase aus'; b.textContent = text;
+    var z = document.createElement('small'); z.textContent = 'Wird in WhatsApp geöffnet ✓✓'; b.appendChild(z); verlauf.appendChild(b); verlauf.scrollTop = verlauf.scrollHeight;
+    window.open('https://wa.me/' + NR + '?text=' + encodeURIComponent(text), '_blank', 'noopener'); feld.value = '';
+  });
+  if (zu) { wa.remove(); return; }
+  function imWeg() { return document.querySelector('.hmc.da') || document.querySelector('.mobilmenu.offen') || chat.classList.contains('da'); }
+  function zeigen() { if (imWeg()) { setTimeout(zeigen, 4000); return; } wa.classList.add('da'); setTimeout(function () { wa.classList.add('klein'); }, 5000); }
+  setTimeout(zeigen, 55000);
+  wa.querySelector('.wa-zu').addEventListener('click', function () { wa.classList.remove('da'); try { sessionStorage.setItem('hm-wa', '1'); } catch (e) {} setTimeout(function () { wa.remove(); }, 400); });
+})();

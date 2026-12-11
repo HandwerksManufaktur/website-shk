@@ -604,7 +604,7 @@
 (function(){var r=document.querySelector(".marq:not(.rueck)");if(r)r.addEventListener("animationiteration",function(){r.classList.add("ohne-kramer")},{once:true})})();
 
 /* ---- WhatsApp (Noah, 11.12.2026: „dass die Leute per WhatsApp kontaktieren können“) — Bauform der Gewerke-Seite:
-   Marke unten rechts nach 55 s, ein Klick öffnet ein kleines Chatfenster mit Textzeile, erst Senden öffnet WhatsApp
+   Marke unten rechts sofort und dauerhaft, ein Klick öffnet ein kleines Chatfenster mit Textzeile, erst Senden öffnet WhatsApp
    mit dem Text (Noah, 28.09.2026: „nicht direkt auf WhatsApp komplett weiterleiten“). Links mit data-whatsapp
    (Fußzeile) öffnen dasselbe Fenster sofort; ohne JavaScript bleiben sie normale WhatsApp-Links. ---- */
 (function(){
@@ -680,9 +680,9 @@
     var z = document.createElement('small'); z.textContent = 'Wird in WhatsApp geöffnet ✓✓'; b.appendChild(z); verlauf.appendChild(b); verlauf.scrollTop = verlauf.scrollHeight;
     window.open('https://wa.me/' + NR + '?text=' + encodeURIComponent(text), '_blank', 'noopener'); feld.value = '';
   });
-  if (zu) { wa.remove(); return; }
   function imWeg() { return document.querySelector('.hmc.da') || document.querySelector('.mobilmenu.offen') || chat.classList.contains('da'); }
-  function zeigen() { if (imWeg()) { setTimeout(zeigen, 4000); return; } wa.classList.add('da'); setTimeout(function () { wa.classList.add('klein'); }, 5000); }
-  setTimeout(zeigen, 55000);
-  wa.querySelector('.wa-zu').addEventListener('click', function () { wa.classList.remove('da'); try { sessionStorage.setItem('hm-wa', '1'); } catch (e) {} setTimeout(function () { wa.remove(); }, 400); });
+  function zeigen() { if (imWeg()) { setTimeout(zeigen, 2000); return; } if (zu) wa.classList.add('klein'); wa.classList.add('da'); setTimeout(function () { wa.classList.add('klein'); }, 5000); }
+  /* Noah, 11.12.2026: „generell rechts unten“ — das Symbol steht sofort und dauerhaft da, nicht erst nach 55 s; × klappt nur den Text ein */
+  setTimeout(zeigen, 600);
+  wa.querySelector('.wa-zu').addEventListener('click', function () { wa.classList.add('klein'); try { sessionStorage.setItem('hm-wa', '1'); } catch (e) {} });
 })();

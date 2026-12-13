@@ -33,11 +33,10 @@ STELLEN = [
                 "Du kennst Meta-Ads oder die Kundenbetreuung einer Agentur"],
      "knopf": "Jetzt bewerben", "href": FUNNEL + "account-manager", "extern": True},
     {"id": "backoffice", "bereich": "Backoffice", "titel": "Backoffice (m/w/d)", "kurz": "Backoffice", "fakten": ["Remote", "Teilzeit möglich", "ab sofort"],
-     "satz": "Du hältst uns den Rücken frei, vom Postfach bis zur Rechnung.",
+     "satz": "Du hältst uns den Rücken frei, von der Kundenaufnahme bis zur Rechnung.",
      "punkte": ["Du nimmst neue Betriebe auf: Unterlagen, Zugänge, Termine",
                 "Du bereitest Rechnungen vor und ordnest Belege",
-                "Du sortierst das Postfach und beantwortest einfache Anfragen",
-                "Du arbeitest ordentlich und vergisst nichts"],
+                                "Du arbeitest ordentlich und vergisst nichts"],
      "knopf": "Jetzt bewerben", "href": FUNNEL + "backoffice", "extern": True},
 ]
 

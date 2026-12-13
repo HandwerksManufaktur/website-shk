@@ -130,7 +130,7 @@ def seite_karriere(kopf, fuss, faq, ic, u, domain):
   <ol class="kr-ablauf">{ablauf}</ol>
   <p class="kr-opener rv">Du willst als Opener starten? <a href="{FUNNEL}" target="_blank" rel="noopener">Zur Opener-Bewerbung <span aria-hidden="true">→</span></a></p></div>
   <form class="kr-form rv" data-d="1" action="https://api.web3forms.com/submit" method="post">
-    <input type="hidden" name="access_key" value="{W3F_KEY}"><input type="hidden" name="subject" value="Neue Bewerbung über die SHK-Seite"><input type="hidden" name="from_name" value="SHK-Seite · Bewerbung"><input type="hidden" name="redirect" value="{domain}/karriere/?danke=1#bewerben"><input type="checkbox" name="botcheck" class="kr-honig" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <input type="hidden" name="access_key" value="{W3F_KEY}"><input type="hidden" name="subject" value="Neue Bewerbung über die SHK-Seite"><input type="hidden" name="from_name" value="SHK-Seite · Bewerbung"><input type="hidden" name="redirect" value="{domain}/jobs/?danke=1#bewerben"><input type="checkbox" name="botcheck" class="kr-honig" tabindex="-1" autocomplete="off" aria-hidden="true">
     <p class="kr-form-kopf">Account Management, Backoffice oder initiativ</p>
     <label>Stelle<select name="stelle" required><option value="" disabled selected>Bitte wählen</option>{wahl}</select></label>
     <label>Name<input type="text" name="name" autocomplete="name" placeholder="Vor- und Nachname" required></label>

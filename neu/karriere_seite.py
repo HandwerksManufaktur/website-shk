@@ -97,11 +97,11 @@ def seite_karriere(kopf, fuss, faq, ic, u, domain):
                "datePosted": "2026-12-05", "employmentType": "PART_TIME" if s['id'] == 'backoffice' else "FULL_TIME", "jobLocationType": "TELECOMMUTE",
                "applicantLocationRequirements": {"@type": "Country", "name": "Deutschland"},
                "hiringOrganization": {"@type": "Organization", "name": "HandwerksManufaktur", "sameAs": f"{domain}/", "logo": f"{domain}/assets/logo-hm-quer-schwarz-1024.png"},
-               "directApply": not s['extern'], "url": f"{domain}/karriere/#stelle-{s['id']}"} for s in STELLEN]
+               "directApply": not s['extern'], "url": f"{domain}/jobs/#stelle-{s['id']}"} for s in STELLEN]
 
     h = kopf('Jobs bei der HandwerksManufaktur: Karriere im Vertrieb, Remote',
              'Offene Stellen: Opener im Vertrieb, Account Manager und Backoffice. Remote, warme Kontakte und ein Team, das sich pusht. Bewerbung ohne Lebenslauf.',
-             '/karriere/', schema_extra=schema)
+             '/jobs/', schema_extra=schema)
     h = h.replace('<main>', '<main class="takt kr-seite">', 1)
 
     body = f'''<section class="hero kr-hero" id="start"><div class="wrap"><div class="kr-hero-grid">

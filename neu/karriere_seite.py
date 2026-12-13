@@ -99,13 +99,13 @@ def seite_karriere(kopf, fuss, faq, ic, u, domain):
                "hiringOrganization": {"@type": "Organization", "name": "HandwerksManufaktur", "sameAs": f"{domain}/", "logo": f"{domain}/assets/logo-hm-quer-schwarz-1024.png"},
                "directApply": not s['extern'], "url": f"{domain}/karriere/#stelle-{s['id']}"} for s in STELLEN]
 
-    h = kopf('Karriere bei der HandwerksManufaktur: Jobs im Vertrieb, Remote',
+    h = kopf('Jobs bei der HandwerksManufaktur: Karriere im Vertrieb, Remote',
              'Offene Stellen: Opener im Vertrieb, Account Manager und Backoffice. Remote, warme Kontakte und ein Team, das sich pusht. Bewerbung ohne Lebenslauf.',
              '/karriere/', schema_extra=schema)
     h = h.replace('<main>', '<main class="takt kr-seite">', 1)
 
     body = f'''<section class="hero kr-hero" id="start"><div class="wrap"><div class="kr-hero-grid">
-  <div class="kr-hero-text"><p class="kick rv">Karriere</p><h1 class="h-xl rv" data-d="1">Wachse mit uns.<br><span class="em k">Fürs Handwerk.</span></h1>
+  <div class="kr-hero-text"><p class="kick rv">Jobs</p><h1 class="h-xl rv" data-d="1">Wachse mit uns.<br><span class="em k">Fürs Handwerk.</span></h1>
   <p class="lead rv" data-d="2">Wir bauen ein Team mit Leuten auf, die richtig Gas geben und Bock haben, über sich hinauszuwachsen.</p>
   <div class="hero-cta rv" data-d="3"><a class="btn btn-ink btn-lg" href="#stellen">Offene Stellen ansehen <span aria-hidden="true">→</span></a></div></div>
   <figure class="kr-hero-bild rv" data-d="2"><img src="/assets/karriere/noah-joshua-1400.webp" srcset="/assets/karriere/noah-joshua-800.webp 800w, /assets/karriere/noah-joshua-1400.webp 1400w" sizes="(max-width:900px) 100vw, 48vw" alt="Noah und Joshua arbeiten gemeinsam am Laptop" width="1400" height="933" fetchpriority="high" style="object-position:50% 45%"></figure>

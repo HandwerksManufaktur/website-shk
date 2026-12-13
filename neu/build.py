@@ -93,7 +93,7 @@ CSS_INLINE = fonts_css() + css_klein((HIER/'styles.css').read_text(encoding='utf
 MESSUNG_KOPF = messung_kopf('shk-v3')
 
 # ── Bausteine ─────────────────────────────────────────────────────────────
-NAV = [('/auftraege/', IK['bath'], 'Aufträge gewinnen'), ('/monteure/', IK['users'], 'Mitarbeiter einstellen'), ('/ueber-uns/', IK['handshake'], 'Über uns'), ('/karriere/', IK['rocket'], 'Karriere')]   # Karriere oben im Menü (Noah, 05.12.2026: „jobs seite kommt oben in den reiter mit rein“)   # 05.12.2026 nach JM Vision (Noah: „Aufträge gewinnen · Mitarbeiter einstellen - wollen wir eigentlich genauso machen“); Websites nur noch im Fuß, Branchenpartner statt Webdesigner (David-Call 03.12.)   # Websites im Menü seit 14.11.2026 (Noah); „Andere Gewerke“ nur im Fuß (Noah, 05.12.2026: „braucht nicht oben in der menüzeile sein“)
+NAV = [('/auftraege/', IK['bath'], 'Aufträge gewinnen'), ('/monteure/', IK['users'], 'Mitarbeiter einstellen'), ('/ueber-uns/', IK['handshake'], 'Über uns'), ('/karriere/', IK['rocket'], 'Jobs')]   # „Jobs“ statt „Karriere“ (Noah, 13.12.2026)   # Karriere oben im Menü (Noah, 05.12.2026: „jobs seite kommt oben in den reiter mit rein“)   # 05.12.2026 nach JM Vision (Noah: „Aufträge gewinnen · Mitarbeiter einstellen - wollen wir eigentlich genauso machen“); Websites nur noch im Fuß, Branchenpartner statt Webdesigner (David-Call 03.12.)   # Websites im Menü seit 14.11.2026 (Noah); „Andere Gewerke“ nur im Fuß (Noah, 05.12.2026: „braucht nicht oben in der menüzeile sein“)
 
 # Logo-Intro nur auf der Startseite: auf Unterseiten verdeckte es beim Erstbesuch den Inhalt ~2,2 s (LCP mobil 2,8–3,0 s, 27.09.2026)
 INTRO = '<div id="intro" aria-hidden="true"><img src="/assets/logo-hm-quer-weiss.svg" alt="" width="340" height="91"><span class="strich"><i></i></span></div>'
@@ -179,7 +179,7 @@ def fuss():
       <div><h4>Handwerks&shy;Manufaktur</h4><ul>
         <li><a href="{u('/ueber-uns/')}">{ic('handshake')}Über uns</a></li>
         <li><a href="{u('/wissen/')}">{ic('docs')}Wissen &amp; Ratgeber</a></li>
-        <li><a href="{u('/karriere/')}">{ic('rocket')}Karriere</a></li>
+        <li><a href="{u('/karriere/')}">{ic('rocket')}Jobs</a></li>
         <li><a class="fuss-vorschau" href="https://gewerke.handwerksmanufaktur.digital/">{ic('hardhat')}Anderes Gewerk?</a></li>
       </ul></div>
       <div><h4>Kontakt</h4><ul>

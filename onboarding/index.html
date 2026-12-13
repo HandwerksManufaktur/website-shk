@@ -254,11 +254,14 @@ body{-webkit-font-smoothing:antialiased}
   <svg class="upload-signet" viewBox="0 0 83 91" aria-hidden="true"><path d="M0,39.667 L22,25 L22,91 L0,91 Z"/><path d="M34,14.667 L56,0 L56,91 L34,91 L34,64.67 L27,68 L27,53.667 L34,49 Z"/><path d="M61,14.667 L83,0 L83,91 L61,91 Z"/></svg>
   <div style="font-family:var(--font-head);font-size:32px;font-weight:800;color:var(--text);margin-bottom:8px;letter-spacing:-0.5px" id="shkUploadTitle">Wir richten alles ein</div>
   <div style="font-size:14px;color:var(--muted);margin-bottom:32px;line-height:1.5" id="shkUploadStatus">Eure Google-Drive-Ordner werden angelegt…</div>
+  <p id="shkBildschirm" style="display:none;font-size:14px;color:var(--muted);line-height:1.55;max-width:400px;margin:0 auto 18px">📱 Bitte den Bildschirm anlassen, bis alles oben ist. Bricht es doch ab: Seite einfach wieder öffnen, es geht von selbst weiter. Die Fotos müsst ihr nicht neu auswählen.</p>
   <div style="width:min(400px,80vw);background:var(--line);border-radius:100px;height:8px;overflow:hidden;margin-bottom:10px">
     <div id="shkProgressBar" style="height:100%;background:var(--regler);width:0%;border-radius:100px;transition:width 0.4s ease"></div>
   </div>
   <div style="font-size:13px;color:var(--accent);font-weight:600;margin-bottom:6px" id="shkProgressPct">Starte…</div>
   <div style="font-size:13px;color:var(--muted)">Bitte Seite nicht schließen</div>
+  <div id="shkListe" style="width:min(400px,86vw);max-height:30vh;overflow:auto;margin-top:16px;text-align:left"></div>
+  <button type="button" id="shkNochmal" style="display:none;margin-top:16px" class="btn-next" onclick="shkFortsetzen(true)">Fehlende Dateien nochmal senden</button>
 </div>
 
 <!-- SUCCESS -->
@@ -479,7 +482,7 @@ body{-webkit-font-smoothing:antialiased}
       </div>
       <div class="card-body">
         <div class="hinweis-box" style="margin-bottom:18px">
-          <strong>Kurz zu den Fotos:</strong> Wenn ihr schon welche zur Hand habt — Team, Baustellen, Arbeitsalltag — ladet sie gerne direkt mit hoch. Die müssen nicht perfekt sein, authentisch reicht völlig. Was jetzt noch fehlt, könnt ihr später einfach in der Google Drive nachreichen, und beim Drehtermin machen wir ohnehin neues Material. Für den Start reichen die Textfelder und euer Logo — schickt das Formular am Ende einfach ab.
+          <strong>Kurz zu den Fotos:</strong> Wenn ihr schon welche zur Hand habt — Team, Baustellen, Arbeitsalltag — ladet sie gerne direkt mit hoch. Die müssen nicht perfekt sein, authentisch reicht völlig. Was jetzt noch fehlt, könnt ihr später über euren persönlichen Link nachreichen (kommt nach dem Absenden), eure Auswahl bleibt dabei gespeichert, und beim Drehtermin machen wir ohnehin neues Material. Für den Start reichen die Textfelder und euer Logo — schickt das Formular am Ende einfach ab.
         </div>
         <div class="fg">
           <div class="field">
@@ -577,6 +580,7 @@ body{-webkit-font-smoothing:antialiased}
   <button class="btn-next" id="btnNext" onclick="goNext()">Weiter →</button>
 </div>
 
+<script src="hochladen-kern.js?v=20261213"></script>
 <script>
 // === CONFIG ===
 const STEP_MESSAGES = {
@@ -717,6 +721,11 @@ function loadDraft() {
     const s = localStorage.getItem(SAVE_KEY);
     if (!s) return;
     const data = JSON.parse(s);
+    // Weitere Leistungs-Zeilen (mit Fotos) wiederherstellen, bevor die Werte gesetzt werden
+    Object.keys(data).forEach(function(id) {
+      const m = id.match(/^shkLname-(\d+)$/);
+      if (m && data[id]) { let guard = 0; while (!document.getElementById(id) && guard++ < 30) addLeistungSHK(); }
+    });
     // Gebuchte Leistungen zuerst: schalten die zugehörigen Formular-Abschnitte frei
     if (data.__services) {
       Object.entries(data.__services).forEach(function([id, on]) {
@@ -806,13 +815,90 @@ function addVorteil() {
 window.shkFileStore2 = {}; var shkFileStore2 = window.shkFileStore2;
 let shkLeistungCount2 = 0;
 
+// 13.12.2026 (Arturi): Auswahl liegt sofort im Gerätespeicher (hochladen-kern.js) — Neuladen/Standby/Rausfliegen
+// kostet keine Fotos mehr; nach dem Absenden geht der Upload direkt zu Google und macht nach Abbrüchen weiter.
+const SHK_API = 'https://handwerksmanufaktur-onboarding.handwerksmanufaktur.workers.dev';
+const SHK_ORDNER_KEY = 'hwm_shk_ordner_v1';
+const SHKH = new HWMHoch({ db: 'hwm-ob-shk', parallel: 3,
+  start: function(m) { return fetch(SHK_API + '/start-upload', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fileName: m.name, mimeType: m.mime, folderId: m.ziel, totalSize: m.size }) }).then(function(r) { return r.json(); }).then(function(j) { if (!j.sessionUrl) throw { weich: true, grund: j.error || 'Sitzung' }; return j.sessionUrl; }); },
+  stand: function(m) { return fetch(SHK_API + '/upload-stand', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sessionUrl: m.url, totalSize: m.size }) }).then(function(r) { return r.ok ? r.json() : fetch('https://hwm-hochladen.handwerksmanufaktur.workers.dev/api/stand-offen', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ upload: m.url, size: m.size }) }).then(function(r2) { return r2.ok ? r2.json() : {}; }); }); },
+  // Umweg über den Worker, falls Google den Direkt-Upload abweist (Sicherheitsnetz)
+  proxy: function(m, start, ende) {
+    const fd = new FormData();
+    fd.append('chunk', m.datei.slice(start, ende), m.name); fd.append('sessionUrl', m.url);
+    fd.append('byteStart', start); fd.append('byteEnd', ende - 1); fd.append('totalSize', m.size);
+    return fetch(SHK_API + '/upload-chunk', { method: 'POST', body: fd }).then(function(r) {
+      if (!r.ok) return { status: 503 };
+      return r.json().then(function(j) { return { status: j.done ? 200 : 308 }; });
+    });
+  },
+  onAenderung: function(st) {
+    if (st.speicherFehler && !document.getElementById('shkSpeicherWarn')) {
+      const w = document.createElement('div'); w.id = 'shkSpeicherWarn'; w.className = 'hinweis-box'; w.style.margin = '0 auto 16px'; w.textContent = HWMHoch.speicherHinweis;
+      const z = document.getElementById('wizardWrap'); if (z) z.insertBefore(w, z.firstChild);
+    }
+    const ov = document.getElementById('shkUploadOverlay'); if (!ov || !ov.classList.contains('show') || !window._shkLaedt) return;
+    HWMHoch.liste(document.getElementById('shkListe'), SHKH, function(m) { return !!m.ziel; });
+    const bar = document.getElementById('shkProgressBar'), pct = document.getElementById('shkProgressPct'), status = document.getElementById('shkUploadStatus');
+    if (bar) bar.style.width = st.prozent + '%'; if (pct) pct.textContent = st.prozent + '%'; if (status) status.textContent = HWMHoch.zeile(st);
+  } });
+function shkLeistungsName(key) {
+  const it = [...document.querySelectorAll('#leistungenSHK .leistung-item')].find(function(x) { return x.dataset.uploadKey === key; });
+  const n = it && it.querySelector('input[type=text]');
+  return n ? (n.value || '').trim() : '';
+}
+function shkChip(key, m) {
+  const p = document.getElementById(key === 'logo' ? 'shkLogoPreview' : 'preview-' + key);
+  if (!p) return;
+  const c = document.createElement('div'); c.className = 'preview-chip';
+  c.textContent = m.name.slice(0, 22);
+  const x = document.createElement('span'); x.textContent = ' ×'; x.style.cssText = 'cursor:pointer;color:var(--muted);margin-left:4px';
+  x.onclick = function() { const a = shkFileStore2[key] || []; const i = a.indexOf(m); if (i > -1) a.splice(i, 1); SHKH.entfernen(m); c.remove(); };
+  c.appendChild(x); p.appendChild(c);
+}
 function shkFile(files, key) {
-  // Ordner-Einträge & leere Dateien rausfiltern (0-Byte-Uploads lassen Drive mit 400 scheitern)
+  // Ordner-Einträge & leere Dateien rausfiltern (0-Byte-Uploads lassen Drive mit 400 scheitern); doppelte kommen nicht rein
   const clean = [...files].filter(function(f) { return f.size > 0; });
+  const neu = SHKH.hinzu(clean, key, { leistung: shkLeistungsName(key) });
   if (!shkFileStore2[key]) shkFileStore2[key] = [];
-  shkFileStore2[key].push(...clean);
-  const p = document.getElementById('preview-' + key);
-  if (p) { clean.forEach(function(f) { const c = document.createElement('div'); c.className = 'preview-chip'; c.textContent = f.name.slice(0, 22); p.appendChild(c); }); }
+  shkFileStore2[key].push(...neu);
+  neu.forEach(function(m) { shkChip(key, m); });
+}
+function shkLeistungFuer(m) {
+  const items = [...document.querySelectorAll('#leistungenSHK .leistung-item')];
+  const want = ((m.info && m.info.leistung) || '').trim().toLowerCase();
+  const nameVon = function(x) { const n = x.querySelector('input[type=text]'); return n ? n.value.trim() : ''; };
+  let it = want && items.find(function(x) { return nameVon(x).toLowerCase() === want; });
+  if (!it && !want) it = items.find(function(x) { return x.dataset.uploadKey === m.gruppe; });
+  if (!it) it = items.find(function(x) { return !nameVon(x) && !(shkFileStore2[x.dataset.uploadKey] || []).length; });
+  if (!it) { addLeistungSHK(); const all = document.querySelectorAll('#leistungenSHK .leistung-item'); it = all[all.length - 1]; }
+  const n = it && it.querySelector('input[type=text]'); if (n && want && !n.value.trim()) { n.value = m.info.leistung; saveDraft(); }
+  return it;
+}
+let shkGeladen = null;
+function shkWiederherstellen() {
+  if (shkGeladen) return shkGeladen;
+  shkGeladen = SHKH.bereit().then(function(alle) {
+    alle.forEach(function(m) {
+      if (m.status === 'fertig') return;
+      let key = m.gruppe;
+      if (/^leistung_/.test(key)) {
+        const it = shkLeistungFuer(m);
+        if (it) { key = it.dataset.uploadKey; if (key !== m.gruppe) SHKH.setze(m, { gruppe: key, k: key + m.k.slice(m.k.indexOf('|')) }); }
+      }
+      if (!shkFileStore2[key]) shkFileStore2[key] = [];
+      if (Object.values(shkFileStore2).some(function(a) { return a && a.indexOf(m) > -1; })) return;   // vor dem Laden schon gewählt
+      shkFileStore2[key].push(m); shkChip(key, m);
+    });
+    if (SHKH.verloren.length) {
+      const box = document.createElement('div'); box.className = 'hinweis-box'; box.style.marginBottom = '18px';
+      box.textContent = (SHKH.verloren.length === 1 ? 'Eine Datei war' : SHKH.verloren.length + ' Dateien waren') + ' beim Schließen noch nicht gesichert. Bitte nur diese nochmal auswählen: ' + SHKH.verloren.slice(0, 6).map(function(x) { return x.name; }).join(', ') + (SHKH.verloren.length > 6 ? ' …' : '');
+      const ziel = document.querySelector('#step-assets .card-body') || document.querySelector('.card-body');
+      if (ziel) ziel.insertBefore(box, ziel.firstChild);
+    }
+    shkFortsetzen();
+  });
+  return shkGeladen;
 }
 // Rekursiv Dateien aus gedroppten Ordnern einsammeln (webkitGetAsEntry)
 function shkWalkEntry(entry) {
@@ -849,10 +935,10 @@ function shkCollectDrop(e, cb) {
 function shkDrop(e, key) { e.preventDefault(); shkCollectDrop(e, function(files) { shkFile(files, key); }); }
 
 function shkLogoFile(files) {
-  if (!window.shkFileStore2) window.shkFileStore2 = {};
-  window.shkFileStore2['logo'] = [...files];
-  const p = document.getElementById('shkLogoPreview');
-  if (p) { p.innerHTML = ''; [...files].forEach(function(f) { const c = document.createElement('div'); c.className = 'preview-chip'; c.textContent = f.name.slice(0, 25); p.appendChild(c); }); }
+  (shkFileStore2['logo'] || []).forEach(function(m) { SHKH.entfernen(m); });
+  shkFileStore2['logo'] = [];
+  const p = document.getElementById('shkLogoPreview'); if (p) p.innerHTML = '';
+  shkFile(files, 'logo');
 }
 function handleLogoDrop2(e) { e.preventDefault(); shkCollectDrop(e, shkLogoFile); }
 
@@ -864,8 +950,9 @@ function addLeistungSHK() {
   if (!c) return;
   var div = document.createElement('div');
   div.className = 'leistung-item';
+  div.dataset.uploadKey = key;
   div.innerHTML = '<div style="font-size:13px;font-weight:600;color:var(--muted);margin-bottom:8px">Leistung #' + id + '</div>' +
-    '<input type="text" placeholder="Leistungsname z.B. Badsanierung" style="width:100%;background:#fff;border:1.5px solid var(--border);border-radius:8px;color:var(--text);font-family:var(--font-body);font-size:14px;padding:10px 13px;outline:none;margin-bottom:10px;box-sizing:border-box">' +
+    '<input type="text" id="shkLname-' + id + '" placeholder="Leistungsname z.B. Badsanierung" style="width:100%;background:#fff;border:1.5px solid var(--border);border-radius:8px;color:var(--text);font-family:var(--font-body);font-size:14px;padding:10px 13px;outline:none;margin-bottom:10px;box-sizing:border-box">' +
     '<div style="font-size:13px;font-weight:600;color:var(--label);margin-bottom:7px">Fotos zu dieser Leistung</div>' +
     '<div class="upload-zone" id="uz-' + key + '" ondragover="event.preventDefault()">' +
     '<input type="file" accept="image/*,.heic,.heif" multiple id="fi-' + key + '">' +
@@ -1118,6 +1205,86 @@ function collectMissing(leistungen) {
 let shkCreatedFolders = null;
 let shkUploadErrors = [];
 
+// Jeder Datei ihren Drive-Ordner geben. Läuft beim Absenden UND beim Fortsetzen, damit ein Abbruch genau zwischen
+// „Ordner angelegt“ und „Ziele vergeben“ keine Datei ohne Ziel zurücklässt.
+function shkZieleSetzen(info) {
+  const f = info.folderIds || {};
+  const items = [...document.querySelectorAll('#leistungenSHK .leistung-item')];
+  const ziel = { logo: [f.sonstiges, 'Logo'], inhaber: [f.inhaberfoto, 'Inhaberfoto'], team: [f.teamfotos, 'Teamfotos'], einwilligungen: [f.sonstiges, 'Einwilligungen'] };
+  items.forEach(function(it, i) { const n = it.querySelector('input[type=text]'); ziel[it.dataset.uploadKey] = [f['leistung_' + i] || f.sonstiges, (n && n.value.trim()) || 'Leistung']; });
+  return Promise.all(SHKH.alles().filter(function(m) { return m.status !== 'fertig' && !m.ziel; }).map(function(m) {
+    const z = ziel[m.gruppe] || [f.sonstiges, (m.info && m.info.leistung) || 'Sonstiges'];
+    return SHKH.setze(m, { ziel: z[0], zielName: m.zielName || z[1] });
+  }));
+}
+async function shkHochladen(info) {
+  const overlay = document.getElementById('shkUploadOverlay');
+  const bar = document.getElementById('shkProgressBar'), pct = document.getElementById('shkProgressPct'), status = document.getElementById('shkUploadStatus');
+  overlay.classList.add('show');
+  document.getElementById('wizardWrap').style.display = 'none';
+  document.querySelector('.wizard-nav').style.display = 'none';
+  bar.style.transition = 'width 0.4s ease'; bar.style.width = '0%';
+  if (pct) pct.textContent = '0%';
+  if (status) status.textContent = 'Dateien werden hochgeladen…';
+  document.getElementById('shkBildschirm').style.display = SHKH.offen().length ? 'block' : 'none';
+  window._shkLaedt = true;
+  document.getElementById('shkNochmal').style.display = 'none';
+  await shkZieleSetzen(info);
+  const erg = await SHKH.los(function(m) { return !!m.ziel; });
+  window._shkLaedt = false;
+  shkUploadErrors = erg.fehler.map(function(m) { return m.name; }).concat(SHKH.verloren.map(function(x) { return x.name; }));
+  const je = {};
+  erg.fertig.forEach(function(m) { const n = m.zielName || 'Sonstiges'; je[n] = (je[n] || 0) + 1; });
+  if (erg.fertig.length || erg.fehler.length) {
+    fetch(SHK_API + '/upload-fertig', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
+      body: JSON.stringify({ firmaName: info.firmaName, je: je, fehler: shkUploadErrors, drive: info.driveLink }) }).catch(function() {});
+  }
+  if (erg.fehler.length) {
+    // Daten sind angekommen, nur einzelne Dateien nicht: Die bleiben im Gerätespeicher, ein Tipp schickt sie nochmal.
+    if (status) status.textContent = erg.fehler.length + ' Datei(en) gingen noch nicht durch. Einfach nochmal senden, nichts neu auswählen.';
+    HWMHoch.liste(document.getElementById('shkListe'), SHKH, function(m) { return !!m.ziel; });
+    document.getElementById('shkNochmal').style.display = 'inline-block';
+    document.getElementById('shkBildschirm').style.display = 'none';
+    return;
+  }
+  bar.style.width = '100%';
+  if (pct) pct.textContent = '100%';
+  if (status) status.textContent = 'Alles fertig!';
+  document.getElementById('shkBildschirm').style.display = 'none';
+  const titleEl = document.getElementById('shkUploadTitle');
+  if (titleEl) titleEl.textContent = 'Fertig! 🎉';
+  setTimeout(function() {
+    overlay.classList.remove('show');
+    clearDraft();
+    SHKH.leeren();
+    try { localStorage.removeItem(SHK_ORDNER_KEY); localStorage.removeItem('hwm_shk_abgabe_v1'); } catch (e) {}
+    const ok = document.getElementById('successScreen');
+    if (shkUploadErrors.length) {
+      const note = document.createElement('p');
+      note.style.cssText = 'color:var(--muted);font-size:14px;line-height:1.7;max-width:440px;margin:14px auto 0';
+      note.textContent = 'Hinweis: ' + shkUploadErrors.length + ' Datei(en) konnten nicht hochgeladen werden (' + shkUploadErrors.slice(0, 3).join(', ') + (shkUploadErrors.length > 3 ? ', …' : '') + '). Eure Daten sind angekommen, diese Dateien einfach über den Link unten nachreichen.';
+      ok.appendChild(note);
+    }
+    if (info.nachreichen) {
+      const p = document.createElement('p');
+      p.style.cssText = 'color:var(--muted);font-size:15px;line-height:1.6;max-width:440px;margin:18px auto 0';
+      p.innerHTML = '<b>Später noch Fotos gefunden?</b> Einfach hier nachreichen, ohne Anmeldung: <a target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;word-break:break-all"></a>';
+      const a = p.querySelector('a'); a.href = info.nachreichen; a.textContent = info.nachreichen.replace('https://', '');
+      ok.appendChild(p);
+    }
+    ok.classList.add('visible');
+  }, 800);
+}
+// Beim Öffnen: schon abgesendet, aber der Upload ist abgebrochen (Standby, Akku, Rausgeflogen)? Dann sofort weiter.
+function shkFortsetzen(nochmal) {
+  let info = null; try { info = JSON.parse(localStorage.getItem(SHK_ORDNER_KEY) || 'null'); } catch (e) {}
+  if (!info || !info.folderIds) return;
+  if (window._shkLaedt && !nochmal) return;
+  shkCreatedFolders = info.folderIds;
+  const w = document.getElementById('uxWillkommen'); if (w) w.classList.remove('offen');
+  shkHochladen(info);
+}
+
 async function submitForm() {
   var _fn = document.getElementById('firmaName');
   if (!_fn || !_fn.value.trim()) { var _ci = stepSeq.indexOf('step-company'); if (_ci >= 0) { currentIdx = _ci; showStep(_ci); } setTimeout(function(){ if (_fn) { _fn.focus(); _fn.classList.add('feld-fehlt'); } }, 350); alert('Bitte tragt noch euren Firmennamen ein — ohne ihn können wir den Drive-Ordner nicht anlegen.'); return; }
@@ -1149,68 +1316,23 @@ async function submitForm() {
   var _dotN = 0;
   var _dotTimer = setInterval(function() { _dotN = (_dotN + 1) % 4; if (status) status.textContent = _dotBase + '.'.repeat(_dotN || 1); }, 600);
   try {
-    const API = 'https://handwerksmanufaktur-onboarding.handwerksmanufaktur.workers.dev';
-    if (!shkCreatedFolders) {
-      const r = await fetch(API + '/create-folders', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ firmaName, leistungen, serviceType: 'shk', serviceTypes, formData: collectFormData(), missing: collectMissing(leistungen), clientV: 6 }) });
+    const API = SHK_API;
+    await shkWiederherstellen();
+    let info = null; try { info = JSON.parse(localStorage.getItem(SHK_ORDNER_KEY) || 'null'); } catch (e) {}
+    if (!shkCreatedFolders && !(info && info.folderIds)) {
+      // Eine feste Abgabe-ID: geht die Antwort unterwegs verloren und es wird nochmal gesendet, legt der Server nichts doppelt an.
+      let abgabeId = null; try { abgabeId = localStorage.getItem('hwm_shk_abgabe_v1'); if (!abgabeId) { abgabeId = Date.now().toString(36) + Math.random().toString(36).slice(2, 12); localStorage.setItem('hwm_shk_abgabe_v1', abgabeId); } } catch (e) {}
+      const r = await fetch(API + '/create-folders', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ firmaName, leistungen, serviceType: 'shk', serviceTypes, formData: collectFormData(), missing: collectMissing(leistungen), clientV: 7, abgabeId: abgabeId }) });
       const created = await r.json();
       if (created.error) throw new Error(created.error);
-      shkCreatedFolders = created.folderIds;
+      info = { firmaName: firmaName, folderIds: created.folderIds, driveLink: created.driveLink, nachreichen: created.nachreichen || null, t: Date.now() };
+      // Ab hier steht das Onboarding: Ordner merken, ein zweites Absenden/Neuladen legt NIE einen zweiten Satz an.
+      try { localStorage.setItem(SHK_ORDNER_KEY, JSON.stringify(info)); } catch (e) {}
     }
-    const folderIds = shkCreatedFolders;
-    // Folder fertig – echten Fortschritt starten
+    info = info || { firmaName: firmaName, folderIds: shkCreatedFolders };
+    shkCreatedFolders = info.folderIds;
     clearInterval(_dotTimer);
-    bar.style.transition = 'width 0.4s ease';
-    bar.style.width = '0%';
-    if (status) status.textContent = 'Dateien werden hochgeladen…';
-    if (pct) pct.textContent = '0%';
-    function updateProg(add) { _done += add; const p = Math.round(_done / (_tot || 1) * 100); if (bar) bar.style.width = p + '%'; if (pct) pct.textContent = p + '%'; }
-    async function uploadFiles(files, folderId) {
-      if (!folderId || !files || !files.length) return;
-      const CHUNK = 5 * 1024 * 1024;
-      for (let i = 0; i < files.length; i++) {
-        const file = files[i];
-        if (status) status.textContent = (i + 1) + '/' + files.length + ' – ' + file.name.slice(0, 25) + '…';
-        try {
-          const sr = await fetch(API + '/start-upload', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fileName: file.name, mimeType: file.type || 'application/octet-stream', folderId, totalSize: file.size }) });
-          const { sessionUrl, error } = await sr.json();
-          if (error || !sessionUrl) throw new Error(error || 'Keine Upload-Session');
-          const chunks = Math.ceil(file.size / CHUNK) || 1;
-          for (let c = 0; c < chunks; c++) {
-            const start = c * CHUNK, end = Math.min(start + CHUNK, file.size);
-            const fd = new FormData(); fd.append('chunk', file.slice(start, end), file.name); fd.append('sessionUrl', sessionUrl); fd.append('byteStart', start); fd.append('byteEnd', end - 1); fd.append('totalSize', file.size);
-            const cr = await fetch(API + '/upload-chunk', { method: 'POST', body: fd });
-            if (!cr.ok) throw new Error('Chunk-Upload fehlgeschlagen');
-            updateProg(end - start);
-          }
-        } catch (e) {
-          console.error('Upload failed:', file.name, e);
-          shkUploadErrors.push(file.name);
-          updateProg(file.size);
-        }
-      }
-    }
-    const fs2 = window.shkFileStore2 || {};
-    if (fs2['logo'] && fs2['logo'].length && folderIds && folderIds.sonstiges) { if (status) status.textContent = 'Logo wird hochgeladen…'; await uploadFiles(fs2['logo'], folderIds.sonstiges); }
-    if (fs2['inhaber'] && fs2['inhaber'].length && folderIds && folderIds.inhaberfoto) { if (status) status.textContent = 'Inhaberfotos…'; await uploadFiles(fs2['inhaber'], folderIds.inhaberfoto); }
-    if (fs2['team'] && fs2['team'].length && folderIds && folderIds.teamfotos) { if (status) status.textContent = 'Teamfotos…'; await uploadFiles(fs2['team'], folderIds.teamfotos); }
-    if (fs2['einwilligungen'] && fs2['einwilligungen'].length && folderIds && folderIds.sonstiges) { if (status) status.textContent = 'Einwilligungen…'; await uploadFiles(fs2['einwilligungen'], folderIds.sonstiges); }
-    for (let i = 0; i < leistungen.length; i++) { const key = 'leistung_' + (i + 1); if (fs2[key] && fs2[key].length && folderIds && folderIds['leistung_' + i]) { if (status) status.textContent = leistungen[i] + '…'; await uploadFiles(fs2[key], folderIds['leistung_' + i]); } }
-    bar.style.width = '100%';
-    if (pct) pct.textContent = '100%';
-    if (status) status.textContent = 'Alles fertig!';
-    const titleEl = document.getElementById('shkUploadTitle');
-    if (titleEl) titleEl.textContent = 'Fertig! 🎉';
-    setTimeout(function() {
-      overlay.classList.remove('show');
-      clearDraft();
-      if (shkUploadErrors.length) {
-        const note = document.createElement('p');
-        note.style.cssText = 'color:var(--muted);font-size:13px;line-height:1.7;max-width:440px;margin-top:14px';
-        note.textContent = 'Hinweis: ' + shkUploadErrors.length + ' Datei(en) konnten nicht hochgeladen werden (' + shkUploadErrors.slice(0, 3).join(', ') + (shkUploadErrors.length > 3 ? ', …' : '') + '). Kein Problem — eure Daten sind angekommen, die Fotos könnt ihr einfach später in der Google Drive nachreichen.';
-        document.getElementById('successScreen').appendChild(note);
-      }
-      document.getElementById('successScreen').classList.add('visible');
-    }, 800);
+    await shkHochladen(info);
   } catch (err) {
     clearInterval(_dotTimer);
     bar.style.transition = 'width 0.4s ease';
@@ -1218,7 +1340,7 @@ async function submitForm() {
     overlay.classList.remove('show');
     document.getElementById('wizardWrap').style.display = 'block';
     document.querySelector('.wizard-nav').style.display = 'flex';
-    alert(err && err.message && err.message.length > 20 ? err.message : 'Es gab ein technisches Problem beim Übertragen. Bitte einfach nochmal auf Absenden klicken — bereits übertragene Daten bleiben erhalten.');
+    alert(err && err.message && err.message.length > 20 ? err.message : 'Es gab ein technisches Problem beim Übertragen. Bitte einfach nochmal auf Absenden klicken — eure Angaben und Fotos bleiben erhalten.');
   }
 }
 
@@ -1228,6 +1350,7 @@ window.addEventListener('load', function() {
   renderDots();
   showStep(0);
   loadDraft();
+  setTimeout(shkWiederherstellen, 700);
 });
 
 window.__lebt = true;

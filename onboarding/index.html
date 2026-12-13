@@ -819,7 +819,23 @@ let shkLeistungCount2 = 0;
 // kostet keine Fotos mehr; nach dem Absenden geht der Upload direkt zu Google und macht nach Abbrüchen weiter.
 const SHK_API = 'https://handwerksmanufaktur-onboarding.handwerksmanufaktur.workers.dev';
 const SHK_ORDNER_KEY = 'hwm_shk_ordner_v1';
+// 14.12.2026: Fotos laden schon während des Ausfüllens hoch (Zwischenablage je Abgabe), beim Absenden verschiebt der
+// Worker sie in ihre Ordner. Absenden ist dann fast sofort fertig.
+function shkAbgabeId() {
+  let id = null; try { id = localStorage.getItem('hwm_shk_abgabe_v1'); if (!id) { id = Date.now().toString(36) + Math.random().toString(36).slice(2, 12); localStorage.setItem('hwm_shk_abgabe_v1', id); } } catch (e) {}
+  return id;
+}
 const SHKH = new HWMHoch({ db: 'hwm-ob-shk', parallel: 3,
+  vorab: { eingang: function() {
+    try { if (localStorage.getItem(SHK_ORDNER_KEY)) return Promise.resolve(null); } catch (e) {}
+    const id = shkAbgabeId(); if (!id) return Promise.resolve(null);
+    return fetch(SHK_API + '/eingang', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ abgabeId: id, serviceType: 'shk', firmaName: (document.getElementById('firmaName') || {}).value || '' }) })
+      .then(function(r) { return r.ok ? r.json() : {}; }).then(function(j) { return j.folderId || null; });
+  } },
+  verschieben: function(liste) {
+    return fetch(SHK_API + '/verschieben', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ dateien: liste }) })
+      .then(function(r) { if (!r.ok) throw new Error('verschieben ' + r.status); return r.json(); });
+  },
   start: function(m) { return fetch(SHK_API + '/start-upload', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fileName: m.name, mimeType: m.mime, folderId: m.ziel, totalSize: m.size }) }).then(function(r) { return r.json(); }).then(function(j) { if (!j.sessionUrl) throw { weich: true, grund: j.error || 'Sitzung' }; return j.sessionUrl; }); },
   stand: function(m) { return fetch(SHK_API + '/upload-stand', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sessionUrl: m.url, totalSize: m.size }) }).then(function(r) { return r.ok ? r.json() : fetch('https://hwm-hochladen.handwerksmanufaktur.workers.dev/api/stand-offen', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ upload: m.url, size: m.size }) }).then(function(r2) { return r2.ok ? r2.json() : {}; }); }); },
   // Umweg über den Worker, falls Google den Direkt-Upload abweist (Sicherheitsnetz)
@@ -829,10 +845,13 @@ const SHKH = new HWMHoch({ db: 'hwm-ob-shk', parallel: 3,
     fd.append('byteStart', start); fd.append('byteEnd', ende - 1); fd.append('totalSize', m.size);
     return fetch(SHK_API + '/upload-chunk', { method: 'POST', body: fd }).then(function(r) {
       if (!r.ok) return { status: 503 };
-      return r.json().then(function(j) { return { status: j.done ? 200 : 308 }; });
+      return r.json().then(function(j) { return { status: j.done ? 200 : 308, id: j.id || null }; });
     });
   },
   onAenderung: function(st) {
+    SHKH.alles().forEach(shkChipStand);
+    const ov0 = document.getElementById('shkUploadOverlay');
+    HWMHoch.pille(SHKH, st, !!(ov0 && ov0.classList.contains('show')));
     if (st.speicherFehler && !document.getElementById('shkSpeicherWarn')) {
       const w = document.createElement('div'); w.id = 'shkSpeicherWarn'; w.className = 'hinweis-box'; w.style.margin = '0 auto 16px'; w.textContent = HWMHoch.speicherHinweis;
       const z = document.getElementById('wizardWrap'); if (z) z.insertBefore(w, z.firstChild);
@@ -852,9 +871,18 @@ function shkChip(key, m) {
   if (!p) return;
   const c = document.createElement('div'); c.className = 'preview-chip';
   c.textContent = m.name.slice(0, 22);
+  const st = document.createElement('span'); st.className = 'chip-stand'; st.style.cssText = 'font-size:13px;color:var(--muted);margin-left:6px'; c.appendChild(st);
+  shkChips[m.id] = c;
   const x = document.createElement('span'); x.textContent = ' ×'; x.style.cssText = 'cursor:pointer;color:var(--muted);margin-left:4px';
   x.onclick = function() { const a = shkFileStore2[key] || []; const i = a.indexOf(m); if (i > -1) a.splice(i, 1); SHKH.entfernen(m); c.remove(); };
   c.appendChild(x); p.appendChild(c);
+}
+const shkChips = {};
+function shkChipStand(m) {
+  const c = shkChips[m.id]; if (!c) return;
+  const el = c.querySelector('.chip-stand'); if (!el) return;
+  const t = m.status === 'fertig' ? '✓ oben' : m.status === 'laeuft' && m.ziel ? Math.min(99, Math.floor(((m.pos || 0) + (m._live || 0)) / (m.size || 1) * 100)) + ' %' : '';
+  if (el.textContent !== t) { el.textContent = t; el.style.color = m.status === 'fertig' ? '#1f8a4c' : 'var(--muted)'; }
 }
 function shkFile(files, key) {
   // Ordner-Einträge & leere Dateien rausfiltern (0-Byte-Uploads lassen Drive mit 400 scheitern); doppelte kommen nicht rein
@@ -880,7 +908,7 @@ function shkWiederherstellen() {
   if (shkGeladen) return shkGeladen;
   shkGeladen = SHKH.bereit().then(function(alle) {
     alle.forEach(function(m) {
-      if (m.status === 'fertig') return;
+      if (m.status === 'fertig' && !m.zwischen) return;          // in der Zwischenablage oben, aber noch nicht abgesendet: zeigen
       let key = m.gruppe;
       if (/^leistung_/.test(key)) {
         const it = shkLeistungFuer(m);
@@ -1212,10 +1240,10 @@ function shkZieleSetzen(info) {
   const items = [...document.querySelectorAll('#leistungenSHK .leistung-item')];
   const ziel = { logo: [f.sonstiges, 'Logo'], inhaber: [f.inhaberfoto, 'Inhaberfoto'], team: [f.teamfotos, 'Teamfotos'], einwilligungen: [f.sonstiges, 'Einwilligungen'] };
   items.forEach(function(it, i) { const n = it.querySelector('input[type=text]'); ziel[it.dataset.uploadKey] = [f['leistung_' + i] || f.sonstiges, (n && n.value.trim()) || 'Leistung']; });
-  return Promise.all(SHKH.alles().filter(function(m) { return m.status !== 'fertig' && !m.ziel; }).map(function(m) {
+  return SHKH.endziele(function(m) {
     const z = ziel[m.gruppe] || [f.sonstiges, (m.info && m.info.leistung) || 'Sonstiges'];
-    return SHKH.setze(m, { ziel: z[0], zielName: m.zielName || z[1] });
-  }));
+    return { ziel: z[0], name: z[1] };
+  });
 }
 async function shkHochladen(info) {
   const overlay = document.getElementById('shkUploadOverlay');
@@ -1233,15 +1261,17 @@ async function shkHochladen(info) {
   const erg = await SHKH.los(function(m) { return !!m.ziel; });
   window._shkLaedt = false;
   shkUploadErrors = erg.fehler.map(function(m) { return m.name; }).concat(SHKH.verloren.map(function(x) { return x.name; }));
+  const imEingang = (erg.nichtVerschoben || []).map(function(m) { return m.name + ' (Zwischenablage)'; });
   const je = {};
   erg.fertig.forEach(function(m) { const n = m.zielName || 'Sonstiges'; je[n] = (je[n] || 0) + 1; });
   if (erg.fertig.length || erg.fehler.length) {
     fetch(SHK_API + '/upload-fertig', { method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
-      body: JSON.stringify({ firmaName: info.firmaName, je: je, fehler: shkUploadErrors, drive: info.driveLink }) }).catch(function() {});
+      body: JSON.stringify({ firmaName: info.firmaName, je: je, fehler: shkUploadErrors.concat(imEingang), drive: info.driveLink }) }).catch(function() {});
   }
-  if (erg.fehler.length) {
+  // Auch eine Datei, die oben ist, aber noch nicht in ihrem Ordner liegt, ist offene Arbeit: nichts aufräumen, Knopf zeigt „nochmal“.
+  if (erg.fehler.length || imEingang.length) {
     // Daten sind angekommen, nur einzelne Dateien nicht: Die bleiben im Gerätespeicher, ein Tipp schickt sie nochmal.
-    if (status) status.textContent = erg.fehler.length + ' Datei(en) gingen noch nicht durch. Einfach nochmal senden, nichts neu auswählen.';
+    if (status) status.textContent = (erg.fehler.length + imEingang.length) + ' Datei(en) gingen noch nicht durch. Einfach nochmal senden, nichts neu auswählen.';
     HWMHoch.liste(document.getElementById('shkListe'), SHKH, function(m) { return !!m.ziel; });
     document.getElementById('shkNochmal').style.display = 'inline-block';
     document.getElementById('shkBildschirm').style.display = 'none';
@@ -1321,7 +1351,7 @@ async function submitForm() {
     let info = null; try { info = JSON.parse(localStorage.getItem(SHK_ORDNER_KEY) || 'null'); } catch (e) {}
     if (!shkCreatedFolders && !(info && info.folderIds)) {
       // Eine feste Abgabe-ID: geht die Antwort unterwegs verloren und es wird nochmal gesendet, legt der Server nichts doppelt an.
-      let abgabeId = null; try { abgabeId = localStorage.getItem('hwm_shk_abgabe_v1'); if (!abgabeId) { abgabeId = Date.now().toString(36) + Math.random().toString(36).slice(2, 12); localStorage.setItem('hwm_shk_abgabe_v1', abgabeId); } } catch (e) {}
+      const abgabeId = shkAbgabeId();
       const r = await fetch(API + '/create-folders', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ firmaName, leistungen, serviceType: 'shk', serviceTypes, formData: collectFormData(), missing: collectMissing(leistungen), clientV: 7, abgabeId: abgabeId }) });
       const created = await r.json();
       if (created.error) throw new Error(created.error);

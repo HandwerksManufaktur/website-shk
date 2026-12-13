@@ -25,7 +25,7 @@ STELLEN = [
                 "Du hältst jeden Anruf sauber im CRM fest",
                 "Du bleibst dran, auch wenn mal ein Nein kommt"],
      "knopf": "Jetzt bewerben", "href": FUNNEL, "extern": True},
-    {"id": "account", "bereich": "Kundenbetreuung", "titel": "Account Manager (m/w/d)", "kurz": "Account Manager", "fakten": ["Remote", "Vollzeit", "ab sofort"],
+    {"id": "account", "bereich": "Kundenbetreuung", "titel": "Account Manager (m/w/d)", "kurz": "Account Manager", "fakten": ["Remote", "Teilzeit, Vollzeit möglich", "ab sofort"],
      "satz": "Du betreust unsere SHK-Betriebe und ihre Anzeigen.",
      "punkte": ["Du setzt Kampagnen in Meta auf und regelst nach",
                 "Du bist der feste Ansprechpartner der Betriebe",
@@ -49,7 +49,7 @@ GRUENDE = [
     ("target", "Persönliches Sales-Coaching", "1:1-Feedback, enge Betreuung und Wissen aus fünfstelligen Coaching-Invests. So wirst du von Woche zu Woche besser am Telefon."),
     ("users", "Ein Team, das sich pusht", "Wir bauen ein Team aus Leuten, die Bock haben und sich gegenseitig pushen. Feedback gibt es direkt und ehrlich."),
     ("handshake", "Ein ehrliches Produkt", "Du bietest SHK-Betrieben etwas an, das ihnen wirklich Monteure und Aufträge bringt. Du stehst hinter dem, was du anbietest, und das merkt man dir im Gespräch an."),
-    ("globe", "Remote in Vollzeit", "In Vollzeit aus Deutschland oder einem anderen europäischen Land. Du brauchst einen ruhigen Arbeitsplatz und stabiles Internet."),
+    ("globe", "100 % remote", "Aus Deutschland oder einem anderen europäischen Land. Du brauchst einen ruhigen Arbeitsplatz und stabiles Internet."),
 ]
 
 ABLAUF = [
@@ -61,7 +61,7 @@ ABLAUF = [
 
 FRAGEN = [
     ("Brauche ich Erfahrung?", "Als Opener nicht, du wirst eingearbeitet. Im Account Management hilft Erfahrung mit Meta-Ads, im Backoffice Erfahrung im Büro."),
-    ("Geht auch Teilzeit?", "Im Backoffice ja. Vertrieb und Account Management besetzen wir in Vollzeit."),
+    ("Geht auch Teilzeit?", "Im Backoffice und im Account Management ja, ab 20 Stunden pro Woche. Den Vertrieb besetzen wir in Vollzeit."),
     ("Muss ich einen Lebenslauf schicken?", "Nein. Ein paar kurze Fragen reichen, den Rest klären wir im Gespräch."),
     ("Wird meine Bewerbung vertraulich behandelt?", "Ja. Wir nutzen deine Angaben nur für deine Bewerbung."),
     ("Kann ich mich initiativ bewerben?", "Ja. Wähl im Formular unten „Initiativ“ und schreib kurz, was du mitbringst."),
@@ -94,7 +94,7 @@ def seite_karriere(kopf, fuss, faq, ic, u, domain):
     wahl = ''.join(f'<option value="{s["titel"]}">{s["kurz"]}</option>' for s in STELLEN[1:]) + '<option value="Initiativbewerbung">Initiativ</option>'
 
     schema = [{"@type": "JobPosting", "title": s['titel'], "description": f"<p>{s['satz']}</p><ul>" + ''.join(f'<li>{p}</li>' for p in s['punkte']) + "</ul>",
-               "datePosted": "2026-12-05", "employmentType": "PART_TIME" if s['id'] == 'backoffice' else "FULL_TIME", "jobLocationType": "TELECOMMUTE",
+               "datePosted": "2026-12-05", "employmentType": "PART_TIME" if s['id'] == 'backoffice' else (["PART_TIME", "FULL_TIME"] if s['id'] == 'account' else "FULL_TIME"), "jobLocationType": "TELECOMMUTE",
                "applicantLocationRequirements": {"@type": "Country", "name": "Deutschland"},
                "hiringOrganization": {"@type": "Organization", "name": "HandwerksManufaktur", "sameAs": f"{domain}/", "logo": f"{domain}/assets/logo-hm-quer-schwarz-1024.png"},
                "directApply": not s['extern'], "url": f"{domain}/jobs/#stelle-{s['id']}"} for s in STELLEN]

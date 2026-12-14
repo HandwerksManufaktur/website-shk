@@ -1298,7 +1298,7 @@ async function shkHochladen(info) {
     if (info.nachreichen) {
       const p = document.createElement('p');
       p.style.cssText = 'color:var(--muted);font-size:15px;line-height:1.6;max-width:440px;margin:18px auto 0';
-      p.innerHTML = '<b>Später noch Fotos gefunden?</b> Einfach hier nachreichen, ohne Anmeldung: <a target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;word-break:break-all"></a>';
+      p.innerHTML = '<b>Später noch Fotos gefunden?</b> Hier nachreichen: <a target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;word-break:break-all"></a>';
       const a = p.querySelector('a'); a.href = info.nachreichen; a.textContent = info.nachreichen.replace('https://', '');
       ok.appendChild(p);
     }

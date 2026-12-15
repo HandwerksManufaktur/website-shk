@@ -7,7 +7,7 @@ Remote mit Struktur → So läuft die Bewerbung → Fragen → Bewerben. Kein Te
 Texte wie der Opener-Funnel (firma/sales-funnel/korrektur-2026-12-01-*.md): Story seit 2019, über 150 Betriebe vertrauen
 uns, Setup 7–17 Uhr flexibel, Kultur-Satz. 🔴 Kein „Leads“ und keine Vertriebsmechanik im Text, Kunden lesen mit (Noah, 05.12.: „schreiben wir hier auch leads wenn das potentiell auch kunden sehen könnten?“). 🔴 Bilder so hoch wie die Textspalte daneben (Noah, 05.12.: „designregeln beim bild nicht eingehalten“). 🔴 Keine Vergütungsangaben (Fixum, Provision, Beträge) auf der Seite (Noah, 05.12.: „von wie die bezahlt werden muss da jetzt nichts genau mit drauf“),
 Entwicklung Opener → Setter → Closer → Teamleiter. Kurs Agentur Consulting „Karriere Seite Aufbau“: offene Stellen, Werte,
-konkrete Benefits, echte Fotos aus der Arbeit, Schnellbewerbung ohne Lebenslauf.
+konkrete Benefits, echte Fotos aus der Arbeit, Schnellbewerbung, Lebenslauf per WhatsApp.
 Stellen = firma/website/start-neu/karriere.py (gewerke.), für SHK umgeschrieben. Opener bewirbt sich im Opener-Funnel,
 Account Manager und Backoffice in ihren eigenen Funnels (jobs.handwerksmanufaktur.digital/account-manager bzw. /backoffice, seit 12.12.2026), Initiativ über das kurze Formular (Web3Forms an info@, wie auf gewerke.).
 Fotos nur aus firma/sales-funnel/assets/Arbeit/ (Büro, Handschlag, Arbeitsplatz, Weiterbildung), alle angesehen; keine
@@ -61,7 +61,7 @@ ABLAUF = [
 FRAGEN = [
     ("Brauche ich Erfahrung?", "Als Opener nicht, du wirst eingearbeitet. Im Account Management hilft Erfahrung mit Meta-Ads, im Backoffice Erfahrung im Büro."),
     ("Geht auch Teilzeit?", "Im Backoffice und im Account Management ja, ab 20 Stunden pro Woche. Den Vertrieb besetzen wir in Vollzeit."),
-    ("Muss ich einen Lebenslauf schicken?", "Nein. Ein paar kurze Fragen reichen, den Rest klären wir im Gespräch."),
+    ("Muss ich einen Lebenslauf schicken?", "Ja, nach deiner Bewerbung per WhatsApp, zusammen mit einer kurzen Sprachnachricht oder einem Video. Ein Anschreiben brauchst du nicht."),
     ("Wird meine Bewerbung vertraulich behandelt?", "Ja. Wir nutzen deine Angaben nur für deine Bewerbung."),
     ("Kann ich mich initiativ bewerben?", "Ja. Wähl im Formular unten „Initiativ“ und schreib kurz, was du mitbringst."),
 ]
@@ -99,7 +99,7 @@ def seite_karriere(kopf, fuss, faq, ic, u, domain):
                "directApply": not s['extern'], "url": f"{domain}/jobs/#stelle-{s['id']}"} for s in STELLEN]
 
     h = kopf('Jobs bei der HandwerksManufaktur: Karriere im Vertrieb, Remote',
-             'Offene Stellen: Opener im Vertrieb, Account Manager und Backoffice. Remote, warme Kontakte und ein Team, das sich pusht. Bewerbung ohne Lebenslauf.',
+             'Offene Stellen: Opener im Vertrieb, Account Manager und Backoffice. Remote, warme Kontakte und ein Team, das sich pusht. Kurze Bewerbung, Lebenslauf per WhatsApp.',
              '/jobs/', schema_extra=schema)
     h = h.replace('<main>', '<main class="takt kr-seite">', 1)
 

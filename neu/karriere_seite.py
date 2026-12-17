@@ -10,12 +10,19 @@ Entwicklung Opener → Setter → Closer → Teamleiter. Kurs Agentur Consulting
 konkrete Benefits, echte Fotos aus der Arbeit, Schnellbewerbung, Lebenslauf per WhatsApp.
 Stellen = firma/website/start-neu/karriere.py (gewerke.), für SHK umgeschrieben. Opener bewirbt sich im Opener-Funnel,
 Account Manager und Operations Manager (Funnel-Adresse /operations-manager seit 17.12.2026) in ihren eigenen Funnels (jobs.handwerksmanufaktur.digital/account-manager bzw. /operations-manager (bis 17.12.2026 /backoffice)), Initiativ über das kurze Formular (Web3Forms an info@, wie auf gewerke.).
+🔴 Seit 18.12.2026 keine Bewerbung mehr per Mail (Noah: „ich will die Bewerbung nicht extra kriegen … direkt im Funnel“):
+Formular und Initiativ raus, jeder Knopf führt in den Funnel der Stelle, mit UTM (utm_source=website, utm_medium=shk-jobs,
+utm_content=stellenkarte|bewerben). In Perspective steht die Herkunft am Kontakt unter UTM.
 Fotos nur aus firma/sales-funnel/assets/Arbeit/ (Büro, Handschlag, Arbeitsplatz, Weiterbildung), alle angesehen; keine
 Strand-, Pool-, Palmen- oder Reisebilder. Hero = Foto Noah + Joshua (Noah, 05.12.: „teil unseres teams kannst das bild von mir und joshua reinmachen ganz oben“).
 """
 
 FUNNEL = 'https://jobs.handwerksmanufaktur.digital/'
-W3F_KEY = '9a4e6ba4-58e9-4782-8953-e53eed867640'   # derselbe Schlüssel wie das Bewerbungsformular auf gewerke./karriere/
+
+
+def mit_herkunft(href, wo):
+    """Funnel-Adresse mit Herkunft, damit Perspective „über die Website“ am Kontakt zeigt (Noah, 18.12.2026)."""
+    return f'{href}?utm_source=website&amp;utm_medium=shk-jobs&amp;utm_campaign=bewerbung&amp;utm_content={wo}'
 
 STELLEN = [
     {"id": "opener", "bereich": "Vertrieb", "titel": "Opener (m/w/d)", "kurz": "Opener", "fakten": ["Remote", "Vollzeit", "ab sofort"],
@@ -63,7 +70,7 @@ FRAGEN = [
     ("Geht auch Teilzeit?", "Als Operations Manager und im Account Management ja, ab 20 Stunden pro Woche. Den Vertrieb besetzen wir in Vollzeit."),
     ("Muss ich einen Lebenslauf schicken?", "Ja, nach deiner Bewerbung per WhatsApp, zusammen mit einer kurzen Sprachnachricht oder einem Video. Ein Anschreiben brauchst du nicht."),
     ("Wird meine Bewerbung vertraulich behandelt?", "Ja. Wir nutzen deine Angaben nur für deine Bewerbung."),
-    ("Kann ich mich initiativ bewerben?", "Ja. Wähl im Formular unten „Initiativ“ und schreib kurz, was du mitbringst."),
+    ("Kann ich mich initiativ bewerben?", "Ja. Ruf einfach an und erzähl kurz, was du mitbringst."),
 ]
 
 HAKEN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 7"/></svg>'
@@ -76,7 +83,7 @@ def seite_karriere(kopf, fuss, faq, ic, u, domain):
         ziel = f' target="_blank" rel="noopener"' if s['extern'] else f' data-stelle="{s["kurz"]}"'
         return (f'<article class="kr-stelle rv" data-d="{i + 1}" id="stelle-{s["id"]}"><span class="kr-bereich">{s["bereich"]}</span>'
                 f'<h3>{s["titel"].replace("&", "&amp;")}</h3><p class="kr-satz">{s["satz"]}</p><div class="kr-fakten">{fakten}</div>'
-                f'<ul>{punkte}</ul><a class="btn btn-ink kr-knopf" href="{s["href"]}"{ziel}>{s["knopf"]} <span aria-hidden="true">→</span></a></article>')
+                f'<ul>{punkte}</ul><a class="btn btn-ink kr-knopf" href="{mit_herkunft(s["href"], "stellenkarte")}"{ziel}>{s["knopf"]} <span aria-hidden="true">→</span></a></article>')
 
     stellen = ''.join(stelle(i, s) for i, s in enumerate(STELLEN))
     def grund(i, k, t, x):
@@ -90,7 +97,7 @@ def seite_karriere(kopf, fuss, faq, ic, u, domain):
                 f'<h3>{t}</h3><p>{x}</p>{extra}</article>')
     gruende = ''.join(grund(i, k, t, x) for i, (k, t, x) in enumerate(GRUENDE))
     ablauf = ''.join(f'<li class="kr-schritt rv" data-d="{i + 1}"><span class="kr-nr">{i + 1}</span><h3>{t}</h3><p>{x}</p></li>' for i, (t, x) in enumerate(ABLAUF))
-    wahl = ''.join(f'<option value="{s["titel"]}">{s["kurz"]}</option>' for s in STELLEN[1:]) + '<option value="Initiativbewerbung">Initiativ</option>'
+    wahl = ''.join(f'<a class="kr-wahl-knopf" href="{mit_herkunft(s["href"], "bewerben")}" target="_blank" rel="noopener"><b>{s["kurz"]}</b><span>{s["bereich"]}</span><i aria-hidden="true">→</i></a>' for s in STELLEN)
 
     schema = [{"@type": "JobPosting", "title": s['titel'], "description": f"<p>{s['satz']}</p><ul>" + ''.join(f'<li>{p}</li>' for p in s['punkte']) + "</ul>",
                "datePosted": "2026-12-05", "employmentType": "PART_TIME" if s['id'] == 'backoffice' else (["PART_TIME", "FULL_TIME"] if s['id'] == 'account' else "FULL_TIME"), "jobLocationType": "TELECOMMUTE",
@@ -112,7 +119,7 @@ def seite_karriere(kopf, fuss, faq, ic, u, domain):
 <section class="sec kr-stellen-sek" id="stellen"><div class="wrap">
   <div class="sec-kopf"><div><p class="kick rv">Offene Stellen</p><h2 class="d rv">Hier steigst <span class="em k">du ein.</span></h2></div></div>
   <div class="kr-stellen">{stellen}</div>
-  <p class="kr-initiativ rv">Nichts Passendes dabei? <a href="#bewerben" data-stelle="Initiativ">Initiativ bewerben <span aria-hidden="true">→</span></a></p>
+  <p class="kr-initiativ rv">Nichts Passendes dabei? Ruf einfach an: <a href="tel:+4981947174990">+49 8194 7174990</a></p>
 </div></section>
 <section class="sec kr-wir" id="wir"><div class="wrap"><div class="kr-wir-grid">
   <div class="kr-wir-text"><p class="kick rv">Wer wir sind</p><h2 class="d rv">Partner für <span class="em k">SHK-Betriebe.</span></h2>
@@ -126,24 +133,15 @@ def seite_karriere(kopf, fuss, faq, ic, u, domain):
 </div></section>
 <section class="sec kr-bewerben" id="bewerben"><div class="wrap"><div class="kr-bew-grid">
   <div class="kr-bew-text"><p class="kick rv">Bewerben</p><h2 class="d rv">So kommst du <span class="em k">zu uns.</span></h2>
-  <ol class="kr-ablauf">{ablauf}</ol>
-  <p class="kr-opener rv">Du willst als Opener starten? <a href="{FUNNEL}" target="_blank" rel="noopener">Zur Opener-Bewerbung <span aria-hidden="true">→</span></a></p></div>
-  <form class="kr-form rv" data-d="1" action="https://api.web3forms.com/submit" method="post">
-    <input type="hidden" name="access_key" value="{W3F_KEY}"><input type="hidden" name="subject" value="Neue Bewerbung über die SHK-Seite"><input type="hidden" name="from_name" value="SHK-Seite · Bewerbung"><input type="hidden" name="redirect" value="{domain}/jobs/?danke=1#bewerben"><input type="checkbox" name="botcheck" class="kr-honig" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <p class="kr-form-kopf">Account Management, Operations oder initiativ</p>
-    <label>Stelle<select name="stelle" required><option value="" disabled selected>Bitte wählen</option>{wahl}</select></label>
-    <label>Name<input type="text" name="name" autocomplete="name" placeholder="Vor- und Nachname" required></label>
-    <div class="kr-zwei"><label>Telefon<input type="tel" name="telefon" autocomplete="tel" inputmode="tel" placeholder="0170 1234567" required></label><label>E-Mail<input type="email" name="email" autocomplete="email" placeholder="name@beispiel.de" required></label></div>
-    <label>Was bringst du mit? (optional)<textarea name="nachricht" rows="3" placeholder="Ein, zwei Sätze reichen."></textarea></label>
-    <button class="btn btn-ink btn-lg" type="submit">Bewerbung absenden <span aria-hidden="true">→</span></button>
-    <p class="kr-danke" hidden><b>Danke, deine Bewerbung ist da.</b> Noah meldet sich persönlich bei dir.</p>
-    <p class="kr-ds">Wir nutzen deine Angaben nur für deine Bewerbung. Mehr in der <a href="{u('/datenschutz/')}">Datenschutzerklärung</a>.</p>
-  </form>
+  <ol class="kr-ablauf">{ablauf}</ol></div>
+  <div class="kr-form rv" data-d="1"><p class="kr-form-kopf">Für welche Stelle willst du dich bewerben?</p>
+    <div class="kr-wahl">{wahl}</div>
+    <p class="kr-ds">Du landest direkt in der Bewerbung für die Stelle. Mehr in der <a href="{u('/datenschutz/')}">Datenschutzerklärung</a>.</p>
+  </div>
 </div></div></section>
 '''
     body += faq(FRAGEN, 'Bevor du <span class="em k">fragst.</span>', 'Was Bewerber uns am häufigsten fragen.')
-    body += f'''<script>(function(){{if(/danke=1/.test(location.search)){{var d=document.querySelector('.kr-danke');if(d)d.hidden=false}}document.querySelectorAll('a[data-stelle]').forEach(function(a){{a.addEventListener('click',function(){{var s=document.querySelector('.kr-form select');if(!s)return;for(var i=0;i<s.options.length;i++){{if(s.options[i].text===a.dataset.stelle)s.selectedIndex=i}}}})}})}})()</script>
-<style>{STIL}</style>
+    body += f'''<style>{STIL}</style>
 '''
     return h + body + fuss()
 
@@ -270,6 +268,13 @@ STIL = """
 .kr-nr{grid-row:span 2;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;font-size:16px}
 .kr-schritt h3{font-family:var(--fh);font-weight:800;font-size:18px;letter-spacing:-.02em;margin:0;line-height:1.3}
 .kr-schritt p{margin:4px 0 0;color:var(--sub);font-size:15.5px;line-height:1.5}
+.kr-wahl{display:grid;gap:12px}
+.kr-wahl-knopf{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;column-gap:14px;align-items:center;padding:18px 20px;border:1.5px solid var(--line2);border-radius:16px;background:#fff;color:var(--ink);text-decoration:none;transition:border-color .25s,transform .35s var(--spring),box-shadow .35s var(--spring)}
+.kr-wahl-knopf b{font-family:var(--fh);font-size:clamp(18px,1.5vw,21px);font-weight:800;letter-spacing:-.02em}
+.kr-wahl-knopf span{grid-row:2;font-size:14px;color:var(--sub)}
+.kr-wahl-knopf i{grid-row:1/3;grid-column:2;font-style:normal;font-size:20px;color:var(--kalt-deep);transition:transform .3s var(--spring)}
+.kr-wahl-knopf:hover{border-color:var(--kalt);transform:translateY(-2px);box-shadow:var(--shadow-md)}.kr-wahl-knopf:hover i{transform:translateX(4px)}
+.kr-wahl-knopf:focus-visible{outline:2px solid var(--kalt);outline-offset:2px}
 .kr-form-kopf{margin:0;font-size:13.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--kalt-deep)}
 @media (max-width:1000px){.kr-stellen,.kr-gruende{grid-template-columns:1fr 1fr}}
 @media (max-width:900px){.kr-hero-grid,.kr-duo,.kr-bew-grid{grid-template-columns:1fr}.kr-duo:not(.kr-duo-um) .kr-duo-bild{order:2}}

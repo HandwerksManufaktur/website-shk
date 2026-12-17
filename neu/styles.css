@@ -2471,3 +2471,15 @@ main.takt>section.stimmen:not(.hero):not(.uhero):not(.band):not(:last-of-type){p
 @media (max-width:380px){.hebel-karte ul li{font-size:14px;letter-spacing:-.01em}}
 
 /*noah-0812*/@media (max-width:700px){#hebel~#vergleich{display:none}}
+
+/* Fallstudien-Karten: gleiche Abstände (Noah 17.12.2026: „wieso sind die abstände da so beschissen bei den karten?“) */
+@media(min-width:761px){
+.fall-grid.drei .txt{gap:18px}
+.fall-grid.drei .zahlen{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:0}
+.fall-grid.drei .zahl{padding:12px 10px 10px}
+.fall-grid.drei .zahl b{padding-right:0}
+.fall-grid.drei .zahl .zi{display:none}
+.fall-grid.drei .zahl small{hyphens:manual;-webkit-hyphens:manual}
+}
+@media(min-width:1260px){.fall-grid.drei .erg{min-height:calc(2 * 1.25em)}}
+@media(max-width:760px){.fall-grid.drei .zahlen{margin-top:0}.fall-grid.drei .txt{gap:14px}}

@@ -617,27 +617,29 @@ def sussmann_karte(d=1):
     return fall_karte(SUS_LOGO, 'Sussmann GmbH', 'Kirchheim bei München · Badsanierung', 'Aufträge', 'w', '/assets/fotos/sussmann-team-wagen-duo.jpg', '/assets/testimonial/sussmann-testimonial.mp4', '2:57', 'Erster Auftrag über 12.000&nbsp;€ nach gut 2&nbsp;Wochen unterschrieben.', [('39', 'Bad-Anfragen'), ('14', 'Vor-Ort-Termine'), ('12.000&nbsp;€', 'Erster Auftrag')], 'Patrick Wähnl, Geschäftsführer', d, pos='74% 30%')
 
 def stimpfle_karte(d=2):
+    # Stand 17.12.2026 aus Perspective: 25 Anfragen seit 30.10., 8 Vor-Ort-Termine (6 Termin + 2 Angebot); Yannick: erste Aufträge (16.12.)
     # Kampagne seit 29.10.2026, 7 Anfragen bis 12.11. (Perspective-Lead-Mails und Meta gleich). Review 05.11.: „bis Sonntag waren drei Anfragen … mit drei habe ich einen Termin gemacht vor Ort“
     return f'''<article class="fall-karte rv" data-d="{d}">
   <div class="vid"><img src="/assets/fotos/stimpfle-team-werkstatt.jpg" alt="Yannick Stimpfle mit zwei Monteuren in der Werkstatt in Stadtbergen" loading="lazy" width="1600" height="1067" style="object-position:50% 25%"></div>
   <div class="txt">
     <span class="chip w"><i aria-hidden="true"></i>Aufträge</span>
-    <p class="erg">10 Bad-Anfragen, erste Aufträge gewonnen.</p>
+    <p class="erg">25 Bad-Anfragen, erste Aufträge gewonnen.</p>
     <div class="betrieb"><span class="lg"><img src="{STI_LOGO}" alt="Yannick Stimpfle Sanitär- und Heizungstechnik"></span><span><b>Stimpfle Sanitär &amp; Heizung</b></span></div>
-    <div class="zahlen">{zahl_html('10', 'Bad-Anfragen', 'w')}{zahl_html('3', 'Projekte im Angebot', 'w')}{zahl_html('31.000&nbsp;€', 'Größtes Angebot, ca.', 'w')}</div>
+    <div class="zahlen">{zahl_html('25', 'Bad-Anfragen', 'w')}{zahl_html('8', 'Vor-Ort-Termine', 'w')}{zahl_html('31.000&nbsp;€', 'Größtes Angebot, ca.', 'w')}</div>
   </div>
 </article>'''
 
 def fischer_karte(d=5):
+    # Stand 17.12.2026 aus Perspective: 8 Anfragen 29.11.–14.12.
     # Kampagne seit 29.11.2026, Meta zählte 5 Anfragen in den ersten 4 Tagen, davon 1 Testanfrage (04.12.2026); Anzeigen nur fürs Bad, 30 km Umkreis
     # Noah, 05.12.2026: „mach btw auch fischer da rein bei den testimonials“
     return f'''<article class="fall-karte rv" data-d="{d}">
   <div class="vid"><img src="/assets/fotos/fischer-team-wagen.jpg" alt="Das Team der Fischer GmbH vor den Firmenwagen in Chemnitz" loading="lazy" width="1600" height="1062" style="object-position:56% 42%"></div>
   <div class="txt">
     <span class="chip w"><i aria-hidden="true"></i>Aufträge</span>
-    <p class="erg">4 Bad-Anfragen in den ersten 4&nbsp;Tagen.</p>
+    <p class="erg">8 Bad-Anfragen in 2&nbsp;Wochen, die ersten 4 nach 4&nbsp;Tagen.</p>
     <div class="betrieb"><span class="lg"><img src="{FIS_LOGO}" alt="FISCHER Bad Heizung Solar"></span><span><b>FISCHER Bad Heizung Solar</b></span></div>
-    <div class="zahlen">{zahl_html('4', 'Bad-Anfragen', 'w')}{zahl_html('4', 'Tage Kampagne', 'w')}{zahl_html('30&nbsp;km', 'Umkreis', 'w')}</div>
+    <div class="zahlen">{zahl_html('8', 'Bad-Anfragen', 'w')}{zahl_html('2', 'Wochen Laufzeit', 'w')}{zahl_html('30&nbsp;km', 'Umkreis', 'w')}</div>
   </div>
 </article>'''
 
@@ -723,11 +725,11 @@ def statement(text_html, mitte=False, von='', cta='', kick='', kopf=''):
     return f'<section class="statement{" mitte" if mitte else ""}" aria-label="Leitsatz"> <div class="wrap">{f'<span class="kick stm-kick rv">{kick}</span>' if kick else ""}<p>{" ".join(out)}</p>{cite}{knopf}</div></section>'
 
 FAQ_ALLE = [
-    ('Ich habe schon eine Agentur bezahlt, und es kam nichts.', 'Den Gedanken können wir voll nachvollziehen, das sagen uns viele Betriebe vor der Zusammenarbeit. Wir sind auf SHK-Betriebe spezialisiert und haben in den letzten Jahren mit über 150 Handwerksbetrieben gearbeitet. Wir drehen bei dir im Betrieb, und die Anzeigen laufen nur in deinem Umkreis. Was dabei rauskommt, siehst du bei den Ergebnissen unserer Kunden.'),
-    ('Wie schnell kommen die ersten Bewerbungen und Anfragen?', 'Das unterscheidet sich je nach Stelle und Einzugsgebiet. Bei Erwin Schmidt &amp; Sohn waren es 25 Bewerbungen in 4 Wochen, bei FISCHER 4 Bad-Anfragen in den ersten 4 Tagen. Bis aus einer Bad-Anfrage ein Auftrag wird, dauert es etwas länger, weil ein Bad geplant wird. Sussmann hatte den ersten Auftrag über 12.000 € nach gut 2 Wochen.'),
-    ('Ich habe keine Zeit für Social Media.', 'Brauchst du auch nicht, das übernehmen wir. Wir schauen, dass dein Zeitaufwand so gering wie möglich bleibt. Von dir brauchen wir ein Gespräch zum Start und einen Dreh bei dir im Betrieb. Danach meldest du dich nur noch bei den Bewerbern und Kunden, die bei dir landen.'),
-    ('Wir haben keine 4-Tage-Woche und keinen Firmenwagen.', 'Das haben viele unserer Kunden auch nicht und stellen trotzdem ein. Im Erstgespräch schauen wir uns an, was bei euch für einen Monteur spricht. Das zeigen wir dann mit deinen Leuten vor der Kamera.'),
-    ('Wir sitzen auf dem Land. Lohnt sich das da?', 'Ja. Die Anzeigen laufen nur in deinem Einzugsgebiet, meistens so 20 bis 30 Kilometer um deinen Betrieb. Viele unserer Kunden sitzen ländlich. Senftleben Haustechnik in Ehingen hat zum Beispiel 21 Bad-Anfragen bekommen. Was in deinem Umkreis drin ist, rechnen wir in der Potenzialanalyse durch.'),
+    ('Ich habe schon eine Agentur bezahlt, und es kam nichts.', 'Das hören wir öfter. Wir haben einige Kunden, bei denen es davor mit einer anderen Agentur nicht funktioniert hat. Wir sind auf SHK-Betriebe spezialisiert und wissen deshalb ganz genau, was im Markt funktioniert und was nicht. Für jeden Betrieb arbeiten wir eine individuelle Strategie aus und garantieren Ergebnisse.'),
+    ('Wie schnell kommen die ersten Bewerbungen und Anfragen?', 'Das hängt von der Stelle und vom Einzugsgebiet ab. Die ersten Bewerbungen und Anfragen kommen oft schon in den ersten Tagen, nachdem die Anzeigen laufen.'),
+    ('Ich habe keine Zeit für Social Media.', 'Brauchst du auch nicht. Die meisten Betriebe haben sowieso genug zu tun. Deswegen haben wir den meisten Aufwand und du so wenig wie möglich. Wir kümmern uns um komplett alles. Du rufst nur noch die Bewerber und Kunden an, die sich bei dir melden.'),
+    ('Wir haben keine 4-Tage-Woche und keinen Firmenwagen.', 'Musst du auch nicht. Das haben viele unserer Kunden nicht und stellen trotzdem ein. Wir schauen uns im Erstgespräch an, was euch als Betrieb ausmacht, und genau das zeigen wir dann den Monteuren in deinem Umkreis.'),
+    ('Wir sitzen auf dem Land. Lohnt sich das da?', 'Ja. Viele unserer Kunden sitzen ländlich, und da funktioniert es genauso. Die Anzeigen laufen nur in deinem Einzugsgebiet, meistens so 25 bis 30 Kilometer um deinen Betrieb. Wie groß der Umkreis bei dir sein sollte, schauen wir uns gemeinsam an.'),
     ('Was, wenn wir die Anfragen nicht abarbeiten können?', 'Dann drosseln wir, auf Wunsch auf ein, zwei Aufträge im Monat. Du bekommst Anfragen in dem Tempo, das dein Team stemmt.'),
     ('Wie lange arbeiten wir zusammen?', 'Aus Erfahrung mindestens drei Monate. So lange braucht eine Kampagne, bis sie eingespielt ist und du die Ergebnisse siehst. Die ersten Bewerbungen und Anfragen kommen oft schon in den ersten Tagen. Nach den drei Monaten entscheidest du jeden Monat neu.'),
     ('Woher wisst ihr, welcher Monteur zu mir passt?', 'Vor der Bewerbung stehen Filterfragen: Gewerk, Erfahrung, Führerschein, Entfernung. Wer nicht passt, hört vorher auf. Du entscheidest, wen du zurückrufst.'),
@@ -1516,8 +1518,8 @@ def seite_webdesign():
 FAQ_REC = [FAQ_ALLE[0],
            ('Wie schnell kommen die ersten Bewerbungen?', 'Das unterscheidet sich je nach Stelle und Einzugsgebiet. Bei Erwin Schmidt &amp; Sohn waren es 25 Bewerbungen in 4 Wochen, bei Senftleben Haustechnik 21 Bewerbungen in 18 Tagen. Beide Stellen sind besetzt.'),
            FAQ_ALLE[7], FAQ_ALLE[3], FAQ_ALLE[2], FAQ_ALLE[6]]
-FAQ_LEAD = [('Ich habe schon eine Agentur bezahlt, und es kam nichts.', 'Den Gedanken können wir voll nachvollziehen, das sagen uns viele Betriebe vor der Zusammenarbeit. Wir sind auf SHK-Betriebe spezialisiert und haben in den letzten Jahren mit über 150 Handwerksbetrieben gearbeitet. Wir drehen bei dir im Betrieb, und die Anzeigen laufen nur in deinem Umkreis. Was dabei rauskommt, siehst du bei den Ergebnissen unserer Kunden.'),
-            ('Wie schnell kommen die ersten Anfragen?', 'Das unterscheidet sich je nach Leistung und Einzugsgebiet. Bei FISCHER waren es 4 Bad-Anfragen in den ersten 4 Tagen. Bis aus einer Bad-Anfrage ein Auftrag wird, dauert es etwas länger, weil ein Bad geplant wird. Sussmann hatte den ersten Auftrag über 12.000 € nach gut 2 Wochen.'),
+FAQ_LEAD = [('Ich habe schon eine Agentur bezahlt, und es kam nichts.', 'Das hören wir öfter. Wir haben einige Kunden, bei denen es davor mit einer anderen Agentur nicht funktioniert hat. Wir sind auf SHK-Betriebe spezialisiert und wissen deshalb ganz genau, was im Markt funktioniert und was nicht. Für jeden Betrieb arbeiten wir eine individuelle Strategie aus und garantieren Ergebnisse.'),
+            ('Wie schnell kommen die ersten Anfragen?', 'Das hängt von der Leistung und vom Einzugsgebiet ab. Die ersten Anfragen kommen oft schon in den ersten Tagen, nachdem die Anzeigen laufen.'),
             FAQ_ALLE[5], FAQ_ALLE[4],
             ('Ich habe keine Zeit für Social Media.', 'Brauchst du auch nicht, das übernehmen wir. Wir schauen, dass dein Zeitaufwand so gering wie möglich bleibt. Von dir brauchen wir ein Gespräch zum Start und einen Dreh bei dir im Betrieb. Danach meldest du dich nur noch bei den Kunden, die bei dir anfragen.'),
             FAQ_ALLE[6]]

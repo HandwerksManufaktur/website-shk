@@ -9,7 +9,7 @@ uns, Setup 7–17 Uhr flexibel, Kultur-Satz. 🔴 Kein „Leads“ und keine Ver
 Entwicklung Opener → Setter → Closer → Teamleiter. Kurs Agentur Consulting „Karriere Seite Aufbau“: offene Stellen, Werte,
 konkrete Benefits, echte Fotos aus der Arbeit, Schnellbewerbung, Lebenslauf per WhatsApp.
 Stellen = firma/website/start-neu/karriere.py (gewerke.), für SHK umgeschrieben. Opener bewirbt sich im Opener-Funnel,
-Account Manager und Operations Manager (Funnel-Adresse /backoffice) in ihren eigenen Funnels (jobs.handwerksmanufaktur.digital/account-manager bzw. /backoffice, seit 12.12.2026), Initiativ über das kurze Formular (Web3Forms an info@, wie auf gewerke.).
+Account Manager und Operations Manager (Funnel-Adresse /operations-manager seit 17.12.2026) in ihren eigenen Funnels (jobs.handwerksmanufaktur.digital/account-manager bzw. /operations-manager (bis 17.12.2026 /backoffice)), Initiativ über das kurze Formular (Web3Forms an info@, wie auf gewerke.).
 Fotos nur aus firma/sales-funnel/assets/Arbeit/ (Büro, Handschlag, Arbeitsplatz, Weiterbildung), alle angesehen; keine
 Strand-, Pool-, Palmen- oder Reisebilder. Hero = Foto Noah + Joshua (Noah, 05.12.: „teil unseres teams kannst das bild von mir und joshua reinmachen ganz oben“).
 """
@@ -37,7 +37,7 @@ STELLEN = [
      "punkte": ["Du unterstützt uns überall im Tagesgeschäft",
                 "Du hilfst bei Planung und Organisation",
                                 "Du arbeitest ordentlich und vergisst nichts"],
-     "knopf": "Jetzt bewerben", "href": FUNNEL + "backoffice", "extern": True},
+     "knopf": "Jetzt bewerben", "href": FUNNEL + "operations-manager", "extern": True},
 ]
 
 # Jede Aussage steht nur EINMAL auf der Seite (Noah, 05.12.: „paar sache müssten dir selber auffaleln“): Stellenkarten = Aufgaben,

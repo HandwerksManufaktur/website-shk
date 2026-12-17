@@ -33,9 +33,9 @@ STELLEN = [
                 "Du kennst Meta-Ads oder die Kundenbetreuung einer Agentur"],
      "knopf": "Jetzt bewerben", "href": FUNNEL + "account-manager", "extern": True},
     {"id": "backoffice", "bereich": "Operations", "titel": "Operations Manager (m/w/d)", "kurz": "Operations Manager", "fakten": ["Remote", "Teilzeit möglich", "ab sofort"],
-     "satz": "Du hältst unsere Abläufe am Laufen, von der Terminbestätigung bis zum Dashboard.",
-     "punkte": ["Du bestätigst Termine und nimmst neue Betriebe auf",
-                "Du baust mit KI unsere Dashboards und hältst Abläufe sauber",
+     "satz": "Du bist unser Allrounder im Tagesgeschäft und packst überall mit an.",
+     "punkte": ["Du unterstützt uns überall im Tagesgeschäft",
+                "Du hilfst bei Planung und Organisation",
                                 "Du arbeitest ordentlich und vergisst nichts"],
      "knopf": "Jetzt bewerben", "href": FUNNEL + "backoffice", "extern": True},
 ]

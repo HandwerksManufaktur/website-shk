@@ -547,7 +547,7 @@ def fallstudien_teaser():
       {senftleben_recruiting_karte(1)}
       {stimpfle_karte(2)}
       {sussmann_karte(3)}
-      {fall_karte(SEN_LOGO, 'Senftleben Haustechnik', 'Ehingen (Donau) · Badsanierung in 3. Generation', 'Aufträge', 'w', '/assets/fotos/senftleben-benjamin-buero-team.jpg', '/assets/testimonial/senftleben-testimonial.mp4', '1:59', '21 Bad-Anfragen, fünfstelliges Auftragsvolumen abgeschlossen.', [('21', 'Bad-Anfragen'), ('10<span class="plus">+</span>', 'Vor-Ort-Termine'), ('125.000', 'Aufrufe im Umkreis')], 'Benjamin Senftleben, Inhaber · Zahlen aus den ersten 2 Monaten', 4, pos='50% 30%')}
+      {fall_karte(SEN_LOGO, 'Senftleben Haustechnik', 'Ehingen (Donau) · Badsanierung in 3. Generation', 'Aufträge', 'w', '/assets/fotos/senftleben-benjamin-buero-team.jpg', '/assets/testimonial/senftleben-testimonial.mp4', '1:59', '21 Bad-Anfragen, erste Aufträge mit fünfstelligem Volumen gewonnen.', [('21', 'Bad-Anfragen'), ('10<span class="plus">+</span>', 'Vor-Ort-Termine'), ('125.000', 'Aufrufe im Umkreis')], 'Benjamin Senftleben, Inhaber · Zahlen aus den ersten 2 Monaten', 4, pos='50% 30%')}
       {fischer_karte(5)}
     </div>
   </div>
@@ -622,7 +622,7 @@ def stimpfle_karte(d=2):
   <div class="vid"><img src="/assets/fotos/stimpfle-team-werkstatt.jpg" alt="Yannick Stimpfle mit zwei Monteuren in der Werkstatt in Stadtbergen" loading="lazy" width="1600" height="1067" style="object-position:50% 25%"></div>
   <div class="txt">
     <span class="chip w"><i aria-hidden="true"></i>Aufträge</span>
-    <p class="erg">10 Bad-Anfragen seit dem 29.&nbsp;Oktober.</p>
+    <p class="erg">10 Bad-Anfragen, erste Aufträge gewonnen.</p>
     <div class="betrieb"><span class="lg"><img src="{STI_LOGO}" alt="Yannick Stimpfle Sanitär- und Heizungstechnik"></span><span><b>Stimpfle Sanitär &amp; Heizung</b></span></div>
     <div class="zahlen">{zahl_html('10', 'Bad-Anfragen', 'w')}{zahl_html('3', 'Projekte im Angebot', 'w')}{zahl_html('31.000&nbsp;€', 'Größtes Angebot, ca.', 'w')}</div>
   </div>

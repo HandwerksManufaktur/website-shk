@@ -9,7 +9,7 @@ uns, Setup 7–17 Uhr flexibel, Kultur-Satz. 🔴 Kein „Leads“ und keine Ver
 Entwicklung Opener → Setter → Closer → Teamleiter. Kurs Agentur Consulting „Karriere Seite Aufbau“: offene Stellen, Werte,
 konkrete Benefits, echte Fotos aus der Arbeit, Schnellbewerbung, Lebenslauf per WhatsApp.
 Stellen = firma/website/start-neu/karriere.py (gewerke.), für SHK umgeschrieben. Opener bewirbt sich im Opener-Funnel,
-Account Manager und Backoffice in ihren eigenen Funnels (jobs.handwerksmanufaktur.digital/account-manager bzw. /backoffice, seit 12.12.2026), Initiativ über das kurze Formular (Web3Forms an info@, wie auf gewerke.).
+Account Manager und Operations Manager (Funnel-Adresse /backoffice) in ihren eigenen Funnels (jobs.handwerksmanufaktur.digital/account-manager bzw. /backoffice, seit 12.12.2026), Initiativ über das kurze Formular (Web3Forms an info@, wie auf gewerke.).
 Fotos nur aus firma/sales-funnel/assets/Arbeit/ (Büro, Handschlag, Arbeitsplatz, Weiterbildung), alle angesehen; keine
 Strand-, Pool-, Palmen- oder Reisebilder. Hero = Foto Noah + Joshua (Noah, 05.12.: „teil unseres teams kannst das bild von mir und joshua reinmachen ganz oben“).
 """
@@ -32,10 +32,10 @@ STELLEN = [
                 "Du planst mit, was am Drehtag gefilmt wird",
                 "Du kennst Meta-Ads oder die Kundenbetreuung einer Agentur"],
      "knopf": "Jetzt bewerben", "href": FUNNEL + "account-manager", "extern": True},
-    {"id": "backoffice", "bereich": "Backoffice", "titel": "Backoffice (m/w/d)", "kurz": "Backoffice", "fakten": ["Remote", "Teilzeit möglich", "ab sofort"],
-     "satz": "Du hältst uns den Rücken frei, von der Kundenaufnahme bis zur Rechnung.",
-     "punkte": ["Du nimmst neue Betriebe auf: Unterlagen, Zugänge, Termine",
-                "Du bereitest Rechnungen vor und ordnest Belege",
+    {"id": "backoffice", "bereich": "Operations", "titel": "Operations Manager (m/w/d)", "kurz": "Operations Manager", "fakten": ["Remote", "Teilzeit möglich", "ab sofort"],
+     "satz": "Du hältst unsere Abläufe am Laufen, von der Terminbestätigung bis zum Dashboard.",
+     "punkte": ["Du bestätigst Termine und nimmst neue Betriebe auf",
+                "Du baust mit KI unsere Dashboards und hältst Abläufe sauber",
                                 "Du arbeitest ordentlich und vergisst nichts"],
      "knopf": "Jetzt bewerben", "href": FUNNEL + "backoffice", "extern": True},
 ]
@@ -59,8 +59,8 @@ ABLAUF = [
 ]
 
 FRAGEN = [
-    ("Brauche ich Erfahrung?", "Als Opener nicht, du wirst eingearbeitet. Im Account Management hilft Erfahrung mit Meta-Ads, im Backoffice Erfahrung im Büro."),
-    ("Geht auch Teilzeit?", "Im Backoffice und im Account Management ja, ab 20 Stunden pro Woche. Den Vertrieb besetzen wir in Vollzeit."),
+    ("Brauche ich Erfahrung?", "Als Opener nicht, du wirst eingearbeitet. Im Account Management hilft Erfahrung mit Meta-Ads, als Operations Manager Erfahrung in Organisation und Büro."),
+    ("Geht auch Teilzeit?", "Als Operations Manager und im Account Management ja, ab 20 Stunden pro Woche. Den Vertrieb besetzen wir in Vollzeit."),
     ("Muss ich einen Lebenslauf schicken?", "Ja, nach deiner Bewerbung per WhatsApp, zusammen mit einer kurzen Sprachnachricht oder einem Video. Ein Anschreiben brauchst du nicht."),
     ("Wird meine Bewerbung vertraulich behandelt?", "Ja. Wir nutzen deine Angaben nur für deine Bewerbung."),
     ("Kann ich mich initiativ bewerben?", "Ja. Wähl im Formular unten „Initiativ“ und schreib kurz, was du mitbringst."),
@@ -99,7 +99,7 @@ def seite_karriere(kopf, fuss, faq, ic, u, domain):
                "directApply": not s['extern'], "url": f"{domain}/jobs/#stelle-{s['id']}"} for s in STELLEN]
 
     h = kopf('Jobs bei der HandwerksManufaktur: Karriere im Vertrieb, Remote',
-             'Offene Stellen: Opener im Vertrieb, Account Manager und Backoffice. Remote, warme Kontakte und ein Team, das sich pusht. Kurze Bewerbung, Lebenslauf per WhatsApp.',
+             'Offene Stellen: Opener im Vertrieb, Account Manager und Operations Manager. Remote, warme Kontakte und ein Team, das sich pusht. Kurze Bewerbung, Lebenslauf per WhatsApp.',
              '/jobs/', schema_extra=schema)
     h = h.replace('<main>', '<main class="takt kr-seite">', 1)
 
@@ -130,7 +130,7 @@ def seite_karriere(kopf, fuss, faq, ic, u, domain):
   <p class="kr-opener rv">Du willst als Opener starten? <a href="{FUNNEL}" target="_blank" rel="noopener">Zur Opener-Bewerbung <span aria-hidden="true">→</span></a></p></div>
   <form class="kr-form rv" data-d="1" action="https://api.web3forms.com/submit" method="post">
     <input type="hidden" name="access_key" value="{W3F_KEY}"><input type="hidden" name="subject" value="Neue Bewerbung über die SHK-Seite"><input type="hidden" name="from_name" value="SHK-Seite · Bewerbung"><input type="hidden" name="redirect" value="{domain}/jobs/?danke=1#bewerben"><input type="checkbox" name="botcheck" class="kr-honig" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <p class="kr-form-kopf">Account Management, Backoffice oder initiativ</p>
+    <p class="kr-form-kopf">Account Management, Operations oder initiativ</p>
     <label>Stelle<select name="stelle" required><option value="" disabled selected>Bitte wählen</option>{wahl}</select></label>
     <label>Name<input type="text" name="name" autocomplete="name" placeholder="Vor- und Nachname" required></label>
     <div class="kr-zwei"><label>Telefon<input type="tel" name="telefon" autocomplete="tel" inputmode="tel" placeholder="0170 1234567" required></label><label>E-Mail<input type="email" name="email" autocomplete="email" placeholder="name@beispiel.de" required></label></div>

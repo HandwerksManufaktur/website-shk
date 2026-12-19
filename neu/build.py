@@ -507,7 +507,7 @@ def fall_karte(logo, name, ort, chip, chipk, poster, video, dauer, zitat, zahlen
   <div class="txt">
     <span class="chip {chipk}"><i aria-hidden="true"></i>{chip}</span>
     <p class="erg">{zitat}</p>
-    <div class="betrieb"><span class="lg"><img src="{logo}" alt="{html.escape(name)}"></span><span><b>{name}</b></span></div>
+    <div class="betrieb"><span class="lg"><img src="{logo}" alt="{html.escape(html.unescape(name))}"></span><span><b>{name}</b></span></div>
     <div class="zahlen">{z}</div>
   </div>
 </article>'''
@@ -583,6 +583,7 @@ FALL_ESS = lambda: fall_gross(ESS_LOGO, 'Florian Schmidt', 'Geschäftsführer, E
 FALL_SEN = lambda: fall_gross(SEN_LOGO, 'Benjamin Senftleben', 'Inhaber, Senftleben Haustechnik, Ehingen', 'Senftleben Haustechnik', '/assets/testimonial/senftleben-testimonial-poster.jpg', '/assets/testimonial/senftleben-testimonial.mp4', '1:59', '„Aber dass jetzt dann relativ schnell dann doch so viele Anfragen kommen, hätte ich jetzt nicht gedacht.“', '„Aufträge haben wir jetzt aktuell genügend“, sagt Benjamin Senftleben. Sein Meisterbetrieb in Ehingen, dritte Generation, ist ausgelastet. Trotzdem laufen seit Juli Anzeigen für Badsanierung im Umkreis von 25 km, mit ihm selbst vor der Kamera und Filterfragen vor der Anfrage. Werbung macht man nicht nur, wenn es gut läuft. Das hat er schon in der Schule gelernt.', [('125.000', 'Aufrufe im 25-km-Umkreis'), ('21', 'Bad-Anfragen über den Funnel'), ('10<span class="plus">+</span>', 'Vor-Ort-Termine in 2 Monaten')], 'w', 'Fallstudie Senftleben Haustechnik: 21 Bad-Anfragen in 2 Monaten')
 
 FALL_SUS = lambda: fall_gross(SUS_LOGO, 'Patrick Wähnl', 'Geschäftsführer, Erich Sussmann GmbH, Kirchheim bei München', 'Erich Sussmann GmbH', '/assets/fotos/sussmann-wagen-nebeneinander.jpg', '/assets/testimonial/sussmann-testimonial.mp4', '2:57', '„Ich habe gedacht, ja gut, es werden wahrscheinlich schon so 10, 15 Anfragen sein, aber was es dann tatsächlich war, war ja dann viel, viel mehr.“', 'Erich Sussmann ist Meisterbetrieb für Heizung, Sanitär und Klima in Kirchheim bei München. Von Anfang September bis Anfang November liefen Anzeigen für Badsanierung im Umkreis von 30 km, mit Patrick und Mirjana vor der Kamera und Filterfragen vor jeder Anfrage. „Am Anfang war es extrem“, sagt Patrick über die ersten Tage. Nach gut zwei Wochen kam der erste Auftrag. Die Wartezeit auf einen Termin liegt inzwischen bei fast drei Wochen.', [('39', 'Bad-Anfragen in 2 Monaten'), ('14', 'Vor-Ort-Termine'), ('12.000&nbsp;€', 'Erster Auftrag nach gut 2 Wochen')], 'w', 'Patrick und Mirjana Wähnl am Empfang der Erich Sussmann GmbH', '40% 35%', anker='fallstudie-sussmann')
+FALL_STI = lambda: fall_gross(STI_LOGO, 'Yannick Stimpfle', 'Inhaber, Stimpfle Sanitär- und Heizungstechnik, Stadtbergen', 'Stimpfle Sanitär & Heizung', '/assets/fotos/stimpfle-team-werkstatt.jpg', '/assets/testimonial/stimpfle-testimonial.mp4', '2:03', '„Seit wir es geschaltet haben, ist die Auftragslage deutlich hochgegangen, von Leuten, die ich auch noch nie gekannt habe.“', 'Stimpfle Sanitär- und Heizungstechnik in Stadtbergen bei Augsburg. Bis dahin lief viel über Hausverwaltungen. Seit Ende Oktober laufen Anzeigen für Badsanierung im Umkreis, mit Yannick selbst vor der Kamera. „Sie haben mich halt in Instagram gesehen, haben sich die Webseite angeschaut und haben das gut gefunden“, sagt Yannick über die neuen Kunden.', [('27', 'Bad-Anfragen in 7 Wochen'), ('8', 'Vor-Ort-Termine'), ('31.000&nbsp;€', 'Größtes Angebot, ca.')], 'w', 'Yannick Stimpfle mit zwei Monteuren in der Werkstatt in Stadtbergen', '50% 25%', anker='fallstudie-stimpfle')
 FALL_SEN_REC = lambda: fall_gross(SEN_LOGO, 'Benjamin Senftleben', 'Inhaber, Senftleben Haustechnik, Ehingen', 'Senftleben Haustechnik', '/assets/fotos/senftleben-team-2026.jpg', '', '', '„21 Bewerbungen in 18 Tagen, diesmal fürs Büro.“', 'Nach dem Auftrags-Funnel ging Senftleben Haustechnik denselben Weg für eine Stelle in Lohn- und Buchhaltung: Anzeigen im Umkreis, mit dem eigenen Team im Bild, Bewerbung in 60 Sekunden ohne Lebenslauf. Nach 18 Tagen lagen 21 Bewerbungen vor, die Stelle ist besetzt.', [('21', 'Bewerbungen'), ('18', 'Tage Kampagne'), ('1', 'Stelle: Lohn &amp; Buchhaltung')], 'k', 'Das Team von Senftleben Haustechnik im Lager', '50% 40%')
 
 KLASS_LOGO = '/assets/logos-box/klass.png'
@@ -617,17 +618,9 @@ def sussmann_karte(d=1):
     return fall_karte(SUS_LOGO, 'Sussmann GmbH', 'Kirchheim bei München · Badsanierung', 'Aufträge', 'w', '/assets/fotos/sussmann-team-wagen-duo.jpg', '/assets/testimonial/sussmann-testimonial.mp4', '2:57', 'Erster Auftrag über 12.000&nbsp;€ nach gut 2&nbsp;Wochen unterschrieben.', [('39', 'Bad-Anfragen'), ('14', 'Vor-Ort-Termine'), ('12.000&nbsp;€', 'Erster Auftrag')], 'Patrick Wähnl, Geschäftsführer', d, pos='74% 30%')
 
 def stimpfle_karte(d=2):
-    # Stand 17.12.2026 aus Perspective: 25 Anfragen seit 30.10., 8 Vor-Ort-Termine (6 Termin + 2 Angebot); Yannick: erste Aufträge (16.12.)
-    # Kampagne seit 29.10.2026, 7 Anfragen bis 12.11. (Perspective-Lead-Mails und Meta gleich). Review 05.11.: „bis Sonntag waren drei Anfragen … mit drei habe ich einen Termin gemacht vor Ort“
-    return f'''<article class="fall-karte rv" data-d="{d}">
-  <div class="vid"><img src="/assets/fotos/stimpfle-team-werkstatt.jpg" alt="Yannick Stimpfle mit zwei Monteuren in der Werkstatt in Stadtbergen" loading="lazy" width="1600" height="1067" style="object-position:50% 25%"></div>
-  <div class="txt">
-    <span class="chip w"><i aria-hidden="true"></i>Aufträge</span>
-    <p class="erg">25 Bad-Anfragen, erste Aufträge gewonnen.</p>
-    <div class="betrieb"><span class="lg"><img src="{STI_LOGO}" alt="Yannick Stimpfle Sanitär- und Heizungstechnik"></span><span><b>Stimpfle Sanitär &amp; Heizung</b></span></div>
-    <div class="zahlen">{zahl_html('25', 'Bad-Anfragen', 'w')}{zahl_html('8', 'Vor-Ort-Termine', 'w')}{zahl_html('31.000&nbsp;€', 'Größtes Angebot, ca.', 'w')}</div>
-  </div>
-</article>'''
+    # Seit 19.12.2026 mit Kundenfilm (Interview Yannick Stimpfle 18.12.2026, Fassung 18, Codex APPROVED; Noah, 19.12.: „nimm die überall mit rein“)
+    # Zahlen Perspective 18.12.2026: 27 Anfragen, 8 Vor-Ort-Termine (6 Termin + 2 Angebot); Yannick: erste Aufträge über die Sichtbarkeit (Interview 18.12.)
+    return fall_karte(STI_LOGO, 'Stimpfle Sanitär &amp; Heizung', 'Stadtbergen · Badsanierung', 'Aufträge', 'w', '/assets/fotos/stimpfle-team-werkstatt.jpg', '/assets/testimonial/stimpfle-testimonial.mp4', '2:03', '27 Bad-Anfragen in 7&nbsp;Wochen, erste Aufträge gewonnen.', [('27', 'Bad-Anfragen'), ('8', 'Vor-Ort-Termine'), ('31.000&nbsp;€', 'Größtes Angebot, ca.')], 'Yannick Stimpfle, Inhaber', d, pos='50% 25%')
 
 def fischer_karte(d=5):
     # Stand 17.12.2026 aus Perspective: 8 Anfragen 29.11.–14.12.
@@ -738,8 +731,8 @@ FAQ_START = [FAQ_ALLE[i] for i in (0, 1, 2, 3, 4)]
 # Noah, 09.12.2026: „NICHTS ÜBER VERTRAGSLAUFZEITEN ODER PRICING GENERELL IN FAQ“ — diese Fragen erscheinen auf keiner Seite, egal welche Liste sie nennt
 FAQ_NIE = {'Wie lange arbeiten wir zusammen?', 'Was kostet eine Website bei euch?', 'Was heißt garantiert?'}
 FAQ_NIE_WORT = re.compile(r'Laufzeit|Vertrag|kündig|Mindest|jeden Monat neu|aussteigen|Was kostet|Preis', re.I)
-# Noah, 11.12.2026: „die faq texte … sind echt noch schlecht unauthentisch“ — Antworten wie im Gespräch, nie Schlagwort-Einstieg, Doppelpunkt-Sprech oder unbelegte Behauptung
-FAQ_TON_NIE = re.compile(r'^(Gerade dort|Das hören wir oft|Brauchst du auch nicht\.|Dein Aufwand:)|Stockfotos|wirbt dort kaum jemand', re.I)
+# Noah, 11.12.2026: „die faq texte … sind echt noch schlecht unauthentisch“ — Antworten bodenständig wie im Setting-Call (Spezialisierung, individuelle Strategie, wir garantieren Ergebnisse), ohne Kundenergebnisse und ohne Dreh als Standard
+FAQ_TON_NIE = re.compile(r'^(Gerade dort|Dein Aufwand:)|Stockfotos|wirbt dort kaum jemand|Den Gedanken können wir|siehst du bei den Ergebnissen|weil so ein Bad geplant wird', re.I)
 def faq_erlaubt(fragen):
     return [f for f in fragen if f[0] not in FAQ_NIE]
 def faq(fragen=FAQ_START, h2='Bevor du <span class="em k">fragst.</span>', satz='Die Einwände aus fast jedem Erstgespräch, kurz beantwortet. Alles andere klären wir in der Potenzialanalyse.'):
@@ -961,16 +954,18 @@ def seite_auftraege():
     body += galerie()
     body += f'''<section class="sec" id="fallstudie"><div class="wrap"><div class="sec-kopf"><div><p class="kick w rv">Fallstudie · Auftrags-Funnel Badsanierung</p><h2 class="d rv">„Dass so schnell so viele Anfragen kommen, <span class="em w">hätte ich nicht gedacht.</span>“</h2></div><p class="lead rv">Senftleben Haustechnik, Ehingen. Ausgelastet, und trotzdem laufen die Anzeigen weiter, damit der Name im Kopf bleibt.</p></div>{FALL_SEN()}
   <div class="fall-abstand">{FALL_SUS()}</div>
+  <div class="fall-abstand">{FALL_STI()}</div>
 </div></section>'''
     body += kaskade('senftleben') + reels() + statement('„Wieso macht Coca‑Cola Werbung? … Weil der Name sich in die Köpfe <em>einbrennen soll.“</em>', mitte=True, von='Benjamin Senftleben · Inhaber, Senftleben Haustechnik, Ehingen', kopf='/assets/fotos/benjamin-kopf.jpg') + ratgeber_weiter(RAT_AUFTRAEGE, 'Bad und Wärmepumpe: <span class="em w">zum Nachlesen.</span>', 'w') + kontakt('Such dir den Termin aus, <span class="em w">der passt.</span>')
     return h + body + fuss()
 
 def seite_fallstudien():
     h = kopf('Fallstudien: Recruiting und Auftrags-Funnel für SHK-Betriebe', 'Erwin Schmidt & Sohn: 25 Bewerbungen in 4 Wochen. Senftleben Haustechnik: 21 Bad-Anfragen in 2 Monaten. Beide Inhaber im Video, mit den Zahlen aus den ersten Wochen.', '/fallstudien/')
-    body = f'''<section class="hero" id="start" style="padding-bottom:0"><div class="wrap"><p class="kick rv">Fallstudien</p><h1 class="h-xl rv" data-d="1">Fünf Kampagnen, <span class="em w">fünf SHK-Betriebe.</span></h1><p class="lead rv" data-d="2">Mit den Zahlen aus den Kampagnen und den Inhabern vor der Kamera. Keine Hochrechnung, kein „bis zu".</p></div></section>
+    body = f'''<section class="hero" id="start" style="padding-bottom:0"><div class="wrap"><p class="kick rv">Fallstudien</p><h1 class="h-xl rv" data-d="1">Sechs Kampagnen, <span class="em w">sechs SHK-Betriebe.</span></h1><p class="lead rv" data-d="2">Mit den Zahlen aus den Kampagnen und den Inhabern vor der Kamera. Keine Hochrechnung, kein „bis zu".</p></div></section>
 <section class="sec" id="fallstudie"><div class="wrap"><div class="sec-kopf"><div><p class="kick k rv">Recruiting · Erwin Schmidt &amp; Sohn, Sindelfingen</p><h2 class="d rv">Ein Anlagenmechaniker gesucht. <span class="em k">25 Bewerbungen.</span></h2></div></div>{FALL_ESS()}</div></section>
 <section class="sec" id="senftleben" style="padding-top:0"><div class="wrap"><div class="sec-kopf"><div><p class="kick w rv">Auftrags-Funnel · Senftleben Haustechnik, Ehingen</p><h2 class="d rv">Ausgelastet, und trotzdem <span class="em w">21 Bad-Anfragen.</span></h2></div></div>{FALL_SEN()}</div></section>
 <section class="sec" id="sussmann" style="padding-top:0"><div class="wrap"><div class="sec-kopf"><div><p class="kick w rv">Auftrags-Funnel · Erich Sussmann GmbH, Kirchheim bei München</p><h2 class="d rv">Erster Auftrag <span class="em w">nach gut zwei Wochen.</span></h2></div></div>{FALL_SUS()}</div></section>
+<section class="sec" id="stimpfle" style="padding-top:0"><div class="wrap"><div class="sec-kopf"><div><p class="kick w rv">Auftrags-Funnel · Stimpfle Sanitär &amp; Heizung, Stadtbergen</p><h2 class="d rv">„Die Auftragslage ist <span class="em w">deutlich hochgegangen.</span>“</h2></div></div>{FALL_STI()}</div></section>
 <section class="sec" id="senftleben-recruiting" style="padding-top:0"><div class="wrap"><div class="sec-kopf"><div><p class="kick k rv">Recruiting · Senftleben Haustechnik, Ehingen</p><h2 class="d rv">Eine Bürostelle, <span class="em k">21 Bewerbungen.</span></h2></div></div>{FALL_SEN_REC()}</div></section>
 <section class="sec" id="klass" style="padding-top:0"><div class="wrap"><div class="sec-kopf"><div><p class="kick k rv">Recruiting · Heizung-Sanitär Klaß, Türkenfeld</p><h2 class="d rv">Ein Heizungsbauer gesucht. <span class="em k">35 Bewerbungen.</span></h2></div></div>{FALL_KLASS()}</div></section>'''
     body += reels() + stimmen()
@@ -1274,11 +1269,12 @@ REGIONEN = [
    'karten': [('pin', 'Nur rund um deinen Betrieb', 'Bei Sussmann sehen die Anzeigen nur Leute im Umkreis von 30&nbsp;km um Kirchheim. Beim Betrieb in der Oberpfalz sind es ebenfalls 30&nbsp;km um den Firmensitz. Wie groß dein Kreis sein muss, rechnen wir für deine Postleitzahl aus.'),
               ('camera', 'Fotos aus deinem Betrieb', 'In Türkenfeld standen die eigenen Monteure am Firmenwagen, in Kirchheim Patrick und Mirjana im Lager. Wer die Anzeige sieht, erkennt einen Betrieb aus seiner Gegend.'),
               ('users', 'Wer passt, zeigt sich vorher', 'Klaß hat vor jeder Bewerbung gefragt, ob jemand schon im Heizungsbau, in der Anlagenmechanik oder Elektrik gearbeitet hat. 16 von 35 Bewerbern sagten Ja.')],
-   'fall_kick': 'Zwei Betriebe aus Oberbayern', 'fall_h2': '35 Bewerbungen in Türkenfeld, <span class="em w">ein Bad-Auftrag in Kirchheim.</span>',
-   'fall_lead': 'Ein Obermonteur für die Baustelle und Bad-Anfragen aus dem Osten von München. Die Zahlen stammen aus den Kampagnen selbst.',
-   'faelle': ['klass', 'sussmann'],
+   'fall_kick': 'Drei Betriebe aus Bayern', 'fall_h2': '35 Bewerbungen in Türkenfeld, <span class="em w">ein Bad-Auftrag in Kirchheim.</span>',
+   'fall_lead': 'Ein Obermonteur für die Baustelle, Bad-Anfragen aus dem Osten von München und aus Stadtbergen bei Augsburg. Die Zahlen stammen aus den Kampagnen selbst.',
+   'faelle': ['klass', 'sussmann', 'stimpfle'],
    'fall_text': {'klass': 'Türkenfeld liegt im Landkreis Fürstenfeldbruck, zwischen Ammersee und München. Gesucht war 2024 ein Anlagenmechaniker, der als Obermonteur auch die Bauleitung übernimmt. Die Anzeigen liefen rund um Türkenfeld und zeigten eigene Projekte, ein festes Team und die 4-Tage-Woche. 16 der 35 Bewerber hatten schon im Fach gearbeitet.',
-                 'sussmann': 'Die Erich Sussmann GmbH in Kirchheim bei München wirbt seit dem 4. September für Badsanierung, im Umkreis von 30&nbsp;km. In den Anzeigen stehen Patrick und Mirjana Wähnl selbst. Der erste Auftrag über 12.000&nbsp;€ kam nach gut zwei Wochen. Als Nächstes plant der Betrieb eine eigene Strecke für Wärmepumpe und Klima.'},
+                 'sussmann': 'Die Erich Sussmann GmbH in Kirchheim bei München wirbt seit dem 4. September für Badsanierung, im Umkreis von 30&nbsp;km. In den Anzeigen stehen Patrick und Mirjana Wähnl selbst. Der erste Auftrag über 12.000&nbsp;€ kam nach gut zwei Wochen. Als Nächstes plant der Betrieb eine eigene Strecke für Wärmepumpe und Klima.',
+                 'stimpfle': 'Stimpfle Sanitär- und Heizungstechnik sitzt in Stadtbergen, direkt westlich von Augsburg. Bis dahin lief viel über Hausverwaltungen. Seit Ende Oktober laufen Anzeigen für Badsanierung im Umkreis, mit Yannick Stimpfle selbst vor der Kamera. „Sie haben mich halt in Instagram gesehen, haben sich die Webseite angeschaut und haben das gut gefunden“, sagt er über die neuen Kunden.'},
    'extra_kick': 'Abseits der Städte', 'extra_h2': 'Du musst nicht zahlen <span class="em k">wie in München.</span>',
    'extra': '<p>Diesen Gedanken hören wir oft von Betrieben auf dem Land. Der Inhaber eines Metallbaubetriebs sagte uns im September: „(…) wir sind im ländlichen Raum, da verdient man natürlich auch nicht so viel wie in München oder in Stuttgart.“</p><p>Monteure wechseln trotzdem, wenn der Alltag passt. Klaß hat mit eigenen Projekten, festem Team und 4-Tage-Woche geworben. Im Landkreis Schwandorf in der Oberpfalz haben wir im September bei einem SHK-Betrieb gedreht. Dort suchen wir einen Anlagenmechaniker, mit dem eigenen Team im Bild und im Umkreis von 30&nbsp;km.</p>',
    'mitte': ('Wie viele Monteure oder Bad-Anfragen sind in deinem Landkreis drin?', 'users'),
@@ -1358,6 +1354,8 @@ def region_fall(art, absatz):
         return fall_gross(KLASS_LOGO, 'Heizung-Sanitär Klaß GmbH', 'Türkenfeld · Monteure 2024', 'Heizung-Sanitär Klaß', '/assets/fotos/klass-werkbank.jpg', '', '', '35 Bewerbungen für einen Heizungsbauer.', absatz, [('35', 'Bewerbungen'), ('16', 'mit Erfahrung im Fach'), ('SHK', 'Stelle: Anlagenmechaniker')], 'k', 'Zwei Monteure von Heizung-Sanitär Klaß am Firmenwagen', '50% 30%')
     if art == 'sussmann':
         return fall_gross(SUS_LOGO, 'Patrick Wähnl', 'Geschäftsführer, Erich Sussmann GmbH, Kirchheim bei München', 'Erich Sussmann GmbH', '/assets/fotos/sussmann-lager-scharf.jpg', '/assets/testimonial/sussmann-testimonial.mp4', '2:57', '„Ich habe gedacht, ja gut, es werden wahrscheinlich schon so 10, 15 Anfragen sein, aber was es dann tatsächlich war, war ja dann viel, viel mehr.“', absatz, [('39', 'Bad-Anfragen in 2 Monaten'), ('14', 'Vor-Ort-Termine'), ('12.000&nbsp;€', 'Erster Auftrag nach gut 2 Wochen')], 'w', 'Patrick und Mirjana Wähnl im Lager der Erich Sussmann GmbH', '40% 35%')
+    if art == 'stimpfle':
+        return fall_gross(STI_LOGO, 'Yannick Stimpfle', 'Inhaber, Stimpfle Sanitär- und Heizungstechnik, Stadtbergen', 'Stimpfle Sanitär & Heizung', '/assets/fotos/stimpfle-team-werkstatt.jpg', '/assets/testimonial/stimpfle-testimonial.mp4', '2:03', '„Seit wir es geschaltet haben, ist die Auftragslage deutlich hochgegangen.“', absatz, [('27', 'Bad-Anfragen in 7 Wochen'), ('8', 'Vor-Ort-Termine'), ('31.000&nbsp;€', 'Größtes Angebot, ca.')], 'w', 'Yannick Stimpfle mit zwei Monteuren in der Werkstatt in Stadtbergen', '50% 25%', anker='fallstudie-stimpfle')
     if art == 'senftleben':
         return fall_gross(SEN_LOGO, 'Benjamin Senftleben', 'Inhaber, Senftleben Haustechnik, Ehingen', 'Senftleben Haustechnik', '/assets/testimonial/senftleben-testimonial-poster.jpg', '/assets/testimonial/senftleben-testimonial.mp4', '1:59', '„Dass so schnell so viele Anfragen kommen, hätte ich nicht gedacht.“', absatz, [('125.000', 'Aufrufe im 25-km-Umkreis'), ('21', 'Bad-Anfragen über den Funnel'), ('10<span class="plus">+</span>', 'Vor-Ort-Termine in 2 Monaten')], 'w', 'Fallstudie Senftleben Haustechnik, Ehingen: 21 Bad-Anfragen in 2 Monaten')
     return fall_gross(ESS_LOGO, 'Florian Schmidt', 'Geschäftsführer, Erwin Schmidt &amp; Sohn GmbH, Sindelfingen', 'Erwin Schmidt & Sohn', '/assets/testimonial/ess-testimonial-poster.jpg', '/assets/testimonial/ess-testimonial.mp4', '2:20', '„Wir haben nur nicht gedacht, dass es so viele sind.“', absatz, [('25', 'Bewerbungen'), ('4', 'Wochen Kampagnen-Laufzeit'), ('1', 'Stelle besetzt: Anlagenmechaniker SHK')], '', 'Fallstudie Erwin Schmidt & Sohn, Sindelfingen: 25 Bewerbungen in 4 Wochen')
@@ -1516,12 +1514,12 @@ def seite_webdesign():
 # „Die Unterseiten gehen dann speziell auf die Dinge ein“: Wege-Plan, Vorher/Nachher und Fünf-Schritte-Block von der Startseite,
 # je Leistung verteilt. Kette der kleinen Zeilen: Das Problem → Die Lösung → So läuft es → Die Ergebnisse → … → Dein nächster Schritt.
 FAQ_REC = [FAQ_ALLE[0],
-           ('Wie schnell kommen die ersten Bewerbungen?', 'Das unterscheidet sich je nach Stelle und Einzugsgebiet. Bei Erwin Schmidt &amp; Sohn waren es 25 Bewerbungen in 4 Wochen, bei Senftleben Haustechnik 21 Bewerbungen in 18 Tagen. Beide Stellen sind besetzt.'),
+           ('Wie schnell kommen die ersten Bewerbungen?', 'Das hängt von der Stelle und vom Einzugsgebiet ab. Die ersten Bewerbungen kommen oft schon in den ersten Tagen, nachdem die Anzeigen laufen.'),
            FAQ_ALLE[7], FAQ_ALLE[3], FAQ_ALLE[2], FAQ_ALLE[6]]
 FAQ_LEAD = [('Ich habe schon eine Agentur bezahlt, und es kam nichts.', 'Das hören wir öfter. Wir haben einige Kunden, bei denen es davor mit einer anderen Agentur nicht funktioniert hat. Wir sind auf SHK-Betriebe spezialisiert und wissen deshalb ganz genau, was im Markt funktioniert und was nicht. Für jeden Betrieb arbeiten wir eine individuelle Strategie aus und garantieren Ergebnisse.'),
             ('Wie schnell kommen die ersten Anfragen?', 'Das hängt von der Leistung und vom Einzugsgebiet ab. Die ersten Anfragen kommen oft schon in den ersten Tagen, nachdem die Anzeigen laufen.'),
             FAQ_ALLE[5], FAQ_ALLE[4],
-            ('Ich habe keine Zeit für Social Media.', 'Brauchst du auch nicht, das übernehmen wir. Wir schauen, dass dein Zeitaufwand so gering wie möglich bleibt. Von dir brauchen wir ein Gespräch zum Start und einen Dreh bei dir im Betrieb. Danach meldest du dich nur noch bei den Kunden, die bei dir anfragen.'),
+            ('Ich habe keine Zeit für Social Media.', 'Brauchst du auch nicht. Die meisten Betriebe haben sowieso genug zu tun. Deswegen haben wir den meisten Aufwand und du so wenig wie möglich. Wir kümmern uns um komplett alles. Du rufst nur noch die Kunden an, die bei dir anfragen.'),
             FAQ_ALLE[6]]
 
 def fall_sektion(kick, h2, lead, inhalt):
@@ -1609,7 +1607,7 @@ def seite_entwurf_auftraege(pfad='/start-neu/auftraege/', versteckt=True):
         ('inbox', 'Anfragen fürs Bad', 'Anfragen für Bad und Wärmepumpe, vorab nach Eigentum gefiltert.', '')], farbe='w')
     body += website_google()
     body += fall_sektion('Die Ergebnisse', '21 Bad-Anfragen in <span class="em w">2 Monaten.</span>', 'Senftleben Haustechnik in Ehingen, Anzeigen im Umkreis von 25 km.',
-                         f'{FALL_SEN()}<div class="fall-abstand">{FALL_SUS()}</div>')
+                         f'{FALL_SEN()}<div class="fall-abstand">{FALL_SUS()}</div><div class="fall-abstand">{FALL_STI()}</div>')
     body += stimmen(h2='Wir lassen unsere <span class="em k">Kunden sprechen.</span>', kick='Die Zusammenarbeit')
     body += faq(FAQ_LEAD5, 'Bevor du <span class="em w">fragst.</span>', 'Was Inhaber vor dem Start fast immer wissen wollen, kurz beantwortet.')
     body += kontakt('Such dir den Termin aus, <span class="em w">der passt.</span>', kick='Dein nächster Schritt', satz='Im Gespräch rechnen wir durch, wie viele Bad- und Wärmepumpen-Anfragen in deinem Umkreis drin sind. Reicht es nicht, sagen wir es dir.',

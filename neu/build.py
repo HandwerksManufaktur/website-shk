@@ -277,10 +277,14 @@ def logo_band():
     wand = [kramer] + wand[:halb] + [arturi] + wand[halb:]; halb += 1
     return f'''<section class="band hell" aria-label="Betriebe, mit denen wir arbeiten">
   <div class="wrap"><div class="band-innen rv">
+    {KOPFREIHE}
     <p class="band-t">Über <b>150 Betriebe</b> setzen auf uns.</p>
     {reihe(wand[:halb])}{reihe(wand[halb:], ' rueck')}
   </div></div>
 </section>'''
+
+# Köpfe der Inhaber über „Über 150 Betriebe“ (Noah, 21./22.12.2026: nur Inhaber, auf der HWM-Seite nur SHK-Betriebe)
+KOPFREIHE = '<style>.kopfreihe{display:flex;justify-content:center;align-items:center;padding-left:12px;margin:0 0 14px}.kopfreihe img,.kopfreihe i{width:44px;height:44px;border-radius:50%;border:2px solid #fff;margin-left:-12px;object-fit:cover;background:#ddd;transition:transform .25s cubic-bezier(.2,.8,.2,1);position:relative}.kopfreihe img:hover{transform:translateY(-5px) scale(1.1);z-index:2}.kopfreihe i{display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;color:#14110f;background:#E7C48F}@media(max-width:520px){.kopfreihe img:nth-of-type(n+9){display:none}.kopfreihe img,.kopfreihe i{width:38px;height:38px;margin-left:-10px}}</style><div class="kopfreihe" aria-hidden="true"><img src="/assets/koepfe/kopf-01.webp?v=2" alt="" width="44" height="44" decoding="async"><img src="/assets/koepfe/kopf-02.webp?v=2" alt="" width="44" height="44" decoding="async"><img src="/assets/koepfe/kopf-05.webp?v=2" alt="" width="44" height="44" decoding="async"><img src="/assets/koepfe/kopf-06.webp?v=2" alt="" width="44" height="44" decoding="async"><img src="/assets/koepfe/kopf-18.webp?v=2" alt="" width="44" height="44" decoding="async"><img src="/assets/koepfe/kopf-09.webp?v=2" alt="" width="44" height="44" decoding="async"><img src="/assets/koepfe/kopf-10.webp?v=2" alt="" width="44" height="44" decoding="async"><img src="/assets/koepfe/kopf-12.webp?v=2" alt="" width="44" height="44" decoding="async"><img src="/assets/koepfe/kopf-13.webp?v=2" alt="" width="44" height="44" decoding="async"><img src="/assets/koepfe/kopf-15.webp?v=2" alt="" width="44" height="44" decoding="async"><img src="/assets/koepfe/kopf-16.webp?v=2" alt="" width="44" height="44" decoding="async"><img src="/assets/koepfe/kopf-17.webp?v=2" alt="" width="44" height="44" decoding="async"><i>150+</i></div>'
 
 WEGE_ALLE = [
     (IK['monitor'], 'Stellenportal', 'Sehen nur die, die gerade aktiv suchen. Wer in Arbeit ist, öffnet keins.'),

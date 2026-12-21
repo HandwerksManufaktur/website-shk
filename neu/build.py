@@ -735,7 +735,7 @@ FAQ_NIE_WORT = re.compile(r'Laufzeit|Vertrag|kündig|Mindest|jeden Monat neu|aus
 FAQ_TON_NIE = re.compile(r'^(Gerade dort|Dein Aufwand:)|Stockfotos|wirbt dort kaum jemand|Den Gedanken können wir|siehst du bei den Ergebnissen|weil so ein Bad geplant wird', re.I)
 def faq_erlaubt(fragen):
     return [f for f in fragen if f[0] not in FAQ_NIE]
-def faq(fragen=FAQ_START, h2='Bevor du <span class="em k">fragst.</span>', satz='Die Einwände aus fast jedem Erstgespräch, kurz beantwortet. Alles andere klären wir in der Potenzialanalyse.'):
+def faq(fragen=FAQ_START, h2='Bevor du <span class="em k">fragst.</span>', satz='Häufige Fragen kurz beantwortet. Alles andere klären wir im Erstgespräch.'):
     fragen = faq_erlaubt(fragen)
     for q, _ in fragen:   # Seiten-FAQ (nicht Ratgeber-Artikel)
         assert not FAQ_NIE_WORT.search(q), f'FAQ zu Laufzeit/Preis gesperrt: {q}'

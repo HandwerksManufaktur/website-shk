@@ -976,7 +976,7 @@ def ueber_werdegang():
     scheiße"). Seit 29.09.2026 ohne Zeitstrahl und ohne Kundenzahlen, Foto nur mit Noah (Noah: „25 Bewerbungen, 21 Badanfragen
     … hat bei ‚Über uns' überhaupt nichts verloren" · „einfach nur ein Foto von mir")."""
     return f'''<section class="sec werdegang" id="werdegang"><div class="wrap"><div class="werdegang-grid">
-  <figure class="werdegang-bild rv"><img src="/assets/fotos/noah-laptop-hoch.jpg" alt="Noah Seelau am Laptop" loading="lazy" width="980" height="1333" style="object-position:50% 30%"></figure>
+  <figure class="werdegang-bild rv"><img src="/assets/fotos/noah-buero.jpg" alt="Noah Seelau am Schreibtisch" loading="lazy" width="1234" height="946" style="object-position:50% 30%"></figure>
   <div class="werdegang-text">
     <p class="kick rv">Der Inhaber</p>
     <h2 class="d rv">Wer hinter der <span class="em w">HandwerksManufaktur steht.</span></h2>

@@ -688,7 +688,7 @@ def ueber_offen(kurz=True):
 
 TEAM = [('noah', 'Noah', 'Inhaber, Strategie&nbsp;&amp;&nbsp;Vertrieb', '50% 50%'),   # rundes Lächel-Porträt 03/2026 als Kreis — ganzer Kopf, und kein zweites Mal das Laptop-Foto aus „Wer dahinter steht" (Noah, 27.09.2026)
         ('robert-rund', 'Robert', 'Videoschnitt&nbsp;&amp;&nbsp;Creative', '50% 50%'),   # Kopf mit Luft nach oben — im Original berührt das Haar den Rand (Noah, 27.09.2026)
-        (None, 'Rudolf', 'Websites&nbsp;&amp;&nbsp;Anzeigen', '')]   # Noah, 27.09.2026: „mach gesicht von rudolf raus!!! und einfach n R rein … füll die kreise aus"
+        (None, 'Rudolf', 'Anzeigen&nbsp;&amp;&nbsp;Websites', '')]   # Noah, 27.09.2026: „mach gesicht von rudolf raus!!! und einfach n R rein … füll die kreise aus"
 
 def team():
     """Wer wir sind — auf jeder Seite (Noah, 27.09.2026: „bau überall noch ne team sektion … nicht so detailreich")."""

@@ -443,7 +443,15 @@ section.vw .vw-mit-foto figcaption{position:absolute;left:12px;bottom:12px;paddi
 section.vw .vw-bau{display:inline-block;margin:0 0 12px;padding:6px 10px;border-radius:999px;background:#FFF4E0;color:#7A4B00;font:600 13px/1 var(--vw-f)}
 section.vw .vw-zahl b{font-size:52px}
 @media(max-width:900px){section.vw .vw-oben{grid-template-columns:1fr}</style>
-
+<script id="vw-aktiv">(function(){var d=document.documentElement;d.classList.add("vw-js");
+var mp4=!!document.createElement("video").canPlayType('video/mp4; codecs="avc1.42E01E"');
+var zu=function(v){if(!v.src&&v.dataset.src){var s=v.dataset.src;if(!mp4&&s.indexOf("/raster/h")>-1)s=s.slice(0,-4)+".webm";v.src=s}var p=v.play();if(p&&p.catch)p.catch(function(){})};
+if(!("IntersectionObserver" in window)){d.classList.remove("vw-js");return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var t=e.target;
+if(t.tagName==="VIDEO"){if(e.isIntersecting)zu(t);else if(!t.paused)t.pause();return}
+if(e.isIntersecting){t.classList.add("vw-da");io.unobserve(t)}})},{rootMargin:"200px 0px"});
+document.querySelectorAll("#stimmen .vw-karte,#stimmen .vw-feature").forEach(function(k){io.observe(k)});
+document.querySelectorAll("#stimmen video.vw-lauf").forEach(function(v){io.observe(v)});})();</script>
 <!--vw:end-->
 <section class="tb-sec" id="wer"><div class="wrap"><div class="tb-wer-raster"><div><p class="kick rv">Wer im Gespräch dabei ist</p><h2 class="d rv">Noah Seelau führt das <span class="em w">Gespräch persönlich.</span></h2><p class="lead rv" style="margin-top:18px">Noah Seelau ist Gründer der HandwerksManufaktur. Seit 2019 arbeitet er nur für Handwerksbetriebe: Websites, neue Kunden und neue Mitarbeiter.</p></div><div class="tb-wer-karte"><div class="wk-kopf"><img class="vw-noah-kreis" src="https://handwerksmanufaktur.digital/assets/vertrauen/noah-kreis.webp" alt="Noah Seelau" width="56" height="56" loading="lazy" decoding="async"><div><b>Noah Seelau</b><span>Gründer, HandwerksManufaktur</span></div></div><p>Termin verschieben? Der Link steht in Ihrer Kalender-Einladung.</p><p>Fragen vorab: <a href="mailto:info@handwerksmanufaktur.digital">info@handwerksmanufaktur.digital</a></p></div></div></div></section>
 <section class="tb-sec" id="verschieben" style="padding-bottom:clamp(64px,8vw,110px)"><div class="wrap"><div class="tb-feste rv"><div class="tb-feste-text"><h2 class="d">Der Termin ist für <span class="em w">Sie reserviert.</span></h2><p>Kommt etwas dazwischen, können Sie den Termin einfach hier verschieben.</p>

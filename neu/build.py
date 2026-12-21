@@ -671,7 +671,7 @@ def ueber_offen(kurz=True):
     return f'''<section class="ueber offen" id="ueber-uns">
   <div class="wrap"><div class="ueber-grid rv">
     <div class="bilder nur-noah">
-      <figure class="gross"><img src="/assets/fotos/noah-laptop-hoch.jpg" alt="Noah Seelau am Laptop" loading="lazy" width="980" height="1333" style="object-position:50% 30%"></figure>
+      <figure class="gross"><img src="/assets/fotos/noah-buero.jpg" alt="Noah Seelau am Schreibtisch" loading="lazy" width="1234" height="946" style="object-position:50% 30%"></figure>
     </div>
     <div class="txt">
       <p class="kick">Wer dahinter steht</p>
@@ -679,7 +679,7 @@ def ueber_offen(kurz=True):
       <p>Servus, ich bin Noah, Inhaber der HandwerksManufaktur. Dass wir nur fürs Handwerk arbeiten, kommt nicht von ungefähr.</p>
       <p>Meine drei Brüder haben alle im Handwerk gelernt. Zwei davon sind Meister. Zusätzlich haben wir in der Familie mehrere Handwerksbetriebe. Dadurch habe ich schon von klein auf täglich mitgekriegt, wie es im Handwerk wirklich zugeht.</p>
       <p>Über 150 Handwerksbetriebe vertrauen uns. Dadurch wissen wir mittlerweile ganz genau, was ein Handwerksbetrieb online braucht, damit Kunden und Bewerber bei ihm landen.</p>
-      <div class="gruender"><img class="rund-bart" src="/assets/fotos/noah-gruender-rund-bart.jpg" alt="Porträt Noah Seelau, Inhaber der HandwerksManufaktur" width="480" height="480" loading="lazy"><span><b>Noah Seelau</b><small>Inhaber der HandwerksManufaktur</small></span></div>
+      <div class="gruender"><img class="rund-bart" src="/assets/fotos/noah-gruender-rund-bart.jpg?v=659c6549" alt="Porträt Noah Seelau, Inhaber der HandwerksManufaktur" width="480" height="480" loading="lazy"><span><b>Noah Seelau</b><small>Inhaber der HandwerksManufaktur</small></span></div>
       <div class="stats hell"><div class="stat"><b>5,0<span class="stern">{ic("star","voll")}</span></b><small>Sterne aus {BEWERTUNGEN} Bewertungen</small></div><div class="stat"><b>150<span>+</span></b><small>Handwerks&shy;betriebe betreut</small></div><div class="stat"><b>8<span>+</span></b><small>Jahre Erfahrung</small></div></div>
       {'' if not kurz else f'<p style="margin-top:10px"><a class="btn btn-ink" href="{u("/ueber-uns/")}">Mehr über uns <span aria-hidden="true">→</span></a></p>'}
     </div>
@@ -745,7 +745,7 @@ def faq(fragen=FAQ_START, h2='Bevor du <span class="em k">fragst.</span>', satz=
     return f'''<section class="faq" id="faq">
   <div class="wrap"><div class="faq-grid">
     <div class="links rv"><p class="kick">Häufige Fragen</p><h2 class="d">{h2}</h2><p>{satz}</p>
-      <div class="faq-anker"><div class="wer"><img src="/assets/fotos/noah-gruender-rund-bart.jpg" alt="Porträt Noah Seelau, Inhaber der HandwerksManufaktur" width="480" height="480" loading="lazy"><span><b>Deine Frage steht nicht dabei?</b><small>Dann ruf einfach an.</small></span></div><a class="btn btn-ink" href="{TEL_HREF}">{ic('phone','ic')}{TEL}</a></div>
+      <div class="faq-anker"><div class="wer"><img src="/assets/fotos/noah-gruender-rund-bart.jpg?v=659c6549" alt="Porträt Noah Seelau, Inhaber der HandwerksManufaktur" width="480" height="480" loading="lazy"><span><b>Deine Frage steht nicht dabei?</b><small>Dann ruf einfach an.</small></span></div><a class="btn btn-ink" href="{TEL_HREF}">{ic('phone','ic')}{TEL}</a></div>
     </div>
     <div class="faq-liste rv" data-d="1">{items}</div>
   </div></div>

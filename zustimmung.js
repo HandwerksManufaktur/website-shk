@@ -34,7 +34,7 @@ function laden() {
 // 04.12.2026 (Noah: „auf der seite umbedingt n tracking … wie lange leute draufklicken, wer draufklickt … cookie hinweis raus und da
 // tracken wir direkt"): Danke-/Terminbestätigungs-Seiten zeigen keinen Cookie-Hinweis; dort läuft die eigene Aufnahme sofort
 // (keine Cookies, Eingaben geschwärzt, eigener Server). GA4/Hotjar bleiben dort aus, solange kein früheres „Ja" vorliegt.
-var danke = /^\/termin-bestaetigt\//.test(location.pathname);
+var danke = /^\/(termin-bestaetigt|gespraech)\//.test(location.pathname);   // 23.12.2026: Gesprächsseite (Sales Call) wie die Danke-Seiten: kein Hinweis, eigene Zählung + Aufnahme
 var aufgenommen = false;
 function aufnahmeLaden() {
   if (aufgenommen || !echt) return; aufgenommen = true;

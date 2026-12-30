@@ -698,7 +698,7 @@ def ueber_offen(kurz=True):
 </section>'''
 
 # Stand 21.12.2026: Das Live-Team (vier große Karten + Verstärkung) steht direkt in index.html #team,
-# diese Liste ist nur noch Rückfall. Rollen wie live: Noah Inhaber & Branchenexperte, Philipp Kundenberatung,
+# diese Liste ist nur noch Rückfall. Rollen wie live: Noah Inhaber & Branchenexperte, Philipp Vertrieb,
 # Robert Shooting & Videos, Rudolf Anzeigen & Websites (Noah, 21.12.2026).
 TEAM = [('noah', 'Noah', 'Inhaber&nbsp;&amp;&nbsp;Branchenexperte', '50% 50%'),   # rundes Lächel-Porträt 03/2026 als Kreis — ganzer Kopf, und kein zweites Mal das Laptop-Foto aus „Wer dahinter steht" (Noah, 27.09.2026)
         ('robert-rund', 'Robert', 'Shooting&nbsp;&amp;&nbsp;Videos', '50% 50%'),   # Kopf mit Luft nach oben — im Original berührt das Haar den Rand (Noah, 27.09.2026)
